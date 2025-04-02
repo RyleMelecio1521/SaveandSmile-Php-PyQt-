@@ -7,7 +7,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("ROLLY BAYOT")
         self.setGeometry(280, 150, 800, 500)
-        oten
+        otenasdasd
 
 def main():
     app = QApplication(sys.argv)
