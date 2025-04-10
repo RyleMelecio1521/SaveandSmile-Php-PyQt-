@@ -4,7 +4,6 @@ from PyQt5.QtWidgets import QDialog, QApplication, QMessageBox
 from PyQt5 import QtWidgets
 from PyQt5.uic import loadUi
 
-# ✅ Fixed function name
 def create_db_connection():
     try:
         conn = psycopg2.connect("postgresql://postgres.mlwsqopgxpkqcisbpbhx:Tirolpanot@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
@@ -13,7 +12,6 @@ def create_db_connection():
     except Exception as e:
         print(f"Error connecting to database: {e}")
         return None
-
 
 db_conn = create_db_connection()
 
