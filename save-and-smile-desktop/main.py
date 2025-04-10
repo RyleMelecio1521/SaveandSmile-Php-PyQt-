@@ -8,6 +8,7 @@ class Login(QDialog):
         super(Login, self).__init__()
         loadUi("SaveandSmile-php-pyqt-/save-and-smile-desktop/login.ui", self)
         self.login_button.clicked.connect(self.loginfunction)
+        self.password.setEchoMode(QtWidgets.QLineEdit.Password)
     
     def loginfunction(self):
         username = self.username.text()
