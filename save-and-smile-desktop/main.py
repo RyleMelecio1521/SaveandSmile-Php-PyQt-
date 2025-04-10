@@ -29,13 +29,7 @@ class login(QDialog):
 
     def connect_to_db(self):
         try:
-            conn = psycopg2.connect(
-                dbname="admin",
-                user="postgres",
-                password="123",
-                host="localhost",
-                port="5432"
-            )
+            conn = psycopg2.connect("postgresql://postgres.mlwsqopgxpkqcisbpbhx:Tirolpanot@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
             print("Connected to the database successfully.")
             return conn
         except Exception as e:
@@ -45,12 +39,9 @@ class login(QDialog):
     def verify_login(self, conn, username, password):
         try:
             cursor = conn.cursor()
-
-            cursor.execute("SELECT * FROM ADMIN WHERE USERNAME = 'admin' AND PASSWORD = 'admin'", (username, password))
+            cursor.execute("SELECT * FROM ADMIN WHERE USERNAME = %s AND PASSWORD = %s", (username, password))
             user = cursor.fetchone()
-
             cursor.close()
-
             return user is not None
         except Exception as e:
             print(f"Error verifying login: {e}")
