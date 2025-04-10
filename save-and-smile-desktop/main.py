@@ -4,6 +4,19 @@ from PyQt5.QtWidgets import QDialog, QApplication, QMessageBox
 from PyQt5 import QtWidgets
 from PyQt5.uic import loadUi
 
+# ✅ Fixed function name
+def create_db_connection():
+    try:
+        conn = psycopg2.connect("postgresql://postgres.mlwsqopgxpkqcisbpbhx:Tirolpanot@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
+        print("Connected to the database successfully.")
+        return conn
+    except Exception as e:
+        print(f"Error connecting to database: {e}")
+        return None
+
+
+db_conn = create_db_connection()
+
 class login(QDialog):
     def __init__(self):
         super(login, self).__init__()
@@ -14,27 +27,17 @@ class login(QDialog):
     def loginfunction(self):
         username = self.username.text()
         password = self.password.text()
-        
-        conn = self.connect_to_db()
-        
-        if conn:
-            if self.verify_login(conn, username, password):
+      
+        global db_conn
+
+        if db_conn:
+            if self.verify_login(db_conn, username, password):
                 print(f"Successfully logged in with username: {username} || password: {password}")
                 self.go_to_homepage()
             else:
                 self.show_error_message()
-            conn.close()
         else:
             self.show_error_message()
-
-    def connect_to_db(self):
-        try:
-            conn = psycopg2.connect("postgresql://postgres.mlwsqopgxpkqcisbpbhx:Tirolpanot@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
-            print("Connected to the database successfully.")
-            return conn
-        except Exception as e:
-            print(f"Error connecting to database: {e}")
-            return None
     
     def verify_login(self, conn, username, password):
         try:
