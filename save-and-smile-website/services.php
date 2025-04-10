@@ -7,6 +7,7 @@ echo "<section>
         <li>Pediatrics <a href='index.php?page=appointment'>Avail</a></li>
         <li>Orthodontics <a href='index.php?page=appointment'>Avail</a></li>
         <li>Cosmetic Dentistry <a href='index.php?page=appointment'>Avail</a></li>
+        li>Oral Surgery <a href='index.php?page=appointment'>Avail</a></li>
     </ul>
 </section>";
 ?>
