@@ -1,23 +1,24 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel
-from PyQt5.QtGui import QIcon
-from PyQt5.QtGui import QFont
+from PyQt5.QtWidgets import QDialog, QApplication
+from PyQt5 import QtWidgets
+from PyQt5.uic import loadUi
 
-class MainWindow(QMainWindow):
+class Login(QDialog):
     def __init__(self):
-        super().__init__()
-        self.setWindowTitle("ROLLY BAYOT")
-        self.setGeometry(280, 150, 800, 500)
-        self.setWindowIcon(QIcon("images_pyqt/RobloxScreenShot20250126_232029825.png"))
-        label = QLabel("ROLLYBAYOT", self)
-        label.setFont(QFont("Arial", 20))
-        label.setGeometry(0,0,200,30)
+        super(Login, self).__init__()
+        loadUi("SaveandSmile-php-pyqt-/save-and-smile-desktop/login.ui", self)
+        self.login_button.clicked.connect(self.loginfunction)
+    
+    def loginfunction(self):
+        username = self.username.text()
+        password = self.password.text()
+        print(f"successfully logged in with username : {username} || password : {password}")
 
-def main():
-    app = QApplication(sys.argv)
-    window = MainWindow()
-    window.show()
-    sys.exit(app.exec_())
-
-if __name__ == "__main__":
-    main()
+app = QApplication(sys.argv)
+mainwindow = Login()
+widget = QtWidgets.QStackedWidget()
+widget.addWidget(mainwindow)
+widget.setFixedWidth(800)
+widget.setFixedHeight(600)
+widget.show()
+app.exec_()
