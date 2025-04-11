@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>194</width>
-    <height>74</height>
+    <width>818</width>
+    <height>455</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -27,7 +27,7 @@
    </property>
    <property name="styleSheet">
     <string notr="true">font: 75 24pt &quot;Rockwell&quot;;
-color: rgb(255, 255, 255);</string>
+color: rgb(255, 0, 127);</string>
    </property>
    <property name="text">
     <string>ADMIN LOGIN</string>
@@ -46,7 +46,7 @@ color: rgb(255, 255, 255);</string>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 18pt &quot;Rockwell&quot;; color: rgb(255, 0, 127);</string>
+    <string notr="true">font: 75 18pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
    </property>
    <property name="text">
     <string>USERNAME</string>
@@ -79,7 +79,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 18pt &quot;Rockwell&quot;; color: rgb(255, 0, 127);</string>
+    <string notr="true">font: 75 18pt &quot;Rockwell&quot;; color: rgb(255, 255, 255);</string>
    </property>
    <property name="text">
     <string>PASSWORD</string>

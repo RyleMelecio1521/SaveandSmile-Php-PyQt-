@@ -1,5 +1,5 @@
-<RCC>
-  <qresource prefix="newPrefix">
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/newPrefix">
     <file>background_image.png</file>
-  </qresource>
+</qresource>
 </RCC>
