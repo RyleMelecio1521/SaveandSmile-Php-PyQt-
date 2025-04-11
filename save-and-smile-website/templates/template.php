@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <title><?= htmlspecialchars($title ?? "Clinic Website") ?></title>
   <link rel="stylesheet" href="../styles/template.css">
+  <style>
+    
+  </style>
 </head>
 <body>
   <header>
-    <h1>Welcome to Our Clinic</h1>
-    <nav>
-      <ul>
-        <a href="home.php">Home</a>
-        <a href="about.php">About Us</a>
-        <a href="services.php">Services</a>
-        <a href="appointments.php">Appointment</a>
-      </ul>
+    <nav class="navbar">
+    <div class="Logo">
+      <a href="../public/home.php">
+        <img src="../images/sas-logo.svg" alt="Save and Smile Logo">
+      </a>
+    </div>
+        <ul class="nav-links">
+            <li><a href="../public/about.php">About Us</a></li>
+            <li><a href="../public/services.php">Services</a></li>
+            <li><a href="../public/appointments.php">Appointment</a></li>
+        </ul>
     </nav>
   </header>
 
@@ -22,8 +28,5 @@
     <?= $content ?>
   </main>
 
-  <footer>
-    <p>&copy; <?= date("Y") ?> Save and Smile. All rights reserved.</p>
-  </footer>
 </body>
 </html>

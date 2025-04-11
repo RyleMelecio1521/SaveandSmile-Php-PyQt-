@@ -3,17 +3,63 @@ body {
     margin: 0;
     padding: 0;
 }
-header, footer {
-    background: #00aaff;
-    color: white;
-    text-align: center;
-    padding: 1em;
-}
-nav a {
-    margin: 0 10px;
-    color: white;
-    text-decoration: none;
-}
+
 main {
     padding: 20px;
+}
+
+
+* {
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+}
+
+.navbar {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: #ffffff;
+padding: 15px 20px;
+z-index: 1000;
+}
+
+.navbar a {
+color: #000000;
+text-decoration: none;
+font-size: 18px;
+transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+color: #7A2199;
+}
+
+.nav-links {
+display: flex;
+gap: 20px;
+list-style: none;
+}
+
+.content {
+margin-top: 60px; /* Adjust based on navbar height */
+}
+
+.Logo {
+    display: inline-block; /* Ensures the logo behaves like a block element */
+    width: 150px; /* Set the desired width */
+    height: 55px; /* Set the desired height */
+}
+
+.Logo img {
+    width: 100%; /* Ensures the image scales to fit the container */
+    height: 100%; /* Ensures the image scales to fit the container */
+    object-fit: cover; /* Ensures the image maintains its aspect ratio */
+    display: block; /* Removes any extra spacing around the image */
 }
