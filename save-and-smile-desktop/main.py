@@ -3,8 +3,8 @@ import psycopg2
 from PyQt5.QtWidgets import QDialog, QApplication, QMessageBox
 from PyQt5 import QtWidgets
 from PyQt5.uic import loadUi
+from datetime import datetime
 
-# ✅ Fixed function name
 def create_db_connection():
     try:
         conn = psycopg2.connect("postgresql://postgres.mlwsqopgxpkqcisbpbhx:Tirolpanot@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
@@ -13,7 +13,6 @@ def create_db_connection():
     except Exception as e:
         print(f"Error connecting to database: {e}")
         return None
-
 
 db_conn = create_db_connection()
 
@@ -66,9 +65,68 @@ class home_page(QDialog):
     def __init__(self):
         super(home_page, self).__init__()
         loadUi("SaveandSmile-php-pyqt-/save-and-smile-desktop/home_page.ui", self)
-    
-    def home_page_function(self):
-        pass
+        self.add_patient_button.clicked.connect(self.go_to_add_patient)
+
+    def go_to_add_patient(self):
+        add_patient_window = add_patient()
+        widget.addWidget(add_patient_window)
+        widget.setCurrentIndex(widget.currentIndex() + 1)
+
+class add_patient(QDialog):
+    def __init__(self):
+        super(add_patient, self).__init__()
+        loadUi("SaveandSmile-php-pyqt-/save-and-smile-desktop/add_patient.ui", self)
+        self.go_back_button.clicked.connect(self.go_back)
+        self.submit_button.clicked.connect(self.submit_patient)
+
+    def go_back(self):
+        widget.setCurrentIndex(widget.currentIndex() - 1)
+
+    def submit_patient(self):
+        try:
+            cursor = db_conn.cursor()
+
+            # Gather all values from the form
+            first_name = self.first_name.text()
+            last_name = self.last_name.text()
+            middle_name = self.middle_name.text()
+            address = self.address.text()
+            occupation = self.occupation.text()
+            date_of_birth = self.date_of_birth.text()
+            status = self.status_combo_box.currentText()
+            contact_number = self.contact_number.text()
+            office_address = self.office_address.text()
+            emergency_cont_num = self.emergency_cont_num.text()
+
+            try:
+                date_of_birth = datetime.strptime(self.date_of_birth.text(), "%d/%m/%Y").date()
+            except ValueError:
+                QMessageBox.warning(self, "Invalid Date", "Please enter the date as DD/MM/YYYY.")
+                return
+
+            # Execute INSERT
+            cursor.execute("""
+                INSERT INTO patient (
+                    "PAT_FNAME", "PAT_LNAME", "PAT_MNAME", "PAT_ADDRESS", 
+                    "PAT_OCCUPATION", "PAT_DOB", "PAT_STATUS", 
+                    "PAT_CONTACT", "PAT_OFF_ADD", "PAT_EMER_CONT"
+                ) 
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """, (
+                first_name, last_name, middle_name, address, occupation,
+                date_of_birth, status, contact_number, office_address, emergency_cont_num
+            ))
+
+            db_conn.commit()
+            cursor.close()
+
+            QMessageBox.information(self, "Success", "Patient added successfully!")
+
+        except Exception as e:
+            db_conn.rollback()  # <--- THIS CLEARS THE ERROR STATE
+            QMessageBox.critical(self, "Error", f"Failed to add patient:\n{e}")
+
+
 
 app = QApplication(sys.argv)
 mainwindow = login()
