@@ -19,7 +19,7 @@
         <ul class="nav-links">
             <li><a href="../public/about.php">About Us</a></li>
             <li><a href="../public/services.php">Services</a></li>
-            <li><a href="../public/appointments.php">Appointment</a></li>
+            <li><a href="../appointments/public/appointments.php">Appointment</a></li>
         </ul>
     </nav>
   </header>
