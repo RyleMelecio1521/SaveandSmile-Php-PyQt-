@@ -2,53 +2,54 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column; /* Make the body a flex container */
+    min-height: 100vh; /* Ensure the body takes up the full viewport height */
 }
 
 main {
+    flex: 1; /* Allow the main content to grow and take up available space */
     padding: 20px;
+    margin-top: 60px; /* Add margin to account for the navbar height */
 }
-
 
 * {
-box-sizing: border-box;
-}
-
-body {
-font-family: Arial, sans-serif;
+    box-sizing: border-box;
 }
 
 .navbar {
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-display: flex;
-justify-content: space-between;
-align-items: center;
-background: #ffffff;
-padding: 15px 20px;
-z-index: 1000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px 20px;
+    z-index: 1000;
+    height: 60px; /* Explicitly set the navbar height */
 }
 
 .navbar a {
-color: #000000;
-text-decoration: none;
-font-size: 18px;
-transition: color 0.3s ease;
+    color: #000000;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s ease;
 }
 
 .navbar a:hover {
-color: #7A2199;
+    color: #7A2199;
 }
 
 .nav-links {
-display: flex;
-gap: 20px;
-list-style: none;
+    display: flex;
+    gap: 20px;
+    list-style: none;
 }
 
 .content {
-margin-top: 60px; /* Adjust based on navbar height */
+    margin-top: 60px; /* Adjust based on navbar height */
 }
 
 .Logo {
@@ -62,4 +63,132 @@ margin-top: 60px; /* Adjust based on navbar height */
     height: 100%; /* Ensures the image scales to fit the container */
     object-fit: cover; /* Ensures the image maintains its aspect ratio */
     display: block; /* Removes any extra spacing around the image */
+}
+
+.footer {
+    background: #f4f4f4;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    position: relative; /* Ensure footer is part of the normal flow */
+    margin-top: auto; /* Push the footer to the bottom of the page */
+}
+
+.social-media {
+    display: flex;
+    flex-direction: row; /* Arrange icons horizontally */
+    position: absolute; /* Position them on the left side */
+    left: 20px; /* Distance from the left edge */
+    bottom: 20px; /* Distance from the bottom edge */
+    gap: 15px; /* Add spacing between the icons */
+    list-style: none; /* Remove default list styling */
+    margin: 0;
+    padding: 0;
+}
+
+.social-media li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-media a img {
+    width: 40px; /* Set the size of the icons */
+    height: 40px;
+    transition: transform 0.3s ease, opacity 0.3s ease; /* Add hover effects */
+    cursor: pointer;
+}
+
+.social-media a img:hover {
+    transform: scale(1.2); /* Slightly enlarge the icon on hover */
+    opacity: 0.8; /* Add a fade effect */
+}
+
+/* About Us Section */
+.about .about-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.about .about-text {
+    flex: 1;
+}
+
+.about .about-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Services Section */
+.services .service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.services .service-item {
+    background: #f4f4f4;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.services .service-item img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Appointment Section */
+.appointment .appointment-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 20px;
+}
+
+.appointment .appointment-text {
+    flex: 1;
+}
+
+.appointment .appointment-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Testimonials Section */
+.testimonials .testimonial-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.testimonials blockquote {
+    font-style: italic;
+    color: #555;
+    background: #f9f9f9;
+    padding: 20px;
+    border-left: 5px solid #007BFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.testimonials cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #333;
+    text-align: right;
 }
