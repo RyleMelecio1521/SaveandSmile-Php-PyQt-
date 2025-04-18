@@ -10,7 +10,7 @@
     <nav class="navbar">
       <div class="Logo">
         <a href="./home.php"> <!-- Absolute path -->
-          <img src="../assets/images/sas-logo.svg" alt="Save and Smile Logo"> <!-- Absolute path -->
+          <img src="./assets/images/sas-logo.svg" alt="Save and Smile Logo"> <!-- Absolute path -->
         </a>
       </div>
       <ul class="nav-links">
