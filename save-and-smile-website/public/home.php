@@ -54,7 +54,7 @@ ob_start();
     <div class="appointment-text">
       <h2>Book an Appointment</h2>
       <p>Schedule a visit with our experienced doctors today.</p>
-      <a href="index.php" class="btn-primary">Book Now</a> <!-- Updated path -->
+      <a href="appointments-index.php" class="btn-primary">Book Now</a> <!-- Updated path -->
     </div>
     <div class="appointment-image">
       <img src="./assets/images/appointment.jpg" alt="Book Appointment"> <!-- Updated path -->
