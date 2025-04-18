@@ -1,26 +1,15 @@
 <?php
-// ...existing code...
+$title = "Appointment";
+ob_start();
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Save and Smile Clinic - Appointment</title>
-  <style>
-    body {
+<style>
+      body {
       margin: 0;
       font-family: Arial, sans-serif;
       background-color: #f4f4f4;
       color: #333;
     }
 
-    .header {
-      background-color: #007BFF;
-      color: white;
-      padding: 20px;
-      text-align: center;
-    }
 
     .container {
       max-width: 800px;
@@ -69,23 +58,20 @@
     button.secondary:hover {
       background-color: #5a6268;
     }
-  </style>
-</head>
-<body>
-  <header class="header">
-    <h1>Save and Smile Clinic</h1>
-    <p>Your trusted partner in healthcare and dental services</p>
-  </header>
+</style>
 
   <div class="container">
     <h1>Book Your Appointment</h1>
     <p>Welcome to the appointment page. Please click the button below to proceed with booking your appointment.</p>
     <div class="button-group">
-      <form action="terms.php" method="GET">
+      <form action="appointments-terms.php" method="GET">
         <button type="submit">Proceed to Booking</button>
       </form>
       <button class="secondary" onclick="history.back()">Go Back</button>
     </div>
   </div>
-</body>
-</html>
+
+<?php
+$content = ob_get_clean();
+include './assets/templates/template.php';
+?>

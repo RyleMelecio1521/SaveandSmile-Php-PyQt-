@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <title><?= htmlspecialchars($title ?? "Clinic Website") ?></title>
-  <link rel="stylesheet" href="/public/assets/styles/template.css"> <!-- Absolute path -->
+  <link rel="stylesheet" href="./assets/styles/template.css"> <!-- Absolute path -->
 </head>
 <body>
   <header>
     <nav class="navbar">
       <div class="Logo">
-        <a href="/public/home.php"> <!-- Absolute path -->
-          <img src="/public/assets/images/sas-logo.svg" alt="Save and Smile Logo"> <!-- Absolute path -->
+        <a href="./home.php"> <!-- Absolute path -->
+          <img src="../assets/images/sas-logo.svg" alt="Save and Smile Logo"> <!-- Absolute path -->
         </a>
       </div>
       <ul class="nav-links">
-        <li><a href="/public/about.php">About Us</a></li> <!-- Absolute path -->
-        <li><a href="/public/services.php">Services</a></li> <!-- Absolute path -->
-        <li><a href="/public/appointments/public/index.php">Appointment</a></li> <!-- Absolute path -->
+        <li><a href="./about.php">About Us</a></li> <!-- Absolute path -->
+        <li><a href="./services.php">Services</a></li> <!-- Absolute path -->
+        <li><a href="./appointments-index.php">Appointment</a></li> <!-- Absolute path -->
       </ul>
     </nav>
   </header>

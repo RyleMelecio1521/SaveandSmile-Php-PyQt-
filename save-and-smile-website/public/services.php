@@ -15,3 +15,4 @@ ob_start();
 <?php
 $content = ob_get_clean();
 include './assets/templates/template.php';
+?>

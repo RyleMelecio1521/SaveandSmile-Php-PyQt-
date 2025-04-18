@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Book Appointment</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<?php
+$title = "Appointment";
+ob_start();
+?>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -115,7 +114,7 @@
 </head>
 <body>
   <div class="form-container">
-  <form id="appointment-form" action="confirmation.php" method="POST">      <div id="form1" class="form-section active">
+  <form id="appointment-form" action="./appointments-confirmation.php" method="POST">      <div id="form1" class="form-section active">
         <h3>Patient Information</h3>
         <label>First Name: <input type="text" name="first_name" required></label>
         <label>Last Name: <input type="text" name="last_name" required></label>
@@ -338,4 +337,7 @@
     });
   </script>
 </body>
-</html>
+<?php
+$content = ob_get_clean();
+include './assets/templates/template.php';
+?>

@@ -1,4 +1,7 @@
-<!-- filepath: c:\Users\HP RYZEN 5000\Desktop\practicecode\SaveandSmile-Php-PyQt-\save-and-smile-website\appointments\src\views\confirmation.php -->
+<?php
+$title = "Appointment";
+ob_start();
+?>
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
     $name = htmlspecialchars($_POST['first_name'] . ' ' . $_POST['last_name']);
@@ -6,16 +9,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
     $contact = htmlspecialchars($_POST['contact']);
 } else {
     // Redirect back to the form if accessed directly
-    header('Location: appointment-form.php');
+    header('Location: appointments-form.php');
     exit;
 }
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Appointment Confirmed</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -59,8 +56,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
       background-color: #0056b3;
     }
   </style>
-</head>
-<body>
   <div class="ticket">
     <h2>Appointment Confirmed</h2>
     <p><strong>Name:</strong> <?php echo $name; ?></p>
@@ -71,5 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
       <button type="submit">Go to Homepage</button>
     </form>
   </div>
-</body>
-</html>
+<?php
+$content = ob_get_clean();
+include './assets/templates/template.php';
+?>
