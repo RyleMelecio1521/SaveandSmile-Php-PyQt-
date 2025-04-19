@@ -123,7 +123,6 @@ ob_start();
         <label>Date of Birth: <input type="date" name="dob" required></label>
         <label>Contact Number: <input type="text" name="contact" required></label>
         <label>Email: <input type="email" name="email" required></label>
-        <label>Age: <input type="number" name="age" required></label>
         <label>Marital Status:
           <select name="marital_status" required>
             <option value="single">Single</option>
@@ -280,14 +279,9 @@ ob_start();
 
       <!-- Doctor Selection Form -->
       <div id="form5" class="form-section">
-        <h3>Pick Your Preferred Doctor</h3>
-        <label>Doctor:
-          <select name="doctor" required>
-            <option value="Dr. Rolly">Dr. Rolly - Mananambal</option>
-            <option value="Dr. Ryle">Dr. Ryle - Tig Tambag ug di mao</option>
-            <option value="Dr. Jess">Dr. Jess - Chiropractor online graduate </option>
-            <option value="Dr. Kwakwak">Dr. Kwakwak - Legend</option>
-          </select>
+        <h3>Additional Concerns</h3>
+        <label>
+          <input type="text" name="remarks" placeholder="Remarks" required>
         </label>
         <div class="button-group">
           <button type="button" onclick="goToForm(4)">Back</button>
