@@ -96,6 +96,7 @@ class add_patient(QDialog):
             status = self.status_combo_box.currentText()
             contact_number = self.contact_number.text()
             office_address = self.office_address.text()
+            email = self.email.text()
             emergency_cont_num = self.emergency_cont_num.text()
 
             try:
@@ -104,17 +105,16 @@ class add_patient(QDialog):
                 QMessageBox.warning(self, "Invalid Date", "Please enter the date as DD/MM/YYYY.")
                 return
 
-            # Execute INSERT
             cursor.execute("""
                 INSERT INTO patient (
-                    "PAT_FNAME", "PAT_LNAME", "PAT_MNAME", "PAT_ADDRESS", 
-                    "PAT_OCCUPATION", "PAT_DOB", "PAT_STATUS", 
-                    "PAT_CONTACT", "PAT_OFF_ADD", "PAT_EMER_CONT"
+                    "pat_fname", "pat_lname", "pat_mname", "pat_address", 
+                    "pat_occupation", "pat_dob", "pat_status", 
+                    "pat_contact", "pat_email", "pat_off_add", "pat_emer_cont"
                 ) 
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 first_name, last_name, middle_name, address, occupation,
-                date_of_birth, status, contact_number, office_address, emergency_cont_num
+                date_of_birth, status, contact_number, email, office_address, emergency_cont_num
             ))
 
             db_conn.commit()

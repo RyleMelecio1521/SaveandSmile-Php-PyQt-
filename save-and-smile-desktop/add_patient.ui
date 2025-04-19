@@ -56,8 +56,8 @@ background-color: rgb(100, 100, 100);</string>
   <widget class="QPushButton" name="go_back_button">
    <property name="geometry">
     <rect>
-     <x>320</x>
-     <y>470</y>
+     <x>240</x>
+     <y>540</y>
      <width>161</width>
      <height>51</height>
     </rect>
@@ -330,8 +330,8 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QPushButton" name="submit_button">
    <property name="geometry">
     <rect>
-     <x>510</x>
-     <y>470</y>
+     <x>430</x>
+     <y>540</y>
      <width>161</width>
      <height>51</height>
     </rect>
@@ -349,8 +349,8 @@ background-color: rgb(38, 38, 38);
   <widget class="QLineEdit" name="office_address">
    <property name="geometry">
     <rect>
-     <x>560</x>
-     <y>360</y>
+     <x>290</x>
+     <y>470</y>
      <width>231</width>
      <height>51</height>
     </rect>
@@ -366,8 +366,8 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLabel" name="label_12">
    <property name="geometry">
     <rect>
-     <x>550</x>
-     <y>330</y>
+     <x>280</x>
+     <y>440</y>
      <width>161</width>
      <height>31</height>
     </rect>
@@ -461,6 +461,42 @@ font: 75 12pt &quot;Rockwell&quot;;</string>
      <string>ANNULLED</string>
     </property>
    </item>
+  </widget>
+  <widget class="QLabel" name="label_14">
+   <property name="geometry">
+    <rect>
+     <x>550</x>
+     <y>330</y>
+     <width>71</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">font: 75 12pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
+   </property>
+   <property name="text">
+    <string>EMAIL</string>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="email">
+   <property name="geometry">
+    <rect>
+     <x>560</x>
+     <y>360</y>
+     <width>231</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: rgb(255, 255, 255);
+font: 12pt &quot;Rockwell&quot;;</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
   </widget>
  </widget>
  <resources>
