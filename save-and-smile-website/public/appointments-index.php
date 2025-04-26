@@ -99,31 +99,36 @@ ob_start();
   </div>
 </div>
 
-<div class="modal" id="terms-modal">
+<div class="modal" id="patient-type-modal">
   <div class="modal-content">
-    <h2>Terms and Conditions</h2>
-    <p>Please read and agree to the terms and conditions before proceeding.</p>
-    <form action="appointments-form.php" method="POST">
-      <label>
-        <input type="checkbox" name="agree_terms" required> I agree to the Terms and Conditions
-      </label><br>
-      <button type="submit">Proceed to Appointment Form</button>
-    </form>
-    <button onclick="closeModal()">Cancel</button>
+    <h2>Are you a new or existing patient?</h2>
+    <div class="button-group">
+      <button onclick="redirectToExistingPatient()">New Patient</button>
+      <button onclick="redirectToNewPatient()">Existing Patient</button>
+    </div>
+    <button onclick="closePatientTypeModal()">Cancel</button>
   </div>
 </div>
 
 <script>
   // JavaScript to handle modal display
   const proceedButton = document.getElementById('proceed-button');
-  const termsModal = document.getElementById('terms-modal');
+  const patientTypeModal = document.getElementById('patient-type-modal');
 
   proceedButton.addEventListener('click', () => {
-    termsModal.style.display = 'flex';
+    patientTypeModal.style.display = 'flex';
   });
 
-  function closeModal() {
-    termsModal.style.display = 'none';
+  function closePatientTypeModal() {
+    patientTypeModal.style.display = 'none';
+  }
+
+  function redirectToNewPatient() {
+    window.location.href = 'new-patient-form.php';
+  }
+
+  function redirectToExistingPatient() {
+    window.location.href = 'appointments-form.php';
   }
 </script>
 
