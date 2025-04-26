@@ -84,54 +84,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
     $appointmentDate = htmlspecialchars($_POST['appointment_date']);
     $appointmentTime = htmlspecialchars($_POST['appointment_time']);
 } else {
-    // Redirect back to the form if accessed directly
-    header('Location: new-patient-form.php');
-    exit;
+    die('<h1>Error: Invalid Access</h1><p>You cannot access this page directly. Please submit the form properly.</p>');
 }
 ?>
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-  }
-  .ticket {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    text-align: center;
-    max-width: 400px;
-    width: 100%;
-  }
-  .ticket h2 {
-    margin-bottom: 20px;
-    color: #007BFF;
-  }
-  .ticket p {
-    margin: 10px 0;
-    font-size: 16px;
-    color: #333;
-  }
-  .ticket button {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-  }
-  .ticket button:hover {
-    background-color: #0056b3;
-  }
-</style>
+<link rel="stylesheet" href="./assets/styles/appointments.css">
 <div class="ticket">
   <h2>Appointment Confirmed</h2>
   <p><strong>Name:</strong> <?php echo $name; ?></p>
