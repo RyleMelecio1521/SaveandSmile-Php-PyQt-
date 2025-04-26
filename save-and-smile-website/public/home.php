@@ -22,7 +22,7 @@ ob_start();
       <a href="about.php" class="btn-secondary">See More</a>
     </div>
     <div class="about-image">
-      <img src="./assets/images/about-us.jpg" alt="About Us"> <!-- Updated path -->
+      <img src="../images/about-us.jpg" alt="About Us">
     </div>
   </div>
 </section>
@@ -32,17 +32,17 @@ ob_start();
   <h2>Our Services</h2>
   <div class="service-list">
     <div class="service-item">
-      <img src="./assets/images/dentistry.jpg" alt="General Dentistry"> <!-- Updated path -->
+      <img src="../images/dentistry.jpg" alt="General Dentistry">
       <h3>General Dentistry</h3>
       <p>Comprehensive dental care for all ages.</p>
     </div>
     <div class="service-item">
-      <img src="./assets/images/checkup.jpg" alt="Medical Checkups"> <!-- Updated path -->
+      <img src="../images/checkup.jpg" alt="Medical Checkups">
       <h3>Medical Checkups</h3>
       <p>Regular health checkups to keep you healthy.</p>
     </div>
     <div class="service-item">
-      <img src="./assets/images/specialized-care.jpg" alt="Specialized Care"> <!-- Updated path -->
+      <img src="../images/specialized-care.jpg" alt="Specialized Care">
       <h3>Specialized Care</h3>
       <p>Expert care tailored to your specific needs.</p>
     </div>
@@ -55,10 +55,10 @@ ob_start();
     <div class="appointment-text">
       <h2>Book an Appointment</h2>
       <p>Schedule a visit with our experienced doctors today.</p>
-      <a href="appointments-index.php" class="btn-primary">Book Now</a> <!-- Updated path -->
+      <a href="../appointments/public/index.php" class="btn-primary">Book Now</a>
     </div>
     <div class="appointment-image">
-      <img src="./assets/images/appointment.jpg" alt="Book Appointment"> <!-- Updated path -->
+      <img src="../images/appointment.jpg" alt="Book Appointment">
     </div>
   </div>
 </section>
@@ -80,5 +80,5 @@ ob_start();
 
 <?php
 $content = ob_get_clean();
-include './assets/templates/template.php';
+include '../templates/template.php';
 ?>

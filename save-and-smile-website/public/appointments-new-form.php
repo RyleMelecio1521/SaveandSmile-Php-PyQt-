@@ -39,7 +39,6 @@ ob_start();
 <div class="container">
   <?php if ($step == 1): ?>
     <h1>Patient Information</h1>
-    <form method="POST">
       <input type="hidden" name="step" value="1">
       <label for="first_name">First Name:</label>
       <input type="text" id="first_name" name="first_name" required><br>
