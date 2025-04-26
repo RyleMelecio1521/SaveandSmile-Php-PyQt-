@@ -2,6 +2,7 @@
 $title = "About Us";
 ob_start();
 ?>
+
 <section>
   <h2>Our Mission, Vision & Goals</h2>
   <p>Providing quality healthcare to our community.</p>
@@ -20,7 +21,8 @@ ob_start();
   <p>Phone: (123) 456-7890</p>
   <p>Follow us on social media!</p>
 </section>
+
 <?php
 $content = ob_get_clean();
-include '../templates/template.php';
+include './assets/templates/template.php';
 ?>
