@@ -31,7 +31,7 @@ color: rgb(255, 0, 127);
 background-color: rgb(100, 100, 100);</string>
    </property>
    <property name="text">
-    <string>PATIENT PERSONAL INFORMATION</string>
+    <string>NEW PATIENT FORM</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -77,7 +77,7 @@ background-color: rgb(38, 38, 38);
     <rect>
      <x>0</x>
      <y>110</y>
-     <width>131</width>
+     <width>141</width>
      <height>31</height>
     </rect>
    </property>
@@ -85,7 +85,7 @@ background-color: rgb(38, 38, 38);
     <string notr="true">font: 75 12pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
    </property>
    <property name="text">
-    <string>FIRST NAME</string>
+    <string>FIRST NAME *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -110,7 +110,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <rect>
      <x>270</x>
      <y>110</y>
-     <width>131</width>
+     <width>141</width>
      <height>31</height>
     </rect>
    </property>
@@ -118,7 +118,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <string notr="true">font: 75 12pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
    </property>
    <property name="text">
-    <string>LAST NAME</string>
+    <string>LAST NAME *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -148,7 +148,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <rect>
      <x>-10</x>
      <y>220</y>
-     <width>141</width>
+     <width>151</width>
      <height>31</height>
     </rect>
    </property>
@@ -156,7 +156,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <string notr="true">font: 75 12pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
    </property>
    <property name="text">
-    <string>ADDRESS</string>
+    <string>ADDRESS *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -248,7 +248,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <rect>
      <x>540</x>
      <y>220</y>
-     <width>161</width>
+     <width>171</width>
      <height>31</height>
     </rect>
    </property>
@@ -256,7 +256,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <string notr="true">font: 75 12pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
    </property>
    <property name="text">
-    <string>DATE OF BIRTH</string>
+    <string>DATE OF BIRTH *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -272,29 +272,10 @@ font: 12pt &quot;Rockwell&quot;;</string>
     </rect>
    </property>
   </widget>
-  <widget class="QLabel" name="label_10">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>330</y>
-     <width>101</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">font: 75 12pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
-   </property>
-   <property name="text">
-    <string>STATUS</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignCenter</set>
-   </property>
-  </widget>
   <widget class="QLabel" name="label_11">
    <property name="geometry">
     <rect>
-     <x>290</x>
+     <x>20</x>
      <y>330</y>
      <width>151</width>
      <height>31</height>
@@ -313,7 +294,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLineEdit" name="contact_number">
    <property name="geometry">
     <rect>
-     <x>290</x>
+     <x>20</x>
      <y>360</y>
      <width>231</width>
      <height>51</height>
@@ -349,8 +330,8 @@ background-color: rgb(38, 38, 38);
   <widget class="QLineEdit" name="office_address">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>470</y>
+     <x>20</x>
+     <y>460</y>
      <width>231</width>
      <height>51</height>
     </rect>
@@ -366,8 +347,8 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLabel" name="label_12">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>440</y>
+     <x>10</x>
+     <y>430</y>
      <width>161</width>
      <height>31</height>
     </rect>
@@ -385,8 +366,8 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLabel" name="label_13">
    <property name="geometry">
     <rect>
-     <x>20</x>
-     <y>440</y>
+     <x>560</x>
+     <y>330</y>
      <width>231</width>
      <height>31</height>
     </rect>
@@ -404,8 +385,8 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLineEdit" name="emergency_cont_num">
    <property name="geometry">
     <rect>
-     <x>20</x>
-     <y>470</y>
+     <x>560</x>
+     <y>360</y>
      <width>231</width>
      <height>51</height>
     </rect>
@@ -418,54 +399,10 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <string/>
    </property>
   </widget>
-  <widget class="QComboBox" name="status_combo_box">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>360</y>
-     <width>241</width>
-     <height>51</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">color: rgb(255, 255, 255);
-font: 75 12pt &quot;Rockwell&quot;;</string>
-   </property>
-   <item>
-    <property name="text">
-     <string>SINGLE</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>MARRIED</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>WIDOWED</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>DIVORCED</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>SEPERATED</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>ANNULLED</string>
-    </property>
-   </item>
-  </widget>
   <widget class="QLabel" name="label_14">
    <property name="geometry">
     <rect>
-     <x>550</x>
+     <x>280</x>
      <y>330</y>
      <width>71</width>
      <height>31</height>
@@ -484,7 +421,7 @@ font: 75 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLineEdit" name="email">
    <property name="geometry">
     <rect>
-     <x>560</x>
+     <x>290</x>
      <y>360</y>
      <width>231</width>
      <height>51</height>
