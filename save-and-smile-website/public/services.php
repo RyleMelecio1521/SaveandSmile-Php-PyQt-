@@ -2,6 +2,7 @@
 $title = "Services";
 ob_start();
 ?>
+<link rel="stylesheet" href="./assets/styles/services.css">
 
 <section>
   <h2>Our Services</h2>

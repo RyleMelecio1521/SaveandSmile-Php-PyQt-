@@ -2,6 +2,7 @@
 $title = "Home";
 ob_start();
 ?>
+<link rel="stylesheet" href="./assets/styles/home.css">
 
 <!-- Hero Section -->
 <section class="hero">
