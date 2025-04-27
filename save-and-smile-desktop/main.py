@@ -15,17 +15,15 @@ from email.mime.text import MIMEText
 from google.auth.transport.requests import Request
 import base64
 
+
 SCOPES = ['https://www.googleapis.com/auth/gmail.send']
 def authenticate_google_account():
     """Handles authentication with Google and returns the service object."""
     creds = None
-    # The token.pickle file stores the user's access and refresh tokens, and is
-    # created automatically when the authorization flow completes for the first time.
     if os.path.exists('token.pickle'):
         with open('token.pickle', 'rb') as token:
             creds = pickle.load(token)
 
-    # If there are no (valid) credentials available, let the user log in.
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
@@ -33,7 +31,6 @@ def authenticate_google_account():
             flow = InstalledAppFlow.from_client_secrets_file(
                 'save-and-smile-desktop/credentials.json', SCOPES)
             creds = flow.run_local_server(port=0)
-        # Save the credentials for the next run
         with open('token.pickle', 'wb') as token:
             pickle.dump(creds, token)
 
@@ -44,7 +41,36 @@ def authenticate_google_account():
     except HttpError as error:
         print(f'An error occurred: {error}')
         return None
-    
+
+def send_email(service, to, subject, first_name, last_name, current_timestamp, services):
+    """Send an HTML email using the Gmail API"""
+    # Read the HTML template
+    with open("save-and-smile-desktop/email_template.html", "r") as file:
+        html_content = file.read()
+
+    # Replace placeholders with actual values
+    html_content = html_content.replace("{{first_name}}", first_name)
+    html_content = html_content.replace("{{last_name}}", last_name)
+    html_content = html_content.replace("{{current_timestamp}}", current_timestamp)
+    html_content = html_content.replace("{{services}}", services)
+
+    message = MIMEMultipart()
+    message['to'] = to  
+    message['subject'] = subject
+    message['from'] = 'rylemelecio7894@gmail.com'
+    message['reply-to'] = 'rylemelecio7894@gmail.com'
+
+    msg = MIMEText(html_content, "html")
+    message.attach(msg)
+
+    raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode()
+
+    try:
+        message = service.users().messages().send(userId="me", body={'raw': raw_message}).execute()
+        print(f"Message sent to {to}, Message Id: {message['id']}")
+    except HttpError as error:
+        print(f"An error occurred: {error}")
+
 def create_db_connection():
     try:
         conn = psycopg2.connect("postgresql://postgres.ejuajxhkwzgugkihkvhi:saveandsmile@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
@@ -159,33 +185,10 @@ class new_patient_form(QDialog):
         #sender_email = "rylemelecio7894@gmail.com"  # Replace with your email 
         # #sender_password = "twbv lihy xhal qzct"  # Use app password or actual password
 
-    def send_email(self, service, to, subject, body):
-        """Send an email using the Gmail API"""
-        message = MIMEMultipart()
-        message['to'] = to  # This will now use the email input from the user
-        message['subject'] = subject
-        message['from'] = 'rylemelecio7894@gmail.com'  # Your Gmail address (sender)
-        message['reply-to'] = 'rylemelecio7894@gmail.com'  # Your Gmail address for replies
-
-        # Plain text body
-        msg = MIMEText(body)
-        message.attach(msg)
-
-        # Encode the message to base64
-        raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode()
-
-        try:
-            # Send the message via the Gmail API
-            message = service.users().messages().send(userId="me", body={'raw': raw_message}).execute()
-            print(f"Message sent to {to}, Message Id: {message['id']}")
-        except HttpError as error:
-            print(f"An error occurred: {error}")
-
     def submit_patient(self):
         try:
             cursor = self.controller.db_conn.cursor()
 
-            # Collect the data from the form
             first_name = self.first_name.text().lower()
             last_name = self.last_name.text().lower()
             middle_name = self.middle_name.text().lower()
@@ -199,14 +202,14 @@ class new_patient_form(QDialog):
 
             current_timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-            # Handle the date of birth input
+            
             try:
                 date_of_birth = datetime.strptime(self.date_of_birth.text(), "%d/%m/%Y").date()
             except ValueError:
                 QMessageBox.warning(self, "Invalid Date", "Please enter the date as DD/MM/YYYY.")
                 return
 
-            # Insert the patient details into the database
+            
             cursor.execute("""
                 INSERT INTO patient (
                     pat_fname, pat_lname, pat_mname, pat_address, 
@@ -220,10 +223,8 @@ class new_patient_form(QDialog):
                 date_of_birth, contact_number, email, office_address, emergency_cont_num
             ))
 
-            # Get the newly inserted patient's ID
             patient_id = cursor.fetchone()[0]
 
-            # Insert the appointment details into the database
             cursor.execute("""
                 INSERT INTO appointment (
                     patient_id, first_name, last_name, middle_name, email, contact, 
@@ -237,17 +238,17 @@ class new_patient_form(QDialog):
                 current_timestamp, current_timestamp
             ))
 
-            # Commit the transaction
+            
             self.controller.db_conn.commit()
 
-            # Send confirmation email
+            
             service = authenticate_google_account()
             if service:
-                subject = "New Patient Registered"
-                body = f"Dear {first_name} {last_name},\n\nYour registration was successful!\n\nThank you for choosing Save and Smile."
-                self.send_email(service, email, subject, body)  # Call the send_email function
+                subject = "Your Appointment Confirmation"
+                body = f"Dear {first_name} {last_name},\n\nYour registration was successful!"
+                send_email(service, email, subject, first_name, last_name, current_timestamp, services)
 
-            # Display success message
+
             QMessageBox.information(self, "Success", "Patient and Appointment successfully saved!")
 
         except Exception as e:
@@ -322,6 +323,11 @@ class existing_patient_form(QDialog):
                 QMessageBox.warning(self, "Not Found", "Patient not found.")
 
             cursor.close()
+            service = authenticate_google_account()
+            if service and db_email:
+                subject = "Your Appointment Confirmation"
+                body = f"Dear {db_first_name} {db_last_name},\n\nYour registration was successful!"
+                send_email(service, db_email, subject, db_first_name, db_last_name, current_timestamp, services)
 
         except Exception as e:
             self.controller.db_conn.rollback()
