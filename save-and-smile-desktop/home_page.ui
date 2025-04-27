@@ -14,24 +14,25 @@
    <string>Dialog</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(100, 100, 100);</string>
+   <string notr="true">background-color: #FFFFFF;</string>
   </property>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
      <x>10</x>
-     <y>10</y>
-     <width>221</width>
+     <y>30</y>
+     <width>271</width>
      <height>91</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 24pt &quot;Rockwell&quot;;
-color: rgb(255, 0, 127);
-background-color: rgb(38, 38, 38);</string>
+    <string notr="true">background-color: #FFFFFF;</string>
    </property>
    <property name="text">
-    <string>DASHBOARD</string>
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap>images/sas-logo.svg</pixmap>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -40,14 +41,15 @@ background-color: rgb(38, 38, 38);</string>
   <widget class="QLabel" name="label_2">
    <property name="geometry">
     <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>241</width>
-     <height>601</height>
+     <x>-10</x>
+     <y>-10</y>
+     <width>301</width>
+     <height>621</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgb(38, 38, 38);</string>
+    <string notr="true">background-color: #FFFFFF;
+border: 1px solid #7A2199;</string>
    </property>
    <property name="text">
     <string/>
@@ -56,15 +58,32 @@ background-color: rgb(38, 38, 38);</string>
   <widget class="QPushButton" name="walk_in_button">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>100</y>
-     <width>161</width>
-     <height>51</height>
+     <x>30</x>
+     <y>160</y>
+     <width>230</width>
+     <height>50</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 12pt &quot;Rockwell&quot;;
-color: rgb(255, 255, 255);</string>
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
    </property>
    <property name="text">
     <string>WALK IN</string>
@@ -73,15 +92,32 @@ color: rgb(255, 255, 255);</string>
   <widget class="QPushButton" name="patient_list_button">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>160</y>
-     <width>161</width>
-     <height>51</height>
+     <x>30</x>
+     <y>230</y>
+     <width>230</width>
+     <height>50</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 12pt &quot;Rockwell&quot;;
-color: rgb(255, 255, 255);</string>
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
    </property>
    <property name="text">
     <string>PATIENT LIST</string>
@@ -91,14 +127,31 @@ color: rgb(255, 255, 255);</string>
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>220</y>
-     <width>191</width>
-     <height>51</height>
+     <y>300</y>
+     <width>230</width>
+     <height>50</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 12pt &quot;Rockwell&quot;;
-color: rgb(255, 255, 255);</string>
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
    </property>
    <property name="text">
     <string>APPOINTMENT REQUEST</string>
@@ -108,14 +161,31 @@ color: rgb(255, 255, 255);</string>
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>280</y>
-     <width>191</width>
-     <height>51</height>
+     <y>370</y>
+     <width>230</width>
+     <height>50</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 12pt &quot;Rockwell&quot;;
-color: rgb(255, 255, 255);</string>
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
    </property>
    <property name="text">
     <string>APPOINTMENT LIST</string>
