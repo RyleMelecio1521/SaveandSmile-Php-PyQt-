@@ -43,7 +43,7 @@ ob_start();
       <button type="submit">Next</button>
     </form>
   <?php elseif ($step == 2): ?>
-    <h1>Have You Visited Us Before?</h1>
+    <h1>Have you availed any of our services before?</h1>
     <form method="POST">
       <input type="hidden" name="step" value="2">
       <input type="hidden" name="first_name" value="<?php echo htmlspecialchars($_POST['first_name'] ?? ''); ?>">

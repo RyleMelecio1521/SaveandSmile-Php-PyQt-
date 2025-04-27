@@ -192,3 +192,91 @@ button.secondary:hover {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
 }
 
+/*----------------------------TERMS AND CONDITIONS CSS YAWA---------------------------*/
+
+.terms-title, .terms-title h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #5e0e57;
+  }
+
+
+.content-subheader {
+    font-size: 0.9rem; /* Smaller font size */
+    color: rgb(97, 17, 17); /* Grey text color */
+    text-align: center; /* Center the text */
+    margin-bottom: 20px;
+}
+  
+  .terms-content {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    border: black solid 1px;
+    max-width: 700px; /* Set a narrower maximum width */
+    margin-left: auto; /* Center the box horizontally */
+    margin-right: auto; /* Center the box horizontally */
+  }
+  
+  .terms-content ol {
+    padding-left: 20px;
+}
+
+.terms-content li {
+  margin-bottom: 10px;
+}
+
+.terms-checkbox {
+    display: flex;
+    justify-content: center; /* Center the checkbox container horizontally */
+    margin-top: 20px; /* Add spacing above the checkbox section */
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center; /* Align the checkbox and text vertically */
+    gap: 10px; /* Add spacing between the checkbox and the text */
+    font-size: 1rem; /* Adjust font size for the text */
+    color: #333; /* Text color */
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px; /* Set the size of the checkbox */
+    height: 20px;
+    cursor: pointer; /* Change cursor to pointer for better UX */
+}
+
+.terms-conditions-footer{
+    font-size: 0.9rem; /* Smaller font size */
+    color: grey; /* Grey text color */
+    text-align: center; /* Center the text */
+    margin-bottom: 20px;
+}
+
+.button-group-terms {
+    display: flex;
+    justify-content: center; /* Center the buttons horizontally */
+    gap: 10px; /* Add spacing between the buttons */
+    margin-top: 20px; /* Add spacing above the button group */
+}
+
+.button-group-terms button {
+    padding: 10px 20px; /* Add padding to the buttons */
+    font-size: 1rem; /* Adjust font size */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.button-group-terms .secondary {
+    background-color: #f4f4f4; /* Light background for secondary button */
+    color: #333; /* Dark text for secondary button */
+    border: 1px solid #ccc; /* Add a border for the secondary button */
+}
+
+.button-group-terms .secondary:hover {
+    background-color: #e0e0e0; /* Slightly darker background on hover */
+}
+
