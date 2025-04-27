@@ -122,7 +122,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
 font: 12pt &quot;Rockwell&quot;;</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="submit_button">
+  <widget class="QPushButton" name="search_button">
    <property name="geometry">
     <rect>
      <x>420</x>
@@ -138,7 +138,7 @@ background-color: rgb(38, 38, 38);
 </string>
    </property>
    <property name="text">
-    <string>SUBMIT</string>
+    <string>SEARCH</string>
    </property>
   </widget>
   <widget class="QLabel" name="label_14">
@@ -177,7 +177,7 @@ font: 12pt &quot;Rockwell&quot;;</string>
     <string/>
    </property>
   </widget>
-  <widget class="QComboBox" name="status_combo_box">
+  <widget class="QComboBox" name="services_combo_box">
    <property name="geometry">
     <rect>
      <x>290</x>

@@ -5,7 +5,9 @@ from PyQt5 import QtWidgets
 from PyQt5.uic import loadUi
 from datetime import datetime
 from PyQt5.QtGui import QStandardItemModel, QStandardItem
-
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 
 def create_db_connection():
     try:
@@ -27,6 +29,7 @@ class AppController:
         self.new_patient = new_patient_form(self)
         self.existing_patient = existing_patient_form(self)
         self.appointment = appointment_request(self)
+        self.list = appointment_list(self)
 
         self.widget.addWidget(self.login)
         self.widget.addWidget(self.home)
@@ -34,6 +37,7 @@ class AppController:
         self.widget.addWidget(self.new_patient)
         self.widget.addWidget(self.existing_patient)
         self.widget.addWidget(self.appointment)
+        self.widget.addWidget(self.list)
 
         self.widget.setCurrentWidget(self.login)
 
@@ -44,7 +48,8 @@ class AppController:
             "walk_in": self.walk_in,
             "new_patient": self.new_patient,
             "existing_patient": self.existing_patient,
-            "appointment": self.appointment
+            "appointment": self.appointment,
+            "list":self.list
         }
         self.widget.setCurrentWidget(page_map[target])
 
@@ -95,6 +100,7 @@ class home_page(QDialog):
         loadUi("save-and-smile-desktop/home_page.ui", self)
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
 
 
 class walk_in(QDialog):
@@ -114,6 +120,45 @@ class new_patient_form(QDialog):
         loadUi("save-and-smile-desktop/new_patient_form.ui", self)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.submit_button.clicked.connect(self.submit_patient)
+        #sender_email = "rylemelecio7894@gmail.com"  # Replace with your email 
+        # #sender_password = "twbv lihy xhal qzct"  # Use app password or actual password
+
+    def send_email(self, to_email, subject, first_name, last_name, current_timestamp, services):
+        smtp_server = "smtp.gmail.com"
+        smtp_port = 587
+        sender_email = "rylemelecio7894@gmail.com"  # Replace with your actual email
+        sender_password = "twbv lihy xhal qzct"  # Use the app password, not your Gmail password
+
+        try:
+            # Read the HTML template for the email
+            with open('save-and-smile-desktop/email_template.html', 'r') as file:
+                html_content = file.read()
+
+            # Replace placeholders with actual data
+            html_content = html_content.replace("{{first_name}}", first_name)
+            html_content = html_content.replace("{{last_name}}", last_name)
+            html_content = html_content.replace("{{current_timestamp}}", current_timestamp)
+            html_content = html_content.replace("{{services}}", services)
+
+            # Create the email message
+            msg = MIMEMultipart()
+            msg['From'] = sender_email
+            msg['To'] = to_email
+            msg['Subject'] = subject
+
+            # Attach the HTML content to the email
+            msg.attach(MIMEText(html_content, 'html'))
+
+            # Establish SMTP connection
+            with smtplib.SMTP(smtp_server, smtp_port) as server:
+                server.starttls()  # Start TLS encryption for secure connection
+                server.login(sender_email, sender_password)  # Login using the app password
+                server.sendmail(sender_email, to_email, msg.as_string())  # Send email
+
+            print("Email sent successfully!")
+
+        except Exception as e:
+            print(f"Error sending email: {e}")
 
     def submit_patient(self):
         try:
@@ -124,11 +169,14 @@ class new_patient_form(QDialog):
             middle_name = self.middle_name.text().lower()
             address = self.address.text().lower()
             occupation = self.occupation.text().lower()
-            date_of_birth = self.date_of_birth.text() 
             contact_number = self.contact_number.text()
             office_address = self.office_address.text().lower()
             email = self.email.text().lower()
             emergency_cont_num = self.emergency_cont_num.text()
+            services = self.services_combo_box.currentText().lower()
+            
+
+            current_timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
             try:
                 date_of_birth = datetime.strptime(self.date_of_birth.text(), "%d/%m/%Y").date()
@@ -136,26 +184,47 @@ class new_patient_form(QDialog):
                 QMessageBox.warning(self, "Invalid Date", "Please enter the date as DD/MM/YYYY.")
                 return
 
-            # This is where we use the cursor to execute the SQL query
+            
             cursor.execute("""
                 INSERT INTO patient (
-                    "pat_fname", "pat_lname", "pat_mname", "pat_address", 
-                    "pat_occupation", "pat_dob", "pat_contact", 
-                    "pat_email", "pat_off_add", "pat_emer_cont"
+                    pat_fname, pat_lname, pat_mname, pat_address, 
+                    pat_occupation, pat_dob, pat_contact, 
+                    pat_email, pat_off_add, pat_emer_cont
                 )
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                RETURNING id
             """, (
                 first_name, last_name, middle_name, address, occupation,
                 date_of_birth, contact_number, email, office_address, emergency_cont_num
             ))
 
-            self.controller.db_conn.commit()  # Commit the transaction
-            cursor.close()  # Close the cursor
-            QMessageBox.information(self, "Success", "Patient added successfully!")
+            patient_id = cursor.fetchone()[0]
+
+            cursor.execute("""
+                INSERT INTO appointment (
+                    patient_id, first_name, last_name, middle_name, email, contact, 
+                    appointment_date, services_availed, status, appointment_type, 
+                    approved_at, completed_at
+                )
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """, (
+                patient_id, first_name, last_name, middle_name, email, contact_number,
+                current_timestamp, services, 'completed', 'walkin',
+                current_timestamp, current_timestamp
+            ))
+
+
+            self.controller.db_conn.commit()
+
+
+            subject = "Thank You for Choosing Save and Smile Dental Clinic"
+            self.send_email(email, subject, first_name, last_name, current_timestamp, services)
+
+            QMessageBox.information(self, "Success", "Patient and Appointment successfully saved!")
 
         except Exception as e:
             self.controller.db_conn.rollback()
-            QMessageBox.critical(self, "Error", f"Failed to add patient:\n{e}")
+            QMessageBox.critical(self, "Database Error", f"Error: {str(e)}")
 
 class existing_patient_form(QDialog):
     def __init__(self, controller):
@@ -163,7 +232,72 @@ class existing_patient_form(QDialog):
         self.controller = controller
         loadUi("save-and-smile-desktop/existing_patient_form.ui", self)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.search_button.clicked.connect(self.search_and_create_appointment)
 
+    def search_and_create_appointment(self):
+        first_name = self.first_name.text().strip().lower()
+        last_name = self.last_name.text().strip().lower()
+        email = self.email.text().strip().lower()
+        services = self.services_combo_box.currentText().lower()
+        current_timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        if not first_name or not last_name:
+            QMessageBox.warning(self, "Missing Info", "First name and last name are required.")
+            return
+
+        try:
+            cursor = self.controller.db_conn.cursor()
+
+            if email:
+                cursor.execute("""
+                    SELECT id, pat_fname, pat_lname, pat_mname, pat_email, pat_contact
+                    FROM patient
+                    WHERE LOWER(pat_fname) = %s AND LOWER(pat_lname) = %s AND LOWER(pat_email) = %s
+                """, (first_name, last_name, email))
+            else:
+                cursor.execute("""
+                    SELECT id, pat_fname, pat_lname, pat_mname, pat_email, pat_contact
+                    FROM patient
+                    WHERE LOWER(pat_fname) = %s AND LOWER(pat_lname) = %s
+                """, (first_name, last_name))
+
+            patient = cursor.fetchone()
+
+            if patient:
+                patient_id, db_first_name, db_last_name, db_middle_name, db_email, db_contact_number = patient
+
+                cursor.execute("""
+                    INSERT INTO appointment (
+                        patient_id, first_name, last_name, middle_name, email, contact, 
+                        appointment_date, services_availed, status, appointment_type, 
+                        approved_at, completed_at
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                """, (
+                    patient_id,
+                    db_first_name.lower(), 
+                    db_last_name.lower(), 
+                    db_middle_name.lower() if db_middle_name else None,
+                    db_email.lower() if db_email else None,
+                    db_contact_number,
+                    current_timestamp,
+                    services,
+                    'completed',
+                    'walkin',
+                    current_timestamp,
+                    current_timestamp
+                ))
+
+                self.controller.db_conn.commit()
+                QMessageBox.information(self, "Success", f"Appointment created for patient ID {patient_id}!")
+            else:
+                QMessageBox.warning(self, "Not Found", "Patient not found.")
+
+            cursor.close()
+
+        except Exception as e:
+            self.controller.db_conn.rollback()
+            QMessageBox.critical(self, "Database Error", f"Error: {str(e)}")
 
 class appointment_request(QDialog):
     def __init__(self, controller):
@@ -172,11 +306,12 @@ class appointment_request(QDialog):
         loadUi("save-and-smile-desktop/appointment_request.ui", self)
         self.load_appointments()
         self.confirm_button.clicked.connect(self.confirm_appointment)
+        self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
 
     def load_appointments(self):
         try:
             cursor = self.controller.db_conn.cursor()
-            cursor.execute("SELECT appointment_id, first_name, last_name, email, contact, appointment_date, services_availed, status FROM appointment ORDER BY appointment_date DESC")
+            cursor.execute("SELECT appointment_id, first_name, last_name, email, contact, appointment_date, services_availed, status FROM appointment WHERE status = \'pending\' ORDER BY appointment_date DESC")
             appointments = cursor.fetchall()
 
             model = QStandardItemModel()
@@ -213,6 +348,36 @@ class appointment_request(QDialog):
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to confirm appointment:\n{e}")
 
+class appointment_list(QDialog):
+    def __init__(self, controller):
+        super().__init__()
+        self.controller = controller
+        loadUi("save-and-smile-desktop/appointment_list.ui", self)
+        self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
+    
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.load_appointment_list()
+
+    def load_appointment_list(self):
+        try:
+            cursor = self.controller.db_conn.cursor()
+            cursor.execute("SELECT appointment_id, first_name, last_name, email, contact, appointment_date, services_availed, status FROM appointment WHERE status != \'pending\' ORDER BY appointment_date DESC")
+            appointments = cursor.fetchall()
+
+            model = QStandardItemModel()
+            model.setHorizontalHeaderLabels(["ID", "FIRST NAME", "LAST NAME", "EMAIL", "CONTACT", "DATE", "SERVICES", "STATUS"])
+
+            for row in appointments:
+                items = [QStandardItem(str(field)) for field in row]
+                model.appendRow(items)
+
+            self.appointment_list_view.setModel(model)
+            header = self.appointment_list_view.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.Stretch)
+            cursor.close()
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load appointments: \n{e}")
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
