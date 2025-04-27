@@ -2,6 +2,7 @@
 $title = "About Us";
 ob_start();
 ?>
+<link rel="stylesheet" href="./assets/styles/about.css">
 
 <section>
   <h2>Our Mission, Vision & Goals</h2>

@@ -1,129 +1,124 @@
 <?php
-$title = "Appointment";
+$title = "Terms and Conditions";
 ob_start();
 ?>
-<style>
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
-  }
-
-  .container {
-    max-width: 800px;
-    margin: 40px auto;
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-
-  h1 {
-    color: #007BFF;
-    margin-bottom: 20px;
-  }
-
-  p {
-    font-size: 1.1rem;
-    margin-bottom: 20px;
-  }
-
-  .button-group {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  button {
-    background-color: #007BFF;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-
-  button:hover {
-    background-color: #0056b3;
-  }
-
-  button.secondary {
-    background-color: #6c757d;
-  }
-
-  button.secondary:hover {
-    background-color: #5a6268;
-  }
-
-  /* Modal styles */
-  .modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    justify-content: center;
-    align-items: center;
-  }
-
-  .modal-content {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    width: 90%;
-    max-width: 500px;
-    text-align: center;
-  }
-
-  .modal-content h2 {
-    margin-top: 0;
-  }
-
-  .modal-content button {
-    margin-top: 10px;
-  }
-</style>
+<link rel="stylesheet" href="./assets/styles/appointments.css">
 
 <div class="container">
-  <h1>Book Your Appointment</h1>
-  <p>Welcome to the appointment page. Please click the button below to proceed with booking your appointment.</p>
-  <div class="button-group">
-    <button id="proceed-button">Proceed to Booking</button>
-    <button class="secondary" onclick="history.back()">Go Back</button>
+  <!-- Title Section -->
+  <div class="terms-title">
+    <h1>Terms and Conditions</h1>
+  </div>
+
+  <!-- Terms and Conditions Body Section -->
+  <div class="terms-content">
+    <p class="content-subheader">By using our appointment system, you agree to the following terms and conditions. Please read them carefully.</p>
+    <ol>
+      <li><strong>Appointment Booking</strong>
+        <ul>
+          <li>Appointments must be booked using the provided online form.</li>
+          <li>Booking an appointment does not guarantee a specific doctor or exact time unless confirmed by our staff.</li>
+          <li>You will receive a confirmation via call, text, or email after submitting your appointment request.</li>
+        </ul>
+      </li>
+      <li><strong>Patient Information</strong>
+        <ul>
+          <li>You agree to provide accurate and complete information when booking your appointment.</li>
+          <li>Any false or incomplete information may result in the cancellation of your appointment.</li>
+        </ul>
+      </li>
+      <li><strong>Appointment Changes and Cancellations</strong>
+        <ul>
+          <li>If you need to cancel or reschedule your appointment, please contact us at least 24 hours before your scheduled time.</li>
+          <li>Save&Smile Clinic reserves the right to reschedule or cancel appointments when necessary (e.g., emergencies, doctor availability).</li>
+        </ul>
+      </li>
+      <li><strong>Arrival and Late Policy</strong>
+        <ul>
+          <li>Please arrive at least 10 minutes before your scheduled appointment.</li>
+          <li>Late arrivals may lead to rescheduling, depending on the clinic’s schedule.</li>
+        </ul>
+      </li>
+      <li><strong>Privacy and Data Protection</strong>
+        <ul>
+          <li>All personal information you provide will be handled in accordance with our Privacy Policy.</li>
+          <li>We will not share your information with third parties without your consent, except where required by law.</li>
+        </ul>
+      </li>
+      <li><strong>Service Limitations</strong>
+        <ul>
+          <li>The online appointment system is available for general consultation requests.</li>
+          <li>Some services may require special arrangements or an in-person visit for proper assessment.</li>
+        </ul>
+      </li>
+      <li><strong>Health Disclaimer</strong>
+        <ul>
+          <li>Save&Smile Clinic’s online system is for booking appointments only.</li>
+          <li>Any medical advice, diagnosis, or treatment will be provided by a licensed healthcare professional during your actual visit.</li>
+        </ul>
+      </li>
+      <li><strong>Changes to These Terms</strong>
+        <ul>
+          <li>Save&Smile Clinic reserves the right to update or modify these Terms and Conditions at any time without prior notice.</li>
+          <li>Continued use of the appointment page after changes means you accept the updated terms.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="terms-conditions-footer">By using the Save-and-Smile Clinic Appointment page, you agree to our Terms and Conditions.</p>
+  </div>
+
+  <!-- Checkbox Section -->
+  <div class="terms-checkbox">
+    <form id="terms-form">
+      <label class="checkbox-label">
+        <input type="checkbox" id="agree-checkbox" required>
+        <span>I agree to the Terms and Conditions</span>
+      </label>
+      <div class="button-group-terms">
+        <button type="button" id="accept-button">Accept</button>
+        <button type="button" class="secondary" onclick="history.back()">Cancel</button>
+      </div>
+    </form>
   </div>
 </div>
 
-<div class="modal" id="terms-modal">
+<div class="modal" id="patient-type-modal">
   <div class="modal-content">
-    <h2>Terms and Conditions</h2>
-    <p>Please read and agree to the terms and conditions before proceeding.</p>
-    <form action="appointments-form.php" method="POST">
-      <label>
-        <input type="checkbox" name="agree_terms" required> I agree to the Terms and Conditions
-      </label><br>
-      <button type="submit">Proceed to Appointment Form</button>
-    </form>
-    <button onclick="closeModal()">Cancel</button>
+    <h2>Are you a new or existing patient?</h2>
+    <div class="button-group">
+      <button onclick="redirectToNewPatient()">New Patient</button>
+      <button onclick="redirectToExistingPatient()">Existing Patient</button>
+    </div>
+    <button onclick="closePatientTypeModal()">Cancel</button>
   </div>
 </div>
 
 <script>
   // JavaScript to handle modal display
-  const proceedButton = document.getElementById('proceed-button');
-  const termsModal = document.getElementById('terms-modal');
+  const acceptButton = document.getElementById('accept-button');
+  const agreeCheckbox = document.getElementById('agree-checkbox');
+  const patientTypeModal = document.getElementById('patient-type-modal');
 
-  proceedButton.addEventListener('click', () => {
-    termsModal.style.display = 'flex';
+  acceptButton.addEventListener('click', () => {
+    // Check if the checkbox is selected
+    if (agreeCheckbox.checked) {
+      patientTypeModal.style.display = 'flex'; // Show the modal
+    } else {
+      // Show a warning if the checkbox is not selected
+      alert('You must agree to the Terms and Conditions before proceeding.');
+    }
   });
 
-  function closeModal() {
-    termsModal.style.display = 'none';
+  function closePatientTypeModal() {
+    patientTypeModal.style.display = 'none'; // Hide the modal
+  }
+
+  function redirectToNewPatient() {
+    window.location.href = 'appointments-new-form.php'; // Redirect to new patient form
+  }
+
+  function redirectToExistingPatient() {
+    window.location.href = 'appointments-exist-form.php'; // Redirect to existing patient form
   }
 </script>
 
