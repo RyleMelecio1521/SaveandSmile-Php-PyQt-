@@ -44,6 +44,11 @@
         </a>
       </li>
     </ul>
+    <div class="footer-logo">
+      <a href="./home.php">
+        <img src="./assets/images/sas-logo.svg" alt="Save and Smile Logo"> <!-- Absolute path -->
+      </a>
+    </div>
   </footer>
 </body>
 </html>

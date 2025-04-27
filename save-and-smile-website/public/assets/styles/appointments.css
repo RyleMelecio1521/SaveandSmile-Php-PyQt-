@@ -180,3 +180,15 @@ button.secondary:hover {
     margin: 10px 0;
     font-size: 16px;
 }
+
+/* Style the form wrapper */
+.form-wrapper {
+    display: flex;
+    flex-direction: column; /* Stack the labels vertically */
+    gap: 15px; /* Add spacing between each label */
+    padding: 20px;
+    background: #ffffff; /* White background for the form */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+

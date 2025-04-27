@@ -3,16 +3,19 @@ $title = "Appointment Confirmation";
 ob_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
-    
-    $first_name = htmlspecialchars($_POST['first_name']);
-    $last_name = htmlspecialchars($_POST['last_name']);
-    $email = htmlspecialchars($_POST['email']);
-    $services = isset($_POST['services']) ? implode(', ', $_POST['services']) : 'None';
-    $appointmentDate = htmlspecialchars($_POST['appointment_date']);
-    $appointmentTime = htmlspecialchars($_POST['appointment_time']);
+    // Common fields for both forms
+    $first_name = htmlspecialchars($_POST['first_name'] ?? '');
+    $last_name = htmlspecialchars($_POST['last_name'] ?? '');
+    $email = htmlspecialchars($_POST['email'] ?? '');
+    $appointmentDate = htmlspecialchars($_POST['appointment_date'] ?? '');
+    $appointmentTime = htmlspecialchars($_POST['appointment_time'] ?? '');
+    $remarks = htmlspecialchars($_POST['remarks'] ?? '');
+
+    // Handle services (specific to appointments-new-form.php)
+    $services = isset($_POST['services']) ? htmlspecialchars($_POST['services']) : 'None';
 } else {
     // Redirect back to the form if accessed directly
-    header('Location: new-patient-form.php');
+    header('Location: appointments-index.php');
     exit;
 }
 ?>
@@ -61,13 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
 </style>
 <div class="ticket">
   <h2>Appointment Confirmed</h2>
-  <p><strong>Name:</strong> <?php echo $name; ?></p>
-  <p><strong>Email:</strong> <?php echo $email; ?></p>
-  <p><strong>Services:</strong> <?php echo $services; ?></p>
-  <p><strong>Date:</strong> <?php echo $appointmentDate; ?></p>
-  <p><strong>Time:</strong> <?php echo $appointmentTime; ?></p>
+  <p><strong>Name:</strong> <?php echo htmlspecialchars($first_name . ' ' . $last_name); ?></p>
+  <p><strong>Email:</strong> <?php echo htmlspecialchars($email); ?></p>
+  <p><strong>Services:</strong> <?php echo htmlspecialchars($services); ?></p>
+  <p><strong>Date:</strong> <?php echo htmlspecialchars($appointmentDate); ?></p>
+  <p><strong>Time:</strong> <?php echo htmlspecialchars($appointmentTime); ?></p>
+  <p><strong>Remarks:</strong> <?php echo htmlspecialchars($remarks); ?></p>
   <p>Thank you for booking your appointment. We look forward to seeing you soon!</p>
-  <form action="index.php" method="get">
+  <form action="home.php" method="get">
     <button type="submit">Go to Homepage</button>
   </form>
 </div>

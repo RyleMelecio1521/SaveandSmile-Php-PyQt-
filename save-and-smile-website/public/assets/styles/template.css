@@ -26,9 +26,9 @@ main {
     justify-content: space-between;
     align-items: center;
     background: #ffffff;
-    padding: 15px 20px;
+    padding: 16px 20px;
     z-index: 1000;
-    height: 60px; /* Explicitly set the navbar height */
+    height: 65px; /* Explicitly set the navbar height */
 }
 
 .navbar a {
@@ -103,4 +103,13 @@ main {
 .social-media a img:hover {
     transform: scale(1.2); /* Slightly enlarge the icon on hover */
     opacity: 0.8; /* Add a fade effect */
+}
+
+.footer-logo {
+    margin-right: 20px; /* Add spacing from the right edge */
+}
+
+.footer-logo img {
+    width: 100px; /* Adjust the size of the logo */
+    height: auto;
 }

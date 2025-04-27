@@ -4,7 +4,6 @@ ob_start();
 ?>
 <link rel="stylesheet" href="./assets/styles/home.css">
 
-<!-- Hero Section -->
 <section class="hero">
   <div class="hero-content">
     <h1>Welcome to Save and Smile Clinic</h1>
@@ -13,7 +12,6 @@ ob_start();
   </div>
 </section>
 
-<!-- About Us Section -->
 <section class="about">
   <div class="about-content">
     <div class="about-text">
@@ -22,48 +20,45 @@ ob_start();
       <a href="about.php" class="btn-secondary">See More</a>
     </div>
     <div class="about-image">
-      <img src="../images/about-us.jpg" alt="About Us">
+      <img src="./assets/images/about-us.jpg" alt="About Us">
     </div>
   </div>
 </section>
 
-<!-- Services Section -->
 <section class="services">
   <h2>Our Services</h2>
   <div class="service-list">
     <div class="service-item">
-      <img src="../images/dentistry.jpg" alt="General Dentistry">
+      <img src="./assets/images/dentistry.jpg" alt="General Dentistry">
       <h3>General Dentistry</h3>
       <p>Comprehensive dental care for all ages.</p>
     </div>
     <div class="service-item">
-      <img src="../images/checkup.jpg" alt="Medical Checkups">
+      <img src="./assets/images/checkup.jpg" alt="Medical Checkups">
       <h3>Medical Checkups</h3>
       <p>Regular health checkups to keep you healthy.</p>
     </div>
     <div class="service-item">
-      <img src="../images/specialized-care.jpg" alt="Specialized Care">
+      <img src="./assets/images/specialized-care.jpg" alt="Specialized Care">
       <h3>Specialized Care</h3>
       <p>Expert care tailored to your specific needs.</p>
     </div>
   </div>
 </section>
 
-<!-- Appointment Section -->
 <section class="appointment">
   <div class="appointment-content">
     <div class="appointment-text">
       <h2>Book an Appointment</h2>
       <p>Schedule a visit with our experienced doctors today.</p>
-      <a href="../appointments/public/index.php" class="btn-primary">Book Now</a>
+      <a href="appointments-index.php" class="btn-primary">Book Now</a>
     </div>
     <div class="appointment-image">
-      <img src="../images/appointment.jpg" alt="Book Appointment">
+      <img src="./assets/images/appointment.jpg" alt="Book Appointment">
     </div>
   </div>
 </section>
 
-<!-- Testimonials Section -->
 <section class="testimonials">
   <h2>What Our Clients Say</h2>
   <div class="testimonial-list">
@@ -80,5 +75,5 @@ ob_start();
 
 <?php
 $content = ob_get_clean();
-include '../templates/template.php';
+include './assets/templates/template.php';
 ?>
