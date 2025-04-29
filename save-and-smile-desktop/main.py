@@ -229,13 +229,13 @@ class new_patient_form(QDialog):
                 INSERT INTO appointment (
                     patient_id, first_name, last_name, middle_name, email, contact, 
                     appointment_date, services_availed, status, appointment_type, 
-                    approved_at, completed_at
+                    approved_at, completed_at, dob
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 patient_id, first_name, last_name, middle_name, email, contact_number,
                 current_timestamp, services, 'completed', 'walkin',
-                current_timestamp, current_timestamp
+                current_timestamp, current_timestamp, date_of_birth
             ))
 
             
