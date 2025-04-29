@@ -14,6 +14,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from google.auth.transport.requests import Request
 import base64
+from PyQt5.QtCore import QTimer
 
 
 SCOPES = ['https://www.googleapis.com/auth/gmail.send']
@@ -229,13 +230,13 @@ class new_patient_form(QDialog):
                 INSERT INTO appointment (
                     patient_id, first_name, last_name, middle_name, email, contact, 
                     appointment_date, services_availed, status, appointment_type, 
-                    approved_at, completed_at
+                    approved_at, completed_at, dob
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 patient_id, first_name, last_name, middle_name, email, contact_number,
                 current_timestamp, services, 'completed', 'walkin',
-                current_timestamp, current_timestamp
+                current_timestamp, current_timestamp, date_of_birth
             ))
 
             
@@ -339,6 +340,12 @@ class appointment_request(QDialog):
         self.controller = controller
         loadUi("save-and-smile-desktop/appointment_request.ui", self)
         self.load_appointments()
+
+        # Start a timer to refresh appointments every 30 seconds
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.load_appointments)
+        self.timer.start(5000)  # 30,000 milliseconds = 30 seconds
+
         self.confirm_button.clicked.connect(self.confirm_appointment)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
 
@@ -373,13 +380,38 @@ class appointment_request(QDialog):
 
         try:
             cursor = self.controller.db_conn.cursor()
-            cursor.execute("UPDATE appointment SET status = 'approved' WHERE appointment_id = %s", (appointment_id,))
-            self.controller.db_conn.commit()
+
+            # Get the appointment details
+            cursor.execute("""
+                SELECT first_name, last_name, email, appointment_date, services_availed 
+                FROM appointment 
+                WHERE appointment_id = %s
+            """, (appointment_id,))
+            result = cursor.fetchone()
+
+            if result:
+                first_name, last_name, email, appointment_date, services = result
+                formatted_date = appointment_date.strftime("%Y-%m-%d %H:%M:%S")
+
+                # Update the status
+                cursor.execute("UPDATE appointment SET status = 'approved', approved_at = NOW() WHERE appointment_id = %s", (appointment_id,))
+                self.controller.db_conn.commit()
+
+                # Send confirmation email
+                service = authenticate_google_account()
+                if service:
+                    subject = "Your Appointment is Confirmed"
+                    send_email(service, email, subject, first_name, last_name, formatted_date, services)
+
+                QMessageBox.information(self, "Success", f"Appointment {appointment_id} confirmed and email sent!")
+                self.load_appointments()
+            else:
+                QMessageBox.warning(self, "Not Found", "Could not find appointment details.")
+
             cursor.close()
 
-            QMessageBox.information(self, "Success", f"Appointment {appointment_id} confirmed!")
-            self.load_appointments()
         except Exception as e:
+            self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Error", f"Failed to confirm appointment:\n{e}")
 
 class appointment_list(QDialog):

@@ -6,22 +6,22 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1000</width>
-    <height>600</height>
+    <width>500</width>
+    <height>500</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(100, 100, 100);</string>
+   <string notr="true">background-color: #FFFFFF;</string>
   </property>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>390</x>
-     <y>70</y>
-     <width>221</width>
+     <x>0</x>
+     <y>40</y>
+     <width>501</width>
      <height>91</height>
     </rect>
    </property>
@@ -30,7 +30,10 @@
 color: rgb(255, 0, 127);</string>
    </property>
    <property name="text">
-    <string>ADMIN LOGIN</string>
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap>images/sas-logo.svg</pixmap>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -39,14 +42,17 @@ color: rgb(255, 0, 127);</string>
   <widget class="QLabel" name="label_2">
    <property name="geometry">
     <rect>
-     <x>190</x>
-     <y>190</y>
-     <width>141</width>
-     <height>31</height>
+     <x>20</x>
+     <y>180</y>
+     <width>121</width>
+     <height>20</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 18pt &quot;Rockwell&quot;;color: rgb(255, 255, 255);</string>
+    <string notr="true">Font: 75 14pt &quot;Roboto&quot;;
+Color: #323A42;
+Alignment: Center;
+</string>
    </property>
    <property name="text">
     <string>USERNAME</string>
@@ -58,28 +64,53 @@ color: rgb(255, 0, 127);</string>
   <widget class="QLineEdit" name="username">
    <property name="geometry">
     <rect>
-     <x>350</x>
-     <y>180</y>
-     <width>351</width>
-     <height>51</height>
+     <x>180</x>
+     <y>170</y>
+     <width>250</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: rgb(255, 255, 255);
-font: 12pt &quot;Rockwell&quot;;</string>
+    <string notr="true">QLineEdit {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QLineEdit:pressed {
+    border: 1px solid #7A2199;  /* Border color when pressed */
+}
+
+QLineEdit:focus {
+	color: #7A2199;
+    border: 1px solid #7A2199;  /* Border color when focused (clicked) */
+}
+
+QLineEdit:hover {
+	color: #7A2199;
+    border: 1px solid #7A2199;
+}
+
+</string>
    </property>
   </widget>
   <widget class="QLabel" name="label_3">
    <property name="geometry">
     <rect>
-     <x>190</x>
-     <y>270</y>
-     <width>141</width>
-     <height>31</height>
+     <x>20</x>
+     <y>250</y>
+     <width>121</width>
+     <height>20</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">font: 75 18pt &quot;Rockwell&quot;; color: rgb(255, 255, 255);</string>
+    <string notr="true">Font: 75 14pt &quot;Roboto&quot;;
+Color: #323A42;
+Alignment: Center;
+</string>
    </property>
    <property name="text">
     <string>PASSWORD</string>
@@ -91,30 +122,68 @@ font: 12pt &quot;Rockwell&quot;;</string>
   <widget class="QLineEdit" name="password">
    <property name="geometry">
     <rect>
-     <x>350</x>
-     <y>260</y>
-     <width>351</width>
-     <height>51</height>
+     <x>180</x>
+     <y>240</y>
+     <width>250</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: rgb(255, 255, 255);
-font: 12pt &quot;Rockwell&quot;;</string>
+    <string notr="true">QLineEdit {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QLineEdit:pressed {
+    border: 1px solid #7A2199;  /* Border color when pressed */
+}
+
+QLineEdit:focus {
+	color: #7A2199;
+    border: 1px solid #7A2199;  /* Border color when focused (clicked) */
+}
+
+QLineEdit:hover {
+	color: #7A2199;
+    border: 1px solid #7A2199;
+}
+
+</string>
    </property>
   </widget>
   <widget class="QPushButton" name="login_button">
    <property name="geometry">
     <rect>
-     <x>420</x>
-     <y>350</y>
+     <x>160</x>
+     <y>340</y>
      <width>171</width>
-     <height>41</height>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgb(158, 158, 158);
-font: 14pt &quot;Rockwell&quot;;
-color: rgb(255, 255, 255);</string>
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
    </property>
    <property name="text">
     <string>LOGIN</string>
