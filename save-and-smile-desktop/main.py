@@ -93,6 +93,7 @@ class AppController:
         self.existing_patient = existing_patient_form(self)
         self.appointment = appointment_request(self)
         self.list = appointment_list(self)
+        self.patient_list = patient_list(self)  # Add patient_list
 
         self.widget.addWidget(self.login)
         self.widget.addWidget(self.home)
@@ -101,6 +102,7 @@ class AppController:
         self.widget.addWidget(self.existing_patient)
         self.widget.addWidget(self.appointment)
         self.widget.addWidget(self.list)
+        self.widget.addWidget(self.patient_list)  # Add patient_list to widget stack
 
         self.widget.setCurrentWidget(self.login)
 
@@ -112,7 +114,8 @@ class AppController:
             "new_patient": self.new_patient,
             "existing_patient": self.existing_patient,
             "appointment": self.appointment,
-            "list":self.list
+            "list": self.list,
+            "patient_list": self.patient_list  # Add patient_list to navigation map
         }
         self.widget.setCurrentWidget(page_map[target])
 
@@ -164,6 +167,7 @@ class home_page(QDialog):
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
+        self.patient_list_button.clicked.connect(lambda: self.controller.navigate("patient_list"))  # Add navigation
 
 
 class walk_in(QDialog):
@@ -333,6 +337,37 @@ class existing_patient_form(QDialog):
         except Exception as e:
             self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Database Error", f"Error: {str(e)}")
+
+class patient_list(QDialog):
+    def __init__(self, controller):
+        super().__init__()
+        self.controller = controller
+        loadUi("save-and-smile-desktop/patient_list.ui", self)
+        self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.load_patient_list()
+
+    def load_patient_list(self):
+        try:
+            cursor = self.controller.db_conn.cursor()
+            cursor.execute("SELECT id, pat_fname, pat_lname, pat_email, pat_contact FROM patient ORDER BY pat_fname ASC")
+            patients = cursor.fetchall()
+
+            model = QStandardItemModel()
+            model.setHorizontalHeaderLabels(["ID", "First Name", "Last Name", "Email", "Contact"])
+
+            for row in patients:
+                items = [QStandardItem(str(field)) for field in row]
+                model.appendRow(items)
+
+            self.patient_list_view.setModel(model)
+            header = self.patient_list_view.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.Stretch)
+            cursor.close()
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load patient list: \n{e}")
 
 class appointment_request(QDialog):
     def __init__(self, controller):
