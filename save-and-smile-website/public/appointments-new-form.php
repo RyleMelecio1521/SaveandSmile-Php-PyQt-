@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $_SESSION['appointment']['marital_status'] = htmlspecialchars($_POST['marital_status']);
       $step = 2;
   } elseif ($step == 2) {
-      $_SESSION['appointment']['medical_history'] = $_POST['medical_history'] ?? [];
+      $_SESSION['appointment']['medical_history'] = $_POST['medical_history'] ?? '';
       $step = 3;
   } elseif ($step == 3) {
       $_SESSION['appointment']['dental_history'] = $_POST['dental_history'] ?? [];
@@ -77,14 +77,14 @@ ob_start();
     <div class="form-wrapper">
       <form method="POST">
         <input type="hidden" name="step" value="2">
-        <label><input type="checkbox" name="medical_history[]" value="hospitalization" <?php echo in_array('hospitalization', $_SESSION['appointment']['medical_history'] ?? []) ? 'checked' : ''; ?>> Hospitalization</label>
-        <label><input type="checkbox" name="medical_history[]" value="cns_disorder" <?php echo in_array('cns_disorder', $_SESSION['appointment']['medical_history'] ?? []) ? 'checked' : ''; ?>> CNS Disorder</label>
-        <label><input type="checkbox" name="medical_history[]" value="cvs_disorder" <?php echo in_array('cvs_disorder', $_SESSION['appointment']['medical_history'] ?? []) ? 'checked' : ''; ?>> CVS Disorder</label>
+        <label><input type="radio" name="medical_history" value="hospitalization" <?php echo ($_SESSION['appointment']['medical_history'] ?? '') == 'hospitalization' ? 'checked' : ''; ?>> Hospitalization</label>
+        <label><input type="radio" name="medical_history" value="cns_disorder" <?php echo ($_SESSION['appointment']['medical_history'] ?? '') == 'cns_disorder' ? 'checked' : ''; ?>> CNS Disorder</label>
+        <label><input type="radio" name="medical_history" value="cvs_disorder" <?php echo ($_SESSION['appointment']['medical_history'] ?? '') == 'cvs_disorder' ? 'checked' : ''; ?>> CVS Disorder</label>
         <div class="button-group">
             <button type="submit" name="back">Back</button>
             <button type="submit">Next</button>
         </div>
-    </form>
+      </form>
     </div>
   <?php elseif ($step == 3): ?>
     <h1>Dental History</h1>
@@ -93,8 +93,8 @@ ob_start();
         <input type="hidden" name="step" value="3">
         <label for="last_dental_visit">Last Dental Visit:</label>
         <input type="date" id="last_dental_visit" name="last_dental_visit" value="<?php echo $_SESSION['appointment']['last_dental_visit'] ?? ''; ?>"><br>
-        <label><input type="checkbox" name="dental_history[]" value="extraction" <?php echo in_array('extraction', $_SESSION['appointment']['dental_history'] ?? []) ? 'checked' : ''; ?>> Extraction</label>
-        <label><input type="checkbox" name="dental_history[]" value="arxn_to_anes" <?php echo in_array('arxn_to_anes', $_SESSION['appointment']['dental_history'] ?? []) ? 'checked' : ''; ?>> ARXN to Anesthesia</label>
+        <label><input type="radio" name="dental_history" value="extraction" <?php echo ($_SESSION['appointment']['dental_history'] ?? '') == 'extraction' ? 'checked' : ''; ?>> Extraction</label>
+        <label><input type="radio" name="dental_history" value="arxn_to_anes" <?php echo ($_SESSION['appointment']['dental_history'] ?? '') == 'arxn_to_anes' ? 'checked' : ''; ?>> ARXN to Anesthesia</label>
         <div class="button-group">
             <button type="submit" name="back">Back</button>
             <button type="submit">Next</button>

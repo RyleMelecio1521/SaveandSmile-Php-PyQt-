@@ -51,7 +51,7 @@ if (isset($_SESSION['appointment'])) {
     <h2>Appointment Confirmed</h2>
     <p><strong>Name:</strong> <?php echo htmlspecialchars($firstName . ' ' . $lastName); ?></p>
     <p><strong>Email:</strong> <?php echo htmlspecialchars($email); ?></p>
-    <p><strong>Services:</strong> <?php echo htmlspecialchars(implode(', ', $servicesAvailed)); ?></p>
+    <p><strong>Services:</strong> <?php echo htmlspecialchars($servicesAvailed); ?></p>
     <p><strong>Medical History:</strong> <?php echo htmlspecialchars(implode(', ', $medicalHistory)); ?></p>
     <p><strong>Dental History:</strong> <?php echo htmlspecialchars(implode(', ', $dentalHistory)); ?></p>
     <p><strong>Date:</strong> <?php echo htmlspecialchars($appointmentDate); ?></p>
