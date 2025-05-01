@@ -101,28 +101,28 @@ ob_start();
                     <input type="checkbox" name="medical_history[]" value="hospitalization" class="medical-checkbox"> Hospitalization
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="cns_disorder" class="medical-checkbox"> CNS Disorder
+                    <input type="checkbox" name="medical_history[]" value="cns disorder" class="medical-checkbox"> CNS Disorder
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="lung_disorder" class="medical-checkbox"> Lung/Respiratory Disorder
+                    <input type="checkbox" name="medical_history[]" value="lung disorder" class="medical-checkbox"> Lung/Respiratory Disorder
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="thyroid_disorder" class="medical-checkbox"> Thyroid Gland Disorder
+                    <input type="checkbox" name="medical_history[]" value="thyroid disorder" class="medical-checkbox"> Thyroid Gland Disorder
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="gi_disorder" class="medical-checkbox"> GI Disorder
+                    <input type="checkbox" name="medical_history[]" value="gi disorder" class="medical-checkbox"> GI Disorder
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="gut_disorder" class="medical-checkbox"> GUT Disorder
+                    <input type="checkbox" name="medical_history[]" value="gut disorder" class="medical-checkbox"> GUT Disorder
                 </label>
                 <label>
                     <input type="checkbox" name="medical_history[]" value="hepatitis" class="medical-checkbox"> Hepatitis
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="heart_disease" class="medical-checkbox"> Heart Disease
+                    <input type="checkbox" name="medical_history[]" value="heart disease" class="medical-checkbox"> Heart Disease
                 </label>
                 <label>
-                    <input type="checkbox" name="medical_history[]" value="blood_dyscrasias" class="medical-checkbox"> Blood Dyscrasias
+                    <input type="checkbox" name="medical_history[]" value="blood dyscrasias" class="medical-checkbox"> Blood Dyscrasias
                 </label>
                 <label>
                     <input type="checkbox" name="medical_history[]" value="hypertension" class="medical-checkbox"> Hypertension
@@ -272,18 +272,18 @@ ob_start();
       <input type="hidden" name="dental_history" value="<?php echo htmlspecialchars(implode(', ', $_SESSION['dental_history'] ?? [])); ?>">
       <input type="hidden" name="services_availed" value="<?php echo htmlspecialchars($_SESSION['services_availed'] ?? ''); ?>">
       <input type="hidden" name="last_dental_visit" value="<?php echo htmlspecialchars($_SESSION['last_dental_visit'] ?? ''); ?>">
-      <!-- Appointment Date and Time -->
+       <!-- Appointment Date and Time -->
       <label for="appointment_date">Pick a Date:</label>
       <input type="text" id="appointment_date" name="appointment_date" required><br>
 
       <label for="appointment_time">Pick a Time:</label>
-      <select id="appointment_time" name="appointment_time" required>
-        <option value="9:30">9:30 AM</option>
-        <option value="10:30">10:30 AM</option>
-        <option value="11:30">11:30 AM</option>
-        <option value="1:30">1:30 PM</option>
-        <option value="2:30">2:30 PM</option>
-        <option value="3:30">3:30 PM</option>
+      <select id="appointment_time" name="appointment_time" required disabled>
+        <option value="09:30:00">9:30 AM</option>
+        <option value="10:30:00">10:30 AM</option>
+        <option value="11:30:00">11:30 AM</option>
+        <option value="13:30:00">1:30 PM</option>
+        <option value="14:30:00">2:30 PM</option>
+        <option value="15:30:00">3:30 PM</option>
       </select><br>
 
       <label for="remarks">Additional Concerns:</label>
@@ -296,24 +296,71 @@ ob_start();
     </form>
 
     <!-- Include Flatpickr Library -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script>
-      // Initialize Flatpickr
-      flatpickr("#appointment_date", {
-        minDate: "today", // Disable past dates
-        disable: [
-          function(date) {
-            // Disable weekends (Saturday = 6, Sunday = 0)
-            return (date.getDay() === 0 || date.getDay() === 6);
-          }
-        ],
-        dateFormat: "Y-m-d", // Format the date as YYYY-MM-DD
-        onChange: function(selectedDates, dateStr, instance) {
-          console.log("Selected date:", dateStr); // Debugging output
-        }
-      });
-    </script>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+      <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+      <script>
+          const timeSelect = document.getElementById("appointment_time");
+          const allSlots = ["09:30:00", "10:30:00", "11:30:00", "13:30:00", "14:30:00", "15:30:00"];
+          let bookedSlots = {};
+
+          // Initialize Flatpickr for the date input
+          const datePicker = flatpickr("#appointment_date", {
+              minDate: "today",
+              dateFormat: "Y-m-d",
+              disable: [
+                  function(date) {
+                      // First check weekends
+                      if (date.getDay() === 0 || date.getDay() === 6) {
+                          return true;
+                      }
+                      
+                      // Then check fully booked days
+                      const dateStr = date.toISOString().split('T')[0];
+                      const bookedForDay = bookedSlots[dateStr] || [];
+                      return bookedForDay.length >= allSlots.length;
+                  }
+              ],
+              onChange: function(selectedDates, dateStr) {
+                  timeSelect.disabled = false;
+                  timeSelect.innerHTML = "";
+
+                  const bookedForDay = bookedSlots[dateStr] || [];
+                  
+                  allSlots.forEach(slot => {
+                      const isBooked = bookedForDay.includes(slot);
+                      const timeParts = slot.split(':');
+                      const hour = parseInt(timeParts[0]);
+                      const displayTime = `${hour > 12 ? hour - 12 : hour}:${timeParts[1]} ${hour >= 12 ? 'PM' : 'AM'}`;
+                      
+                      const option = new Option(
+                          `${displayTime}${isBooked ? ' (Booked)' : ''}`,
+                          slot,
+                          false,
+                          isBooked
+                      );
+                      option.disabled = isBooked;
+                      timeSelect.add(option);
+                  });
+              }
+          });
+
+          // Fetch booked slots and update Flatpickr disable function
+          fetch('get_booked_slots.php')
+              .then(response => response.json())
+              .then(data => {
+                  bookedSlots = data;
+
+                  datePicker.set('disable', [
+                      function(date) {
+                          const dateStr = date.toISOString().split('T')[0]; // Format date (YYYY-MM-DD)
+                          const booked = bookedSlots[dateStr] || [];
+                          return date.getDay() === 0 || date.getDay() === 6 || booked.length === allSlots.length;
+                      }
+                  ]);
+              })
+              .catch(error => console.error("Error fetching booked slots:", error));
+      </script>
   <?php endif; ?>
 </div>
 

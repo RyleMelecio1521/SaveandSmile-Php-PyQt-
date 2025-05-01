@@ -89,7 +89,7 @@ QPushButton:pressed {
     <string>WALK IN</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="patient_list_button">
+  <widget class="QPushButton" name="patient_record_button">
    <property name="geometry">
     <rect>
      <x>30</x>
@@ -120,7 +120,7 @@ QPushButton:pressed {
 </string>
    </property>
    <property name="text">
-    <string>PATIENT LIST</string>
+    <string>PATIENT RECORD</string>
    </property>
   </widget>
   <widget class="QPushButton" name="appointment_request_button">
@@ -194,7 +194,7 @@ QPushButton:pressed {
   <zorder>label_2</zorder>
   <zorder>label</zorder>
   <zorder>walk_in_button</zorder>
-  <zorder>patient_list_button</zorder>
+  <zorder>patient_record_button</zorder>
   <zorder>appointment_request_button</zorder>
   <zorder>appointment_list_button</zorder>
  </widget>

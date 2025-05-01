@@ -206,7 +206,7 @@ QLineEdit:hover {
 </string>
    </property>
   </widget>
-  <widget class="QPushButton" name="search_button">
+  <widget class="QPushButton" name="next_button">
    <property name="geometry">
     <rect>
      <x>530</x>
@@ -237,7 +237,7 @@ QPushButton:pressed {
 </string>
    </property>
    <property name="text">
-    <string>SEARCH</string>
+    <string>NEXT</string>
    </property>
   </widget>
   <widget class="QLabel" name="label_14">

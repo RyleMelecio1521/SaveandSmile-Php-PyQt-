@@ -88,7 +88,7 @@ Alignment: Center;
 </string>
    </property>
    <property name="text">
-    <string>FIRST NAME</string>
+    <string>FIRST NAME *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -146,7 +146,7 @@ Alignment: Center;
 </string>
    </property>
    <property name="text">
-    <string>LAST NAME</string>
+    <string>LAST NAME *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -190,7 +190,7 @@ Alignment: Center;
 </string>
    </property>
    <property name="text">
-    <string>ADDRESS</string>
+    <string>ADDRESS *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -384,7 +384,7 @@ Alignment: Center;
 </string>
    </property>
    <property name="text">
-    <string>DATE OF BIRTH</string>
+    <string>DATE OF BIRTH *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignCenter</set>
@@ -424,6 +424,9 @@ QLineEdit:hover {
 }
 
 </string>
+   </property>
+   <property name="calendarPopup">
+    <bool>true</bool>
    </property>
   </widget>
   <widget class="QLabel" name="label_11">
@@ -487,7 +490,7 @@ QLineEdit:hover {
     <string/>
    </property>
   </widget>
-  <widget class="QPushButton" name="submit_button">
+  <widget class="QPushButton" name="next_button">
    <property name="geometry">
     <rect>
      <x>530</x>
@@ -518,7 +521,7 @@ QPushButton:pressed {
 </string>
    </property>
    <property name="text">
-    <string>SUBMIT</string>
+    <string>NEXT</string>
    </property>
   </widget>
   <widget class="QLineEdit" name="office_address">
@@ -742,32 +745,72 @@ QComboBox::down-arrow {
    </property>
    <item>
     <property name="text">
-     <string>DIAGNOSTIC SERVICES</string>
+     <string>oral consultation</string>
     </property>
    </item>
    <item>
     <property name="text">
-     <string>ORTHODONTICS</string>
+     <string>oral prophylaxis</string>
     </property>
    </item>
    <item>
     <property name="text">
-     <string>COSMETIC DENTISRY</string>
+     <string>restorative treatment</string>
     </property>
    </item>
    <item>
     <property name="text">
-     <string>SURGICAL PROCEDURES</string>
+     <string>tooth extraction</string>
     </property>
    </item>
    <item>
     <property name="text">
-     <string>PREVENTIVE CARE</string>
+     <string>dentures</string>
     </property>
    </item>
    <item>
     <property name="text">
-     <string>RESTORATIVE DENTISTRY</string>
+     <string>crowns veneers</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>root canal treatment</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>braces</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>cosmetic dentistry</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>teeth whitening</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>pediatric dentistry</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>dental xray</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>oral surgery</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>dental implants</string>
     </property>
    </item>
   </widget>
