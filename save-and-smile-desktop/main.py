@@ -791,7 +791,7 @@ class existing_dental_history(QDialog):
             self.controller.navigate("home")
 
         except Exception as e:
-            self.controller.db_conn.rollback()  # 💡 Ensure DB is usable again
+            self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Database Error", f"An error occurred: {e}")
 
 
@@ -883,7 +883,6 @@ class appointment_request(QDialog):
         try:
             cursor = self.controller.db_conn.cursor()
 
-            # Get the appointment details
             cursor.execute("""
                 SELECT first_name, last_name, email, appointment_date, services_availed 
                 FROM appointment 
@@ -922,7 +921,7 @@ class patient_record(QDialog):
         self.controller = controller
         loadUi("save-and-smile-desktop/patient_record.ui", self)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
-        self.load_patient_record()
+        self.search_patient.textChanged.connect(self.search_patient_records)
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.load_patient_record)
@@ -931,6 +930,8 @@ class patient_record(QDialog):
     def showEvent(self, event):
         super().showEvent(event)
         self.timer.start(5000)
+        self.search_patient.clear()
+        self.load_patient_record()
 
     def hideEvent(self, event):
         super().hideEvent(event)
@@ -960,6 +961,44 @@ class patient_record(QDialog):
 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load patient records:\n{e}")
+    
+    def search_patient_records(self):
+        keyword = self.search_patient.text().strip()
+        
+        if keyword == "":
+            self.timer.start(10000)
+            self.load_patient_record()
+            return
+
+        self.timer.stop()
+
+        query = """
+            SELECT id, pat_fname, pat_lname, pat_email, pat_contact 
+            FROM patient 
+            WHERE pat_fname ILIKE %s OR pat_lname ILIKE %s 
+            ORDER BY created_at DESC
+        """
+        param = f"%{keyword}%"
+        self.load_patients_from_query(query, (param, param))
+    
+    def load_patients_from_query(self, query, params=None):
+        try:
+            cursor = self.controller.db_conn.cursor()
+            cursor.execute(query, params if params else ())
+            rows = cursor.fetchall()
+
+            model = QStandardItemModel()
+            model.setHorizontalHeaderLabels(["ID", "FIRST NAME", "LAST NAME", "EMAIL", "CONTACT"])
+
+            for row in rows:
+                items = [QStandardItem(str(field)) for field in row]
+                model.appendRow(items)
+
+            self.patient_record_view.setModel(model)
+            self.patient_record_view.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+            cursor.close()
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load patients:\n{e}")
 
 class appointment_list(QDialog):
     def __init__(self, controller):
@@ -968,10 +1007,13 @@ class appointment_list(QDialog):
         loadUi("save-and-smile-desktop/appointment_list.ui", self)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
     
+
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.load_appointment_list)
         self.timer.start(5000)
     
+        self.completed_button.clicked.connect(self.complete_appointment)
+
     def showEvent(self, event):
         super().showEvent(event)
         self.load_appointment_list()
@@ -1000,6 +1042,80 @@ class appointment_list(QDialog):
             cursor.close()
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load appointments: \n{e}")
+
+    def complete_appointment(self):
+        selected = self.appointment_list_view.selectionModel().selectedRows()
+        if not selected:
+            QMessageBox.warning(self, "No Selection", "Please select a row first.")
+            return
+
+        index = selected[0]
+        appointment_id = int(index.sibling(index.row(), 0).data())
+
+        try:
+            cursor = self.controller.db_conn.cursor()
+
+            # Fetch appointment details
+            cursor.execute("""
+                SELECT first_name, last_name, email, contact, appointment_date 
+                FROM appointment 
+                WHERE appointment_id = %s
+            """, (appointment_id,))
+            result = cursor.fetchone()
+
+            if not result:
+                QMessageBox.warning(self, "Not Found", "Appointment not found.")
+                return
+
+            first_name, last_name, email, contact, appointment_date = result
+
+            # Check if patient exists by email OR (first_name + last_name)
+            cursor.execute("""
+                SELECT id FROM patient 
+                WHERE PAT_EMAIL = %s OR (PAT_FNAME = %s AND PAT_LNAME = %s)
+            """, (email, first_name, last_name))
+            patient = cursor.fetchone()
+
+            if patient:
+                patient_id = patient[0]
+            else:
+                # Insert new patient with minimal info
+                cursor.execute("""
+                    INSERT INTO patient (PAT_FNAME, PAT_LNAME, PAT_EMAIL, PAT_CONTACT, PAT_DOB, PAT_ADDRESS)
+                    VALUES (%s, %s, %s, %s, CURRENT_DATE, '')
+                    RETURNING id
+                """, (first_name, last_name, email, contact))
+                patient_id = cursor.fetchone()[0]
+
+            # Transfer medical history if it exists
+            cursor.execute("""
+                INSERT INTO medical_history (patient_id, condition_name)
+                SELECT %s, condition_name FROM temp_medical_history
+                WHERE appointment_id = %s
+            """, (patient_id, appointment_id))
+
+            # Transfer dental history if it exists
+            cursor.execute("""
+                INSERT INTO dentist_history (patient_id, visit_date, procedure_done)
+                SELECT %s, visit_date, procedure_done FROM temp_dental_history
+                WHERE appointment_id = %s
+            """, (patient_id, appointment_id))
+
+            # Update appointment status to completed
+            cursor.execute("UPDATE appointment SET status = 'completed' WHERE appointment_id = %s", (appointment_id,))
+
+            # Optionally clean up temp data
+            cursor.execute("DELETE FROM temp_medical_history WHERE appointment_id = %s", (appointment_id,))
+            cursor.execute("DELETE FROM temp_dental_history WHERE appointment_id = %s", (appointment_id,))
+
+            self.controller.db_conn.commit()
+
+            QMessageBox.information(self, "Success", f"Appointment {appointment_id} completed.")
+            self.load_appointment_list()
+
+        except Exception as e:
+            self.controller.db_conn.rollback()
+            QMessageBox.critical(self, "Error", f"Failed to complete appointment:\n{e}")
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)

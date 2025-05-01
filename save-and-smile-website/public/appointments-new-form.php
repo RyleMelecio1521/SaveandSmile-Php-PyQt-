@@ -21,14 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Clear session data for previous steps
         unset($_SESSION['medical_history'], $_SESSION['dental_history'], $_SESSION['services_availed'], $_SESSION['appointment_date'], $_SESSION['appointment_time'], $_SESSION['remarks']);
     } elseif ($step == 2) {
-        // Save Step 2 data to the session
         $_SESSION['medical_history'] = isset($_POST['medical_history']) ? $_POST['medical_history'] : [];
         $step = 3;
 
         // Clear session data for previous steps
         unset($_SESSION['dental_history'], $_SESSION['services_availed'], $_SESSION['appointment_date'], $_SESSION['appointment_time'], $_SESSION['remarks']);
     } elseif ($step == 3) {
-        // Save Step 3 data to the session
         $_SESSION['dental_history'] = isset($_POST['dental_history']) ? $_POST['dental_history'] : [];
         $_SESSION['last_dental_visit'] = isset($_POST['last_dental_visit']) ? $_POST['last_dental_visit'] : null;
         $step = 4;
@@ -260,7 +258,7 @@ ob_start();
   <?php elseif ($step == 5): ?>
     <h1>Appointment Schedule</h1>
     <form method="POST" action="appointments-confirmation.php">
-      <!-- Include hidden inputs for all previous data -->
+      
       <input type="hidden" name="first_name" value="<?php echo htmlspecialchars($_SESSION['first_name'] ?? ''); ?>">
       <input type="hidden" name="last_name" value="<?php echo htmlspecialchars($_SESSION['last_name'] ?? ''); ?>">
       <input type="hidden" name="middle_name" value="<?php echo htmlspecialchars($_SESSION['middle_name'] ?? ''); ?>">
@@ -268,8 +266,15 @@ ob_start();
       <input type="hidden" name="dob" value="<?php echo htmlspecialchars($_SESSION['dob'] ?? ''); ?>">
       <input type="hidden" name="contact" value="<?php echo htmlspecialchars($_SESSION['contact'] ?? ''); ?>">
       <input type="hidden" name="email" value="<?php echo htmlspecialchars($_SESSION['email'] ?? ''); ?>">
-      <input type="hidden" name="medical_history" value="<?php echo htmlspecialchars(implode(', ', $_SESSION['medical_history'] ?? [])); ?>">
-      <input type="hidden" name="dental_history" value="<?php echo htmlspecialchars(implode(', ', $_SESSION['dental_history'] ?? [])); ?>">
+
+        <?php foreach ($_SESSION['medical_history'] ?? [] as $med): ?>
+        <input type="hidden" name="medical_history[]" value="<?php echo htmlspecialchars($med); ?>">
+        <?php endforeach; ?>
+
+        <?php foreach ($_SESSION['dental_history'] ?? [] as $dent): ?>
+            <input type="hidden" name="dental_history[]" value="<?php echo htmlspecialchars($dent); ?>">
+        <?php endforeach; ?>
+
       <input type="hidden" name="services_availed" value="<?php echo htmlspecialchars($_SESSION['services_availed'] ?? ''); ?>">
       <input type="hidden" name="last_dental_visit" value="<?php echo htmlspecialchars($_SESSION['last_dental_visit'] ?? ''); ?>">
        <!-- Appointment Date and Time -->

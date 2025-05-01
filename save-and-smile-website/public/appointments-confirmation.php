@@ -12,36 +12,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
     $contact = htmlspecialchars($_POST['contact']);
     $email = htmlspecialchars($_POST['email']);
     
-    $medicalHistory = isset($_POST['medical_history']) ? $_POST['medical_history'] : [];
-    $dentalHistory = isset($_POST['dental_history']) ? $_POST['dental_history'] : [];
+    $medical_history = $_POST['medical_history'] ?? [];
+    $dental_history = $_POST['dental_history'] ?? [];
     $lastDentalVisit = isset($_POST['last_dental_visit']) ? $_POST['last_dental_visit'] : null;
 
     $servicesAvailed = $_POST['services_availed'] ?? '';
     
-    $appointmentDate = htmlspecialchars($_POST['appointment_date']);
-    $appointmentTime = htmlspecialchars($_POST['appointment_time']);
+    $medical_history = $_SESSION['medical_history'] ?? [];
+    $dental_history = $_SESSION['dental_history'] ?? [];
     $remarks = htmlspecialchars($_POST['remarks']);
     $appointmentDateTimeFormatted = date('Y-m-d H:i:s', strtotime("$appointmentDate $appointmentTime"));
     $appointment_type = 'online';
-    // echo "<pre>";
-    // echo "First Name: " . var_export($firstName, true) . "\n";
-    // echo "Last Name: " . var_export($lastName, true) . "\n";
-    // echo "Email: " . var_export($email, true) . "\n";
-    // echo "DOB: " . var_export($dob, true) . "\n";
-    // echo "Contact: " . var_export($contact, true) . "\n";
-    // echo "Appointment Date: " . var_export($appointmentDateTimeFormatted, true) . "\n";
-    // echo "Services: " . var_export($servicesAvailed, true) . "\n";
-    // echo "Remarks: " . var_export($remarks, true) . "\n";
-    // echo "Appointment Type: " . var_export($appointment_type, true) . "\n";
-    // echo "last_dental_visit: " . var_export($lastDentalVisit, true) . "\n";
-    // echo "Dental History: ";
-    // if (!empty($dentalHistory)) {
-    //     echo implode(", ", $dentalHistory); // Join the dental history items with commas
-    // } else {
-    //     echo "No dental history selected."; // If empty, show a message
-    // }
-    // echo "</pre>";
+    echo "<pre>";
+    echo "First Name: " . var_export($firstName, true) . "\n";
+    echo "Last Name: " . var_export($lastName, true) . "\n";
+    echo "Middle Name: " . var_export($middleName, true) . "\n";
+    echo "Email: " . var_export($email, true) . "\n";
+    echo "DOB: " . var_export($dob, true) . "\n";
+    echo "Contact: " . var_export($contact, true) . "\n";
+    echo "Address: " . var_export($address, true) . "\n";
+    echo "Appointment Date: " . var_export($appointmentDateTimeFormatted, true) . "\n";
+    echo "Services: " . var_export($servicesAvailed, true) . "\n";
+    echo "Remarks: " . var_export($remarks, true) . "\n";
+    echo "Appointment Type: " . var_export($appointment_type, true) . "\n";
+    echo "Last Dental Visit: " . var_export($lastDentalVisit, true) . "\n";
 
+    echo 'Medical History: ';
+    if (!empty($_SESSION['medical_history'])) {
+        echo implode(', ', $_SESSION['medical_history']);
+    } else {
+        echo 'None';
+    }
+
+    echo '<br>Dental History: ';
+    if (!empty($_SESSION['dental_history'])) {
+        echo implode(', ', $_SESSION['dental_history']);
+    } else {
+        echo 'None';
+    }
+    echo "</pre>";
     try {
       // Insert the appointment into the appointment table
       $sql = "INSERT INTO appointment (first_name, last_name, middle_name, email, contact, appointment_date, services_availed, remarks, status, appointment_type, DOB) 

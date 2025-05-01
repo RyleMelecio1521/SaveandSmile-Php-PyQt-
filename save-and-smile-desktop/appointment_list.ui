@@ -16,7 +16,7 @@
   <property name="styleSheet">
    <string notr="true">background-color: #FFFFFF;</string>
   </property>
-  <widget class="QPushButton" name="approve">
+  <widget class="QPushButton" name="completed_button">
    <property name="geometry">
     <rect>
      <x>240</x>
@@ -47,7 +47,7 @@ QPushButton:pressed {
 </string>
    </property>
    <property name="text">
-    <string>APPROVE</string>
+    <string>COMPLETED</string>
    </property>
   </widget>
   <widget class="QTableView" name="appointment_list_view">
@@ -263,7 +263,7 @@ QPushButton:pressed {
    </property>
   </widget>
   <zorder>appointment_list_view</zorder>
-  <zorder>approve</zorder>
+  <zorder>completed_button</zorder>
   <zorder>label_3</zorder>
   <zorder>go_back_button</zorder>
   <zorder>cancel</zorder>
