@@ -94,11 +94,15 @@ class AppController:
         self.existing_patient = existing_patient_form(self)
         self.appointment = appointment_request(self)
         self.list = appointment_list(self)
+<<<<<<< HEAD
         self.medical_history = medical_history(self)
         self.dental_history = dental_history(self)
         self.existing_medical_history = existing_medical_history(self)
         self.existing_dental_history = existing_dental_history(self)
         self.patient_record = patient_record(self)
+=======
+        self.patient_list = patient_list(self)  # Add patient_list
+>>>>>>> f367f1a00697b9ba847ed8d67d4b769139247e93
 
         self.widget.addWidget(self.login)
         self.widget.addWidget(self.home)
@@ -107,11 +111,15 @@ class AppController:
         self.widget.addWidget(self.existing_patient)
         self.widget.addWidget(self.appointment)
         self.widget.addWidget(self.list)
+<<<<<<< HEAD
         self.widget.addWidget(self.medical_history)
         self.widget.addWidget(self.dental_history)
         self.widget.addWidget(self.existing_medical_history)
         self.widget.addWidget(self.existing_dental_history)
         self.widget.addWidget(self.patient_record)
+=======
+        self.widget.addWidget(self.patient_list)  # Add patient_list to widget stack
+>>>>>>> f367f1a00697b9ba847ed8d67d4b769139247e93
 
         self.widget.setCurrentWidget(self.login)
 
@@ -123,12 +131,17 @@ class AppController:
             "new_patient": self.new_patient,
             "existing_patient": self.existing_patient,
             "appointment": self.appointment,
+<<<<<<< HEAD
             "list":self.list,
             "medical_history": self.medical_history,
             "dental_history": self.dental_history,
             "existing_medical_history": self.existing_medical_history,
             "existing_dental_history": self.existing_dental_history,
             "patient_record": self.patient_record,
+=======
+            "list": self.list,
+            "patient_list": self.patient_list  # Add patient_list to navigation map
+>>>>>>> f367f1a00697b9ba847ed8d67d4b769139247e93
         }
         self.widget.setCurrentWidget(page_map[target])
 
@@ -191,7 +204,12 @@ class home_page(QDialog):
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
+<<<<<<< HEAD
         self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+=======
+        self.patient_list_button.clicked.connect(lambda: self.controller.navigate("patient_list"))  # Add navigation
+
+>>>>>>> f367f1a00697b9ba847ed8d67d4b769139247e93
 
 class walk_in(QDialog):
     def __init__(self, controller):
@@ -729,6 +747,37 @@ class existing_dental_history(QDialog):
             self.controller.db_conn.rollback()  # 💡 Ensure DB is usable again
             QMessageBox.critical(self, "Database Error", f"An error occurred: {e}")
 
+
+class patient_list(QDialog):
+    def __init__(self, controller):
+        super().__init__()
+        self.controller = controller
+        loadUi("save-and-smile-desktop/patient_list.ui", self)
+        self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.load_patient_list()
+
+    def load_patient_list(self):
+        try:
+            cursor = self.controller.db_conn.cursor()
+            cursor.execute("SELECT id, pat_fname, pat_lname, pat_email, pat_contact FROM patient ORDER BY pat_fname ASC")
+            patients = cursor.fetchall()
+
+            model = QStandardItemModel()
+            model.setHorizontalHeaderLabels(["ID", "First Name", "Last Name", "Email", "Contact"])
+
+            for row in patients:
+                items = [QStandardItem(str(field)) for field in row]
+                model.appendRow(items)
+
+            self.patient_list_view.setModel(model)
+            header = self.patient_list_view.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.Stretch)
+            cursor.close()
+        except Exception as e:
+            QMessageBox.critical(self, "Error", f"Failed to load patient list: \n{e}")
 
 class appointment_request(QDialog):
     def __init__(self, controller):
