@@ -212,10 +212,30 @@ class new_patient_form(QDialog):
         self.next_button.clicked.connect(self.validate_and_go_next)
         self.date_of_birth.setDate(QDate())
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.first_name.clear()
+        self.last_name.clear()
+        self.middle_name.clear()
+        self.address.clear()
+        self.occupation.clear()
+        self.contact_number.clear()
+        self.office_address.clear()
+        self.email.clear()
+        self.emergency_cont_num.clear()
+
+        
+        self.date_of_birth.setDate(QDate())
+
+        
+        self.services_combo_box.setCurrentIndex(0)
+
+        self.controller.set_patient_data({})
+
     def validate_and_go_next(self):
-        first_name = self.first_name.text().strip().tolower()
-        last_name = self.last_name.text().strip().tolower()
-        address = self.address.text().strip().tolower()
+        first_name = self.first_name.text().strip().lower()
+        last_name = self.last_name.text().strip().lower()
+        address = self.address.text().strip().lower()
 
         if not first_name or not last_name or not address or not self.date_of_birth.text().strip():
             QMessageBox.warning(self, "Missing Input", "Please fill out all required fields.")
@@ -232,13 +252,13 @@ class new_patient_form(QDialog):
         self.controller.patient_data["last_name"] = last_name
         self.controller.patient_data["address"] = address
         self.controller.patient_data["date_of_birth"] = dob
-        self.controller.patient_data["middle_name"] = self.middle_name.text().strip().tolower()
-        self.controller.patient_data["occupation"] = self.occupation.text().strip().tolower()
+        self.controller.patient_data["middle_name"] = self.middle_name.text().strip().lower()
+        self.controller.patient_data["occupation"] = self.occupation.text().strip().lower()
         self.controller.patient_data["contact_number"] = self.contact_number.text().strip()
         self.controller.patient_data["office_address"] = self.office_address.text().strip()
-        self.controller.patient_data["email"] = self.email.text().strip().tolower()
+        self.controller.patient_data["email"] = self.email.text().strip().lower()
         self.controller.patient_data["emergency_cont_num"] = self.emergency_cont_num.text().strip()
-        self.controller.patient_data["services"] = self.services_combo_box.currentText().strip().tolower()
+        self.controller.patient_data["services"] = self.services_combo_box.currentText().strip().lower()
 
         self.controller.navigate("medical_history")
 
@@ -268,6 +288,16 @@ class medical_history(QDialog):
         self.next_button.clicked.connect(self.save_and_next)
 
         self.none_checkbox.stateChanged.connect(self.toggle_checkboxes)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.reset_checkboxes()
+
+    def reset_checkboxes(self):
+        self.none_checkbox.setChecked(False)
+        for checkbox in self.other_checkboxes:
+            checkbox.setChecked(False)
+            checkbox.setEnabled(True)
 
     def toggle_checkboxes(self, state):
         if state == Qt.Checked:
@@ -325,9 +355,13 @@ class dental_history(QDialog):
         # Set the initial state
         self.set_initial_state()
 
-        # Connect buttons
+        
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("medical_history"))
         self.submit_button.clicked.connect(self.submit_dental_history)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.set_initial_state()
 
     def set_initial_state(self):
         # Initially set to 'No Dental History'
@@ -475,6 +509,13 @@ class existing_patient_form(QDialog):
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.next_button.clicked.connect(self.search_and_create_appointment)
 
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.first_name.clear()
+        self.last_name.clear()
+        self.email.clear()
+        self.services_combo_box.setCurrentIndex(0)
+
     def search_and_create_appointment(self):
         first_name = self.first_name.text().strip().lower()
         last_name = self.last_name.text().strip().lower()
@@ -558,13 +599,23 @@ class existing_medical_history(QDialog):
         self.next_button.clicked.connect(self.save_and_next)
         self.no_checkbox.stateChanged.connect(self.toggle_checkboxes)
         self.yes_checkbox.stateChanged.connect(self.toggle_checkboxes)
-        self.loaded = False
+        
     
     def showEvent(self, event):
         super().showEvent(event)
-        if not self.loaded:
-            self.load_existing_conditions()
-            self.loaded = True
+        self.reset_checkboxes()
+        self.load_existing_conditions()
+            
+
+    def reset_checkboxes(self):
+        self.disabled_from_db.clear()
+
+        for checkbox in self.other_checkboxes:
+            checkbox.setChecked(False)
+            checkbox.setEnabled(False)
+
+        self.no_checkbox.setChecked(False)
+        self.yes_checkbox.setChecked(False)
 
     def load_existing_conditions(self):
         try:
@@ -648,6 +699,20 @@ class existing_dental_history(QDialog):
 
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("existing_medical_history"))
         self.submit_button.clicked.connect(self.submit_dental_history)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.reset_checkboxes()
+    
+    def reset_checkboxes(self):
+        self.no_checkbox.setChecked(False)
+        self.yes_checkbox.setChecked(False)
+        self.dental_visit_date.clear()
+        self.dental_visit_date.setEnabled(False)
+        
+        for checkbox in self.dental_checkboxes:
+            checkbox.setChecked(False)
+            checkbox.setEnabled(False)
 
     def set_initial_state(self):
         self.no_checkbox.setChecked(False)
@@ -775,6 +840,15 @@ class appointment_request(QDialog):
 
         self.confirm_button.clicked.connect(self.confirm_appointment)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
+    
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.load_appointments()
+        self.timer.start(5000)
+
+    def hideEvent(self, event):
+        super().hideEvent(event)
+        self.timer.stop()
 
     def load_appointments(self):
         try:
@@ -850,6 +924,18 @@ class patient_record(QDialog):
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.load_patient_record()
 
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.load_patient_record)
+        self.timer.start(10000)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.timer.start(5000)
+
+    def hideEvent(self, event):
+        super().hideEvent(event)
+        self.timer.stop()
+
     def load_patient_record(self):
         try:
             cursor = self.controller.db_conn.cursor()
@@ -882,9 +968,18 @@ class appointment_list(QDialog):
         loadUi("save-and-smile-desktop/appointment_list.ui", self)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
     
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.load_appointment_list)
+        self.timer.start(5000)
+    
     def showEvent(self, event):
         super().showEvent(event)
         self.load_appointment_list()
+        self.timer.start(5000)
+    
+    def hideEvent(self, event):
+        super().hideEvent(event)
+        self.timer.stop()
 
     def load_appointment_list(self):
         try:
