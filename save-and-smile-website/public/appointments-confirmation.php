@@ -12,16 +12,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
     $contact = htmlspecialchars($_POST['contact']);
     $email = htmlspecialchars($_POST['email']);
     
+    // FIX THIS NIGGA
     $medical_history = $_POST['medical_history'] ?? [];
     $dental_history = $_POST['dental_history'] ?? [];
+
+
     $lastDentalVisit = isset($_POST['last_dental_visit']) ? $_POST['last_dental_visit'] : null;
 
     $servicesAvailed = $_POST['services_availed'] ?? '';
-    
-    $medical_history = $_SESSION['medical_history'] ?? [];
-    $dental_history = $_SESSION['dental_history'] ?? [];
     $remarks = htmlspecialchars($_POST['remarks']);
-    $appointmentDateTimeFormatted = date('Y-m-d H:i:s', strtotime("$appointmentDate $appointmentTime"));
+    $appointmentDate = $_POST['appointment_date'];
+    $appointmentTime = $_POST['appointment_time'];
     $appointment_type = 'online';
     echo "<pre>";
     echo "First Name: " . var_export($firstName, true) . "\n";
@@ -31,30 +32,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
     echo "DOB: " . var_export($dob, true) . "\n";
     echo "Contact: " . var_export($contact, true) . "\n";
     echo "Address: " . var_export($address, true) . "\n";
-    echo "Appointment Date: " . var_export($appointmentDateTimeFormatted, true) . "\n";
+    echo "Appointment Date: " . var_export($appointmentDate, true) . "\n";
+    echo "Appointment Time: " . var_export($appointmentTime, true) . "\n";
     echo "Services: " . var_export($servicesAvailed, true) . "\n";
     echo "Remarks: " . var_export($remarks, true) . "\n";
     echo "Appointment Type: " . var_export($appointment_type, true) . "\n";
     echo "Last Dental Visit: " . var_export($lastDentalVisit, true) . "\n";
 
     echo 'Medical History: ';
-    if (!empty($_SESSION['medical_history'])) {
-        echo implode(', ', $_SESSION['medical_history']);
+    if (!empty($medical_history)) {
+        echo implode(', ', $medical_history);
     } else {
         echo 'None';
     }
 
     echo '<br>Dental History: ';
-    if (!empty($_SESSION['dental_history'])) {
-        echo implode(', ', $_SESSION['dental_history']);
+    if (!empty($dental_history)) {
+        echo implode(', ', $dental_history);
     } else {
         echo 'None';
     }
     echo "</pre>";
     try {
       // Insert the appointment into the appointment table
-      $sql = "INSERT INTO appointment (first_name, last_name, middle_name, email, contact, appointment_date, services_availed, remarks, status, appointment_type, DOB) 
-              VALUES (:first_name, :last_name, :middle_name, :email, :contact, :appointment_date, :services, :remarks, 'pending', :appointment_type, :dob)";
+      $sql = "INSERT INTO appointment (first_name, last_name, middle_name, email, contact, appointment_date, appointment_time, services_availed, remarks, status, appointment_type, DOB) 
+              VALUES (:first_name, :last_name, :middle_name, :email, :contact, :appointment_date, :appointment_time, :services, :remarks, 'pending', :appointment_type, :dob)";
       $stmt = $pdo->prepare($sql);
   
       // Bind the parameters
@@ -63,7 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
       $stmt->bindParam(':middle_name', $middleName);
       $stmt->bindParam(':email', $email);
       $stmt->bindParam(':contact', $contact);
-      $stmt->bindParam(':appointment_date', $appointmentDateTimeFormatted);
+      $stmt->bindParam(':appointment_date', $appointmentDate);
+      $stmt->bindParam(':appointment_time', $appointmentTime);
       $stmt->bindParam(':services', $servicesAvailed);
       $stmt->bindParam(':remarks', $remarks);
       $stmt->bindParam(':appointment_type', $appointment_type);

@@ -266,7 +266,9 @@ ob_start();
       <input type="hidden" name="dob" value="<?php echo htmlspecialchars($_SESSION['dob'] ?? ''); ?>">
       <input type="hidden" name="contact" value="<?php echo htmlspecialchars($_SESSION['contact'] ?? ''); ?>">
       <input type="hidden" name="email" value="<?php echo htmlspecialchars($_SESSION['email'] ?? ''); ?>">
+        
 
+        <!-- FIX THIS NIGGA -->
         <?php foreach ($_SESSION['medical_history'] ?? [] as $med): ?>
         <input type="hidden" name="medical_history[]" value="<?php echo htmlspecialchars($med); ?>">
         <?php endforeach; ?>
