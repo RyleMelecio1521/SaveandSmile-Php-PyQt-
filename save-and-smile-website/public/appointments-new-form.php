@@ -179,7 +179,7 @@ ob_start();
 
         <!-- Dental History Checkboxes (disabled initially) -->
         <label><input type="checkbox" class="dental-checkbox" name="dental_history[]" value="extraction" disabled> Extraction</label><br>
-        <label><input type="checkbox" class="dental-checkbox" name="dental_history[]" value="arxn_to_anes" disabled> Arxn to Anes</label><br>
+        <label><input type="checkbox" class="dental-checkbox" name="dental_history[]" value="arxn to anesthesia" disabled> Arxn to Anes</label><br>
         <label><input type="checkbox" class="dental-checkbox" name="dental_history[]" value="swelling" disabled> Swelling</label><br>
         <label><input type="checkbox" class="dental-checkbox" name="dental_history[]" value="stain" disabled> Stain</label><br>
         <label><input type="checkbox" class="dental-checkbox" name="dental_history[]" value="calculus" disabled> Calculus</label><br>
@@ -235,20 +235,20 @@ ob_start();
       <input type="hidden" name="step" value="4">
       
       <!-- Services Checkboxes -->
-      <label><input type="radio" name="services_availed" value="oral_consultation" required> Oral Consultation</label><br>
-    <label><input type="radio" name="services_availed" value="oral_prophylaxis"> Oral Prophylaxis</label><br>
-  <label><input type="radio" name="services_availed" value="restorative_treatment"> Restorative Treatment</label><br>
-  <label><input type="radio" name="services_availed" value="tooth_extraction"> Tooth Extraction</label><br>
+      <label><input type="radio" name="services_availed" value="oral consultation" required> Oral Consultation</label><br>
+    <label><input type="radio" name="services_availed" value="oral prophylaxis"> Oral Prophylaxis</label><br>
+  <label><input type="radio" name="services_availed" value="restorative treatment"> Restorative Treatment</label><br>
+  <label><input type="radio" name="services_availed" value="tooth extraction"> Tooth Extraction</label><br>
   <label><input type="radio" name="services_availed" value="dentures"> Dentures</label><br>
-  <label><input type="radio" name="services_availed" value="crowns_veneers"> Crowns/Veneers</label><br>
-  <label><input type="radio" name="services_availed" value="root_canal_treatment"> Root Canal Treatment</label><br>
+  <label><input type="radio" name="services_availed" value="crowns veneers"> Crowns/Veneers</label><br>
+  <label><input type="radio" name="services_availed" value="root canal treatment"> Root Canal Treatment</label><br>
   <label><input type="radio" name="services_availed" value="braces"> Braces</label><br>
-  <label><input type="radio" name="services_availed" value="cosmetic_dentistry"> Cosmetic Dentistry</label><br>
-  <label><input type="radio" name="services_availed" value="teeth_whitening"> Teeth Whitening</label><br>
-  <label><input type="radio" name="services_availed" value="pediatric_dentistry"> Pediatric Dentistry</label><br>
-  <label><input type="radio" name="services_availed" value="dental_xray"> Dental X-ray</label><br>
-  <label><input type="radio" name="services_availed" value="oral_surgery"> Oral Surgery</label><br>
-  <label><input type="radio" name="services_availed" value="dental_implants"> Dental Implants</label><br>
+  <label><input type="radio" name="services_availed" value="cosmetic dentistry"> Cosmetic Dentistry</label><br>
+  <label><input type="radio" name="services_availed" value="teeth whitening"> Teeth Whitening</label><br>
+  <label><input type="radio" name="services_availed" value="pediatric dentistry"> Pediatric Dentistry</label><br>
+  <label><input type="radio" name="services_availed" value="dental xray"> Dental X-ray</label><br>
+  <label><input type="radio" name="services_availed" value="oral surgery"> Oral Surgery</label><br>
+  <label><input type="radio" name="services_availed" value="dental implants"> Dental Implants</label><br>
 
       <div class="button-group">
         <button type="submit" name="back">Back</button>
