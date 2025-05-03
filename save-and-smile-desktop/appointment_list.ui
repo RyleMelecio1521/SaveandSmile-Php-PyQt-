@@ -160,7 +160,7 @@ QPushButton:pressed {
     <string>BACK</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="cancel">
+  <widget class="QPushButton" name="cancel_button">
    <property name="geometry">
     <rect>
      <x>420</x>
@@ -228,7 +228,7 @@ QPushButton:pressed {
     <string>RESCHEDULE</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="no_show">
+  <widget class="QPushButton" name="no_show_button">
    <property name="geometry">
     <rect>
      <x>780</x>
@@ -266,9 +266,9 @@ QPushButton:pressed {
   <zorder>completed_button</zorder>
   <zorder>label_3</zorder>
   <zorder>go_back_button</zorder>
-  <zorder>cancel</zorder>
+  <zorder>cancel_button</zorder>
   <zorder>reschedule</zorder>
-  <zorder>no_show</zorder>
+  <zorder>no_show_button</zorder>
  </widget>
  <resources/>
  <connections/>

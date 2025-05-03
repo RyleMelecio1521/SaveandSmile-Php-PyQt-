@@ -15,9 +15,6 @@ from email.mime.text import MIMEText
 from google.auth.transport.requests import Request
 import base64
 from PyQt5.QtCore import QTimer, Qt, QDate
-from datetime import datetime
-
-
 
 
 SCOPES = ['https://www.googleapis.com/auth/gmail.send']
@@ -39,7 +36,6 @@ def authenticate_google_account():
             pickle.dump(creds, token)
 
     try:
-        # Build the Gmail API service
         service = build('gmail', 'v1', credentials=creds)
         return service
     except HttpError as error:
@@ -48,11 +44,10 @@ def authenticate_google_account():
 
 def send_email(service, to, subject, first_name, last_name, current_timestamp, services):
     """Send an HTML email using the Gmail API"""
-    # Read the HTML template
     with open("save-and-smile-desktop/email_template.html", "r") as file:
         html_content = file.read()
 
-    # Replace placeholders with actual values
+    
     html_content = html_content.replace("{{first_name}}", first_name)
     html_content = html_content.replace("{{last_name}}", last_name)
     html_content = html_content.replace("{{current_timestamp}}", current_timestamp)
@@ -72,6 +67,61 @@ def send_email(service, to, subject, first_name, last_name, current_timestamp, s
     try:
         message = service.users().messages().send(userId="me", body={'raw': raw_message}).execute()
         print(f"Message sent to {to}, Message Id: {message['id']}")
+    except HttpError as error:
+        print(f"An error occurred: {error}")
+
+
+def send_cancellation_email(service, to, subject, first_name, last_name, current_timestamp, services):
+    """Send an appointment cancellation email using the Gmail API"""
+    with open("save-and-smile-desktop/cancellation_template.html", "r") as file:
+        html_content = file.read()
+
+    html_content = html_content.replace("{{first_name}}", first_name)
+    html_content = html_content.replace("{{last_name}}", last_name)
+    html_content = html_content.replace("{{current_timestamp}}", current_timestamp)
+    html_content = html_content.replace("{{services}}", services)
+
+    message = MIMEMultipart()
+    message['to'] = to  
+    message['subject'] = subject
+    message['from'] = 'rylemelecio7894@gmail.com'
+    message['reply-to'] = 'rylemelecio7894@gmail.com'
+
+    msg = MIMEText(html_content, "html")
+    message.attach(msg)
+
+    raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode()
+
+    try:
+        message = service.users().messages().send(userId="me", body={'raw': raw_message}).execute()
+        print(f"Cancellation email sent to {to}, Message Id: {message['id']}")
+    except HttpError as error:
+        print(f"An error occurred: {error}")
+
+def send_no_show_email(service, to, subject, first_name, last_name, current_timestamp, services):
+    """Send a 'No Show' appointment email using the Gmail API"""
+    with open("save-and-smile-desktop/no_show_template.html", "r") as file:
+        html_content = file.read()
+
+    html_content = html_content.replace("{{first_name}}", first_name)
+    html_content = html_content.replace("{{last_name}}", last_name)
+    html_content = html_content.replace("{{current_timestamp}}", current_timestamp)
+    html_content = html_content.replace("{{services}}", services)
+
+    message = MIMEMultipart()
+    message['to'] = to  
+    message['subject'] = subject
+    message['from'] = 'rylemelecio7894@gmail.com'
+    message['reply-to'] = 'rylemelecio7894@gmail.com'
+
+    msg = MIMEText(html_content, "html")
+    message.attach(msg)
+
+    raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode()
+
+    try:
+        message = service.users().messages().send(userId="me", body={'raw': raw_message}).execute()
+        print(f"No Show email sent to {to}, Message Id: {message['id']}")
     except HttpError as error:
         print(f"An error occurred: {error}")
 
@@ -376,7 +426,6 @@ class dental_history(QDialog):
         self.set_initial_state()
 
     def set_initial_state(self):
-        # Initially set to 'No Dental History'
         self.no_dental_history.setChecked(False)
         self.dental_visit_date.setEnabled(False)
         self.set_other_checkboxes_enabled(False)
@@ -488,7 +537,7 @@ class dental_history(QDialog):
 
                 for checkbox_name, procedure in procedures.items():
                     checkbox = getattr(self, checkbox_name)
-                    if checkbox.isChecked():  # If the checkbox is checked
+                    if checkbox.isChecked():
                         cursor.execute("""
                             INSERT INTO dentist_history (patient_id, visit_date, procedure_done)
                             VALUES (%s, %s, %s)
@@ -496,7 +545,6 @@ class dental_history(QDialog):
 
             self.controller.db_conn.commit()
 
-            # Send confirmation email
             service = authenticate_google_account()
             if service:
                 subject = "Your Appointment Confirmation"
@@ -643,7 +691,7 @@ class existing_medical_history(QDialog):
                 if checkbox.text().lower() in existing_conditions:
                     checkbox.setChecked(True)
                     checkbox.setEnabled(False)
-                    self.disabled_from_db.add(checkbox)  # Track DB-disabled checkboxes
+                    self.disabled_from_db.add(checkbox)
 
             cursor.close()
 
@@ -1051,18 +1099,19 @@ class appointment_list(QDialog):
         self.controller = controller
         loadUi("save-and-smile-desktop/appointment_list.ui", self)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
-    
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.load_appointment_list)
         self.timer.start(5000)
     
         self.completed_button.clicked.connect(self.complete_appointment)
+        self.cancel_button.clicked.connect(self.cancel_appointment)
 
     def showEvent(self, event):
         super().showEvent(event)
         self.load_appointment_list()
         self.timer.start(5000)
+        self.mark_no_shows_and_send_emails()
     
     def hideEvent(self, event):
         super().hideEvent(event)
@@ -1076,7 +1125,7 @@ class appointment_list(QDialog):
                     appointment_date, appointment_time, services_availed, status
                 FROM appointment
                 WHERE status != 'pending'
-                ORDER BY appointment_date DESC, appointment_time DESC
+                ORDER BY status ASC, appointment_date DESC, appointment_time DESC
             """)
             appointments = cursor.fetchall()
 
@@ -1186,6 +1235,118 @@ class appointment_list(QDialog):
         except Exception as e:
             self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Error", f"Failed to complete appointment:\n{e}")
+
+    def cancel_appointment(self):
+        selected = self.appointment_list_view.selectionModel().selectedRows()
+        if not selected:
+            QMessageBox.warning(self, "No Selection", "Please select a row to cancel.")
+            return
+
+        index = selected[0]
+        appointment_id = int(index.sibling(index.row(), 0).data())
+
+        confirm = QMessageBox.question(
+            self,
+            "Confirm Cancellation",
+            f"Are you sure you want to cancel appointment ID {appointment_id}?",
+            QMessageBox.Yes | QMessageBox.No
+        )
+
+        if confirm == QMessageBox.No:
+            return
+
+        try:
+            cursor = self.controller.db_conn.cursor()
+
+            # Fetch necessary info before update
+            cursor.execute("""
+                SELECT first_name, last_name, email, services_availed, appointment_date, appointment_time
+                FROM appointment
+                WHERE appointment_id = %s
+            """, (appointment_id,))
+            data = cursor.fetchone()
+
+            if not data:
+                QMessageBox.warning(self, "Not Found", "Appointment not found.")
+                return
+
+            first_name, last_name, email, services, app_date, app_time = data
+            formatted_datetime = datetime.combine(app_date, app_time).strftime("%Y-%m-%d %I:%M %p")
+
+            # Update status
+            cursor.execute("""
+                UPDATE appointment
+                SET status = 'cancelled'
+                WHERE appointment_id = %s
+            """, (appointment_id,))
+
+            self.controller.db_conn.commit()
+            service = authenticate_google_account()
+            if service:
+                subject = "Appointment Cancelled - Save and Smile Dental Clinic"
+                send_cancellation_email(
+                    service,
+                    to=email,
+                    subject=subject,
+                    first_name=first_name,
+                    last_name=last_name,
+                    current_timestamp=formatted_datetime,
+                    services=services
+                )
+
+            QMessageBox.information(self, "Cancelled", f"Appointment ID {appointment_id} has been cancelled.")
+            self.load_appointment_list()
+
+        except Exception as e:
+            self.controller.db_conn.rollback()
+            QMessageBox.critical(self, "Error", f"Failed to cancel appointment:\n{e}")
+
+    def mark_no_shows_and_send_emails(self):
+        try:
+            cursor = self.controller.db_conn.cursor()
+
+            cursor.execute("""
+                SELECT appointment_id, first_name, last_name, email, appointment_date, appointment_time, services_availed, status
+                FROM appointment
+                WHERE status NOT IN ('completed', 'cancelled', 'no_show')
+                AND appointment_date = CURRENT_DATE - INTERVAL '1 day'
+            """)
+
+            missed_appointments = cursor.fetchall()
+
+            for row in missed_appointments:
+                appointment_id, first_name, last_name, email, app_date, app_time, services, current_status = row
+                formatted_datetime = datetime.combine(app_date, app_time).strftime("%Y-%m-%d %I:%M %p")
+
+                # Update status to "no show"
+                cursor.execute("""
+                    UPDATE appointment
+                    SET status = 'no_show'
+                    WHERE appointment_id = %s
+                """, (appointment_id,))
+
+                
+                service = authenticate_google_account()
+                if service:
+                    subject = "Appointment No Show - Save and Smile Dental Clinic"
+                    send_no_show_email(
+                        service,
+                        to=email,
+                        subject=subject,
+                        first_name=first_name,
+                        last_name=last_name,
+                        current_timestamp=formatted_datetime,
+                        services=services
+                    )
+
+            self.controller.db_conn.commit()
+            cursor.close()
+            print("No show status update complete.")
+
+        except Exception as e:
+            self.controller.db_conn.rollback()
+            print(f"Error while updating no shows: {e}")
+
 
 class medical_history_view(QDialog):
     def __init__(self, controller):
