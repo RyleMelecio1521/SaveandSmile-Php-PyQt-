@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Rescheduled</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #e2f0d9;
+            color: #155724;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border-left: 5px solid #c3e6cb;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #28a745;
+        }
+
+        .content p {
+            line-height: 1.6;
+        }
+
+        .content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .content li {
+            margin: 8px 0;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #6c757d;
+            text-align: center;
+        }
+
+        .footer a {
+            color: #28a745;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">Appointment Rescheduled</div>
+        <div class="content">
+            <p>Dear {{first_name}} {{last_name}},</p>
+            <p>Your appointment originally scheduled on <strong>{{current_timestamp}}</strong> for <strong>{{services}}</strong> has been marked for rescheduling.</p>
+            <p>Please contact us to select a new date and time, or visit our booking page.</p>
+        </div>
+        <div class="footer">
+            Save and Smile Dental Clinic<br>
+            <a href="mailto:contact@saveandsmileclinic.com">contact@saveandsmileclinic.com</a><br>
+            <a href="https://www.saveandsmileclinic.com">Visit Website</a>
+        </div>
+    </div>
+</body>
+</html>

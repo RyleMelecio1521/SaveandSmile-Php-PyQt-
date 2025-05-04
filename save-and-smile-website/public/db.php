@@ -3,7 +3,7 @@
 $host = "aws-0-ap-southeast-1.pooler.supabase.com";
 $port = "6543";
 $dbname = "postgres";
-$user = "postgres.khynrjlgrxwfhvgvotjz";
+$user = "postgres.fucghhobrzfdaoaosulk";
 $password = "saveandsmile";
 
 try {

@@ -19,7 +19,7 @@
   <widget class="QPushButton" name="completed_button">
    <property name="geometry">
     <rect>
-     <x>240</x>
+     <x>330</x>
      <y>510</y>
      <width>161</width>
      <height>51</height>
@@ -129,7 +129,7 @@ border: 1px solid #323A42;</string>
   <widget class="QPushButton" name="go_back_button">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>150</x>
      <y>510</y>
      <width>161</width>
      <height>51</height>
@@ -163,7 +163,7 @@ QPushButton:pressed {
   <widget class="QPushButton" name="cancel_button">
    <property name="geometry">
     <rect>
-     <x>420</x>
+     <x>510</x>
      <y>510</y>
      <width>161</width>
      <height>51</height>
@@ -194,10 +194,10 @@ QPushButton:pressed {
     <string>CANCEL</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="reschedule">
+  <widget class="QPushButton" name="reschedule_button">
    <property name="geometry">
     <rect>
-     <x>600</x>
+     <x>690</x>
      <y>510</y>
      <width>161</width>
      <height>51</height>
@@ -228,47 +228,12 @@ QPushButton:pressed {
     <string>RESCHEDULE</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="no_show_button">
-   <property name="geometry">
-    <rect>
-     <x>780</x>
-     <y>510</y>
-     <width>161</width>
-     <height>51</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
-color: #323A42;
-font: 12pt &quot;Roboto&quot;;
-border: 1px solid #323A42;
-padding: 4px;
-background-color: #FFFFFF;
-
-}
-
-QPushButton:hover {
-	color: #FFFFFF;
-    background-color: #7A2199;
-}
-
-QPushButton:pressed {
-    background-color: #E0E0E0;
-}
-
-</string>
-   </property>
-   <property name="text">
-    <string>NO SHOW</string>
-   </property>
-  </widget>
   <zorder>appointment_list_view</zorder>
   <zorder>completed_button</zorder>
   <zorder>label_3</zorder>
   <zorder>go_back_button</zorder>
   <zorder>cancel_button</zorder>
-  <zorder>reschedule</zorder>
-  <zorder>no_show_button</zorder>
+  <zorder>reschedule_button</zorder>
  </widget>
  <resources/>
  <connections/>

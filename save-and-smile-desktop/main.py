@@ -17,6 +17,7 @@ import base64
 from PyQt5.QtCore import QTimer, Qt, QDate
 
 
+
 SCOPES = ['https://www.googleapis.com/auth/gmail.send']
 def authenticate_google_account():
     """Handles authentication with Google and returns the service object."""
@@ -125,9 +126,35 @@ def send_no_show_email(service, to, subject, first_name, last_name, current_time
     except HttpError as error:
         print(f"An error occurred: {error}")
 
+def send_reschedule_email(service, to, subject, first_name, last_name, current_timestamp, services):
+    with open("save-and-smile-desktop/reschedule_template.html", "r") as file:
+        html_content = file.read()
+
+    html_content = html_content.replace("{{first_name}}", first_name)
+    html_content = html_content.replace("{{last_name}}", last_name)
+    html_content = html_content.replace("{{current_timestamp}}", current_timestamp)
+    html_content = html_content.replace("{{services}}", services)
+
+    message = MIMEMultipart()
+    message['to'] = to
+    message['subject'] = subject
+    message['from'] = 'rylemelecio7894@gmail.com'
+    message['reply-to'] = 'rylemelecio7894@gmail.com'
+
+    msg = MIMEText(html_content, "html")
+    message.attach(msg)
+
+    raw_message = base64.urlsafe_b64encode(message.as_bytes()).decode()
+
+    try:
+        result = service.users().messages().send(userId="me", body={'raw': raw_message}).execute()
+        print(f"Reschedule email sent to {to}, Message Id: {result['id']}")
+    except HttpError as error:
+        print(f"Failed to send reschedule email: {error}")
+
 def create_db_connection():
     try:
-        conn = psycopg2.connect("postgresql://postgres.khynrjlgrxwfhvgvotjz:saveandsmile@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
+        conn = psycopg2.connect("postgresql://postgres.fucghhobrzfdaoaosulk:saveandsmile@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
         print("Connected to the database successfully.")
         return conn
     except Exception as e:
@@ -1106,6 +1133,7 @@ class appointment_list(QDialog):
     
         self.completed_button.clicked.connect(self.complete_appointment)
         self.cancel_button.clicked.connect(self.cancel_appointment)
+        self.reschedule_button.clicked.connect(self.reschedule_appointment)
 
     def showEvent(self, event):
         super().showEvent(event)
@@ -1347,6 +1375,55 @@ class appointment_list(QDialog):
             self.controller.db_conn.rollback()
             print(f"Error while updating no shows: {e}")
 
+    def reschedule_appointment(self):
+        selected = self.appointment_list_view.selectionModel().selectedRows()
+        if not selected:
+            QMessageBox.warning(self, "No Selection", "Please select an appointment to reschedule.")
+            return
+
+        index = selected[0]
+        appointment_id = int(index.sibling(index.row(), 0).data())
+
+        try:
+            cursor = self.controller.db_conn.cursor()
+            cursor.execute("""
+                SELECT first_name, last_name, email, appointment_date, appointment_time, services_availed
+                FROM appointment
+                WHERE appointment_id = %s
+            """, (appointment_id,))
+            result = cursor.fetchone()
+
+            if not result:
+                QMessageBox.warning(self, "Not Found", "Appointment not found.")
+                return
+
+            first_name, last_name, email, app_date, app_time, services = result
+            formatted_datetime = datetime.combine(app_date, app_time).strftime("%Y-%m-%d %I:%M %p")
+
+            cursor.execute("""
+                UPDATE appointment SET status = 'reschedule' WHERE appointment_id = %s
+            """, (appointment_id,))
+            self.controller.db_conn.commit()
+
+            service = authenticate_google_account()
+            if service:
+                subject = "Appointment Rescheduling - Save and Smile Dental Clinic"
+                send_reschedule_email(
+                    service=service,
+                    to=email,
+                    subject=subject,
+                    first_name=first_name,
+                    last_name=last_name,
+                    current_timestamp=formatted_datetime,
+                    services=services
+                )
+
+            QMessageBox.information(self, "Rescheduled", f"Appointment ID {appointment_id} marked for rescheduling.")
+            self.load_appointment_list()
+
+        except Exception as e:
+            self.controller.db_conn.rollback()
+            QMessageBox.critical(self, "Error", f"Failed to mark reschedule:\n{e}")
 
 class medical_history_view(QDialog):
     def __init__(self, controller):
