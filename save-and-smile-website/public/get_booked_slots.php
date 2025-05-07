@@ -27,3 +27,23 @@ foreach ($appointments as $appt) {
 header('Content-Type: application/json');
 echo json_encode($booked);
 ?>
+
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date'])) {
+    try {
+        include 'db.php';
+        $stmt = $pdo->prepare("
+            SELECT appointment_time
+            FROM appointment
+            WHERE appointment_date = :date
+            AND status = 'approved';
+        ");
+        $stmt->execute(['date' => $_POST['appointment_date']]);
+        $bookedTimes = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        echo json_encode(['booked_times' => $bookedTimes]);
+    } catch (PDOException $e) {
+        error_log("Database error: " . $e->getMessage());
+        echo json_encode(['booked_times' => []]);
+    }
+}
+?>

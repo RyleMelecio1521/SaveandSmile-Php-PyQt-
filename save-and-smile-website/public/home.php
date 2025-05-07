@@ -6,22 +6,46 @@ ob_start();
 
 <section class="hero">
   <div class="hero-content">
-    <h1>Welcome to Save and Smile Clinic</h1>
-    <p>Your trusted partner in healthcare and dental services.</p>
-    <a href="about.php" class="btn-primary">Learn More</a>
+    <h1>Dental Centre</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam sollicitudin euismod mi. In et eros eu ligula malesuada vulputate. Morbi sem purus, </p>
+    <a href="#about-section" class="btn-readmore-home">Read More</a>
   </div>
 </section>
-
+    <div class="hero-img">
+      <img src="./assets/images/save-and-smile-frontpage-img1.png" alt="About Us">
+    </div>
+<div id="about-section"></div>
+<br>
+<br>
 <section class="about">
   <div class="about-content">
     <div class="about-text">
-      <h2>About Us</h2>
-      <p>Discover our mission to provide exceptional healthcare and dental services to our community.</p>
-      <a href="about.php" class="btn-secondary">See More</a>
-    </div>
-    <div class="about-image">
-      <img src="./assets/images/about-us.jpg" alt="About Us">
-    </div>
+      <h4>Who are we ?</h4>
+      <h1>About <span class="highlight-us">Us</span></h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <a href="about.php" class="btn-secondary">Learn More</a>
+      <section class="animated-images">
+  <div class="freepik-character">
+    <img src="./assets/images/freepik--character-2--inject-12.png" alt="Character 2">
+  </div>
+  <div class="freepik-character">
+    <img src="./assets/images/freepik--character-3--inject-12.png" alt="Character 3">
+  </div>
+  <div class="freepik-character">
+    <img src="./assets/images/freepik--character-4--inject-12.png" alt="Character 4">
+  </div>
+  <div class="freepik-character">
+    <img src="./assets/images/freepik--character-5--inject-12.png" alt="Character 5">
+  </div>
+  <div class="freepik-character">
+    <img src="./assets/images/freepik--character-6--inject-12.png" alt="Character 6">
+  </div>
+  <div class="freepik-character">
+    <img src="./assets/images/freepik--character-7--inject-12.png" alt="Character 7">
+  </div>
+</section>
+
   </div>
 </section>
 
@@ -73,7 +97,33 @@ ob_start();
   </div>
 </section>
 
+
 <?php
 $content = ob_get_clean();
 include './assets/templates/template.php';
 ?>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const animatedElements = document.querySelectorAll(".freepik-character, .freepik-red-cross");
+
+    const observerOptions = {
+      threshold: 0.5, // Trigger when 50% of the element is visible
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          // Add the 'animate' class when the element enters the viewport
+          entry.target.classList.add("animate");
+        } else {
+          // Remove the 'animate' class when the element leaves the viewport
+          entry.target.classList.remove("animate");
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    animatedElements.forEach((element) => observer.observe(element));
+  });
+</script>

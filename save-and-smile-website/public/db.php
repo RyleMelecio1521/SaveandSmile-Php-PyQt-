@@ -13,7 +13,6 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
-    echo "Connected to the database successfully!<br>";
     // $sql = "SELECT appointment_date FROM appointment WHERE status IN ('pending', 'approved')";
     // $stmt = $pdo->prepare($sql); // ✅ fixed here
     // $stmt->execute();

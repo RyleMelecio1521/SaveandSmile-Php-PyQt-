@@ -41,8 +41,8 @@ border: 1px solid #323A42;</string>
   <widget class="QPushButton" name="go_back_button">
    <property name="geometry">
     <rect>
-     <x>340</x>
-     <y>530</y>
+     <x>240</x>
+     <y>460</y>
      <width>161</width>
      <height>51</height>
     </rect>
@@ -307,71 +307,10 @@ QLineEdit:hover {
     <string/>
    </property>
   </widget>
-  <widget class="QLabel" name="label_8">
-   <property name="geometry">
-    <rect>
-     <x>290</x>
-     <y>220</y>
-     <width>131</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">Font: 75 12pt &quot;Roboto&quot;;
-Color: #323A42;
-Alignment: Center;
-</string>
-   </property>
-   <property name="text">
-    <string>OCCUPATION</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignCenter</set>
-   </property>
-  </widget>
-  <widget class="QLineEdit" name="occupation">
-   <property name="geometry">
-    <rect>
-     <x>290</x>
-     <y>250</y>
-     <width>250</width>
-     <height>40</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QLineEdit {
-color: #323A42;
-font: 12pt &quot;Roboto&quot;;
-border: 1px solid #323A42;
-padding: 4px;
-background-color: #FFFFFF;
-
-}
-
-QLineEdit:pressed {
-    border: 1px solid #7A2199;  /* Border color when pressed */
-}
-
-QLineEdit:focus {
-	color: #7A2199;
-    border: 1px solid #7A2199;  /* Border color when focused (clicked) */
-}
-
-QLineEdit:hover {
-	color: #7A2199;
-    border: 1px solid #7A2199;
-}
-
-</string>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-  </widget>
   <widget class="QLabel" name="label_9">
    <property name="geometry">
     <rect>
-     <x>560</x>
+     <x>290</x>
      <y>220</y>
      <width>151</width>
      <height>30</height>
@@ -393,7 +332,7 @@ Alignment: Center;
   <widget class="QDateEdit" name="date_of_birth">
    <property name="geometry">
     <rect>
-     <x>560</x>
+     <x>290</x>
      <y>250</y>
      <width>250</width>
      <height>40</height>
@@ -493,8 +432,8 @@ QLineEdit:hover {
   <widget class="QPushButton" name="next_button">
    <property name="geometry">
     <rect>
-     <x>530</x>
-     <y>530</y>
+     <x>430</x>
+     <y>460</y>
      <width>161</width>
      <height>51</height>
     </rect>
@@ -524,73 +463,12 @@ QPushButton:pressed {
     <string>NEXT</string>
    </property>
   </widget>
-  <widget class="QLineEdit" name="office_address">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>460</y>
-     <width>250</width>
-     <height>40</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QLineEdit {
-color: #323A42;
-font: 12pt &quot;Roboto&quot;;
-border: 1px solid #323A42;
-padding: 4px;
-background-color: #FFFFFF;
-
-}
-
-QLineEdit:pressed {
-    border: 1px solid #7A2199;  /* Border color when pressed */
-}
-
-QLineEdit:focus {
-	color: #7A2199;
-    border: 1px solid #7A2199;  /* Border color when focused (clicked) */
-}
-
-QLineEdit:hover {
-	color: #7A2199;
-    border: 1px solid #7A2199;
-}
-
-</string>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-  </widget>
-  <widget class="QLabel" name="label_12">
-   <property name="geometry">
-    <rect>
-     <x>20</x>
-     <y>430</y>
-     <width>161</width>
-     <height>30</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">Font: 75 12pt &quot;Roboto&quot;;
-Color: #323A42;
-Alignment: Center;
-</string>
-   </property>
-   <property name="text">
-    <string>OFFICE ADDRESS</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignCenter</set>
-   </property>
-  </widget>
   <widget class="QLabel" name="label_13">
    <property name="geometry">
     <rect>
-     <x>560</x>
-     <y>330</y>
-     <width>251</width>
+     <x>550</x>
+     <y>220</y>
+     <width>231</width>
      <height>30</height>
     </rect>
    </property>
@@ -611,7 +489,7 @@ Alignment: Center;
    <property name="geometry">
     <rect>
      <x>560</x>
-     <y>360</y>
+     <y>250</y>
      <width>250</width>
      <height>40</height>
     </rect>
@@ -710,8 +588,8 @@ QLineEdit:hover {
   <widget class="QComboBox" name="services_combo_box">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>460</y>
+     <x>560</x>
+     <y>360</y>
      <width>250</width>
      <height>40</height>
     </rect>
@@ -817,8 +695,8 @@ QComboBox::down-arrow {
   <widget class="QLabel" name="label_10">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>430</y>
+     <x>560</x>
+     <y>330</y>
      <width>101</width>
      <height>30</height>
     </rect>

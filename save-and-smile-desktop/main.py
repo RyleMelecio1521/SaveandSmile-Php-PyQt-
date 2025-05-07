@@ -17,7 +17,6 @@ import base64
 from PyQt5.QtCore import QTimer, Qt, QDate
 
 
-
 SCOPES = ['https://www.googleapis.com/auth/gmail.send']
 def authenticate_google_account():
     """Handles authentication with Google and returns the service object."""
@@ -307,9 +306,7 @@ class new_patient_form(QDialog):
         self.last_name.clear()
         self.middle_name.clear()
         self.address.clear()
-        self.occupation.clear()
         self.contact_number.clear()
-        self.office_address.clear()
         self.email.clear()
         self.emergency_cont_num.clear()
 
@@ -342,9 +339,7 @@ class new_patient_form(QDialog):
         self.controller.patient_data["address"] = address
         self.controller.patient_data["date_of_birth"] = dob
         self.controller.patient_data["middle_name"] = self.middle_name.text().strip().lower()
-        self.controller.patient_data["occupation"] = self.occupation.text().strip().lower()
         self.controller.patient_data["contact_number"] = self.contact_number.text().strip()
-        self.controller.patient_data["office_address"] = self.office_address.text().strip()
         self.controller.patient_data["email"] = self.email.text().strip().lower()
         self.controller.patient_data["emergency_cont_num"] = self.emergency_cont_num.text().strip()
         self.controller.patient_data["services"] = self.services_combo_box.currentText().strip().lower()
@@ -504,15 +499,15 @@ class dental_history(QDialog):
             cursor.execute("""
                 INSERT INTO patient (
                     pat_fname, pat_lname, pat_mname, pat_address,
-                    pat_occupation, pat_dob, pat_contact,
-                    pat_email, pat_off_add, pat_emer_cont
+                    pat_dob, pat_contact,
+                    pat_email, pat_emer_cont
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id
             """, (
                 pd["first_name"].lower(), pd["last_name"].lower(), pd["middle_name"].lower(),
-                pd["address"].lower(), pd["occupation"].lower(), pd["date_of_birth"],
-                pd["contact_number"], pd["email"].lower(), pd["office_address"].lower(), pd["emergency_cont_num"]
+                pd["address"].lower(), pd["date_of_birth"],
+                pd["contact_number"], pd["email"].lower(), pd["emergency_cont_num"]
             ))
 
             patient_id = cursor.fetchone()[0]
@@ -522,14 +517,14 @@ class dental_history(QDialog):
                 INSERT INTO appointment (
                     patient_id, first_name, last_name, middle_name, email, contact,
                     appointment_date, appointment_time, services_availed, status, appointment_type,
-                    approved_at, completed_at, dob
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    approved_at, completed_at, dob, address
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 patient_id, pd["first_name"], pd["last_name"], pd["middle_name"],
                 pd["email"], pd["contact_number"],
                 now.date(), now.time(),
                 pd["services"], 'completed', 'walkin',
-                now, now, pd["date_of_birth"]
+                now, now, pd["date_of_birth"], pd["address"].lower()
             ))
 
             # Insert medical history
@@ -634,12 +629,10 @@ class existing_patient_form(QDialog):
                     "last_name": patient[2],
                     "middle_name": patient[3],
                     "address": patient[4],
-                    "occupation": patient[5],
-                    "dob": patient[6],
-                    "contact": patient[7],
-                    "email": patient[8],
-                    "office_address": patient[9],
-                    "emergency_contact": patient[10],
+                    "dob": patient[5],
+                    "contact": patient[6],
+                    "email": patient[7],
+                    "emergency_contact": patient[8],
                     "services": services,
                 }
 
@@ -845,7 +838,7 @@ class existing_dental_history(QDialog):
                 cursor.execute(
                     "INSERT INTO dentist_history (patient_id, visit_date, procedure_done) VALUES (%s, %s, %s)",
                     (pat_id, visit_date, condition.lower())
-                )
+            )
             
             for condition in pending_conditions:
                 cursor.execute(
@@ -860,14 +853,14 @@ class existing_dental_history(QDialog):
                 INSERT INTO appointment (
                     patient_id, first_name, last_name, middle_name, email, contact,
                     appointment_date, appointment_time, services_availed, status, appointment_type,
-                    approved_at, completed_at, dob
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    approved_at, completed_at, dob, address
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 pat_id, pd["first_name"], pd["last_name"], pd["middle_name"],
                 pd["email"], pd["contact"],
                 current_timestamp.date(), current_timestamp.time(),
                 pd["services"].lower(), 'completed', 'walkin',
-                current_timestamp, current_timestamp, pd["dob"]
+                current_timestamp, current_timestamp, pd["dob"], pd["address"].lower()
             ))
 
             self.controller.db_conn.commit()
@@ -879,38 +872,6 @@ class existing_dental_history(QDialog):
         except Exception as e:
             self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Database Error", f"An error occurred: {e}")
-
-
-class patient_list(QDialog):
-    def __init__(self, controller):
-        super().__init__()
-        self.controller = controller
-        loadUi("save-and-smile-desktop/patient_list.ui", self)
-        self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
-
-    def showEvent(self, event):
-        super().showEvent(event)
-        self.load_patient_list()
-
-    def load_patient_list(self):
-        try:
-            cursor = self.controller.db_conn.cursor()
-            cursor.execute("SELECT id, pat_fname, pat_lname, pat_email, pat_contact FROM patient ORDER BY pat_fname ASC")
-            patients = cursor.fetchall()
-
-            model = QStandardItemModel()
-            model.setHorizontalHeaderLabels(["ID", "First Name", "Last Name", "Email", "Contact"])
-
-            for row in patients:
-                items = [QStandardItem(str(field)) for field in row]
-                model.appendRow(items)
-
-            self.patient_list_view.setModel(model)
-            header = self.patient_list_view.horizontalHeader()
-            header.setSectionResizeMode(QHeaderView.Stretch)
-            cursor.close()
-        except Exception as e:
-            QMessageBox.critical(self, "Error", f"Failed to load patient list: \n{e}")
 
 class appointment_request(QDialog):
     def __init__(self, controller):
@@ -1060,14 +1021,14 @@ class patient_record(QDialog):
     def load_patient_record(self):
         try:
             cursor = self.controller.db_conn.cursor()
-            cursor.execute("SELECT id, pat_fname, pat_lname, pat_mname, pat_address, pat_occupation, pat_dob, pat_contact, pat_email, pat_off_add, pat_emer_cont, created_at FROM patient ORDER BY created_at DESC")
+            cursor.execute("SELECT id, pat_fname, pat_lname, pat_mname, pat_address, pat_dob, pat_contact, pat_email, pat_emer_cont, created_at FROM patient ORDER BY created_at DESC")
             patients = cursor.fetchall()
 
             model = QStandardItemModel()
             model.setHorizontalHeaderLabels([
                 "ID", "First Name", "Last Name", "Middle Name", "Address",
-                "Occupation", "Date of Birth", "Contact", "Email",
-                "Office Address", "Emergency Contact", "Created At"
+                "Date of Birth", "Contact", "Email",
+                "Emergency Contact", "Created At"
             ])
 
             for row in patients:
@@ -1192,6 +1153,7 @@ class appointment_list(QDialog):
             QMessageBox.warning(self, "No Selection", "Please select a row first.")
             return
 
+        
         index = selected[0]
         appointment_id = int(index.sibling(index.row(), 0).data())
 
@@ -1199,7 +1161,7 @@ class appointment_list(QDialog):
             cursor = self.controller.db_conn.cursor()
 
             cursor.execute("""
-                SELECT first_name, last_name, email, contact, appointment_date, appointment_time, dob
+                SELECT first_name, last_name, email, contact, appointment_date, appointment_time, dob, address
                 FROM appointment 
                 WHERE appointment_id = %s
             """, (appointment_id,))
@@ -1209,11 +1171,17 @@ class appointment_list(QDialog):
                 QMessageBox.warning(self, "Not Found", "Appointment not found.")
                 return
 
-            first_name, last_name, email, contact, appointment_date, appointment_time, dob = result
+            first_name, last_name, email, contact, appointment_date, appointment_time, dob, address = result
 
-            # Format datetime for user message
-            appointment_datetime = datetime.combine(appointment_date, appointment_time)
-            formatted_datetime = appointment_datetime.strftime("%Y-%m-%d %I:%M %p")
+            
+            print(f"Appointment details: {first_name}, {last_name}, {email}, {dob}, {address}")
+
+            try:
+                appointment_datetime = datetime.combine(appointment_date, appointment_time)
+                formatted_datetime = appointment_datetime.strftime("%Y-%m-%d %I:%M %p")
+            except Exception as e:
+                print(f"Error combining date and time: {e}")
+                formatted_datetime = "Invalid date/time"
 
             
             cursor.execute("""
@@ -1223,13 +1191,15 @@ class appointment_list(QDialog):
             patient = cursor.fetchone()
 
             if patient:
+                
                 patient_id = patient[0]
             else:
+                
                 cursor.execute("""
                     INSERT INTO patient (PAT_FNAME, PAT_LNAME, PAT_EMAIL, PAT_CONTACT, PAT_DOB, PAT_ADDRESS)
-                    VALUES (%s, %s, %s, %s, %s, '')
+                    VALUES (%s, %s, %s, %s, %s, %s)
                     RETURNING id
-                """, (first_name, last_name, email, contact, dob))
+                """, (first_name, last_name, email, contact, dob, address))  # Pass address here
                 patient_id = cursor.fetchone()[0]
 
             cursor.execute("""
@@ -1238,30 +1208,54 @@ class appointment_list(QDialog):
                 WHERE appointment_id = %s
             """, (patient_id, appointment_id))
 
+            
             cursor.execute("""
-                INSERT INTO dentist_history (patient_id, visit_date, procedure_done)
-                SELECT %s, visit_date, procedure_done FROM temp_dental_history
+                SELECT visit_date, procedure_done 
+                FROM temp_dental_history 
                 WHERE appointment_id = %s
-            """, (patient_id, appointment_id))
+            """, (appointment_id,))
+            dental_rows = cursor.fetchall()
 
+            if not dental_rows:
+                cursor.execute("""
+                    INSERT INTO dentist_history (patient_id, visit_date, procedure_done)
+                    VALUES (%s, %s, %s)
+                """, (patient_id, None, 'none'))
+            else:
+                for visit_date, procedure_done in dental_rows:
+                    visit_date = visit_date if visit_date else 'none'
+                    procedure_done = procedure_done if procedure_done else 'none'
+
+                    cursor.execute("""
+                        INSERT INTO dentist_history (patient_id, visit_date, procedure_done)
+                        VALUES (%s, %s, %s)
+                    """, (patient_id, visit_date, procedure_done))
+
+
+            
             cursor.execute("""
                 UPDATE appointment 
                 SET patient_id = %s, status = 'completed', completed_at = CURRENT_TIMESTAMP 
                 WHERE appointment_id = %s
             """, (patient_id, appointment_id))
 
-            # Clean up temp tables
+            
             cursor.execute("DELETE FROM temp_medical_history WHERE appointment_id = %s", (appointment_id,))
             cursor.execute("DELETE FROM temp_dental_history WHERE appointment_id = %s", (appointment_id,))
 
-            # Commit changes
+            
             self.controller.db_conn.commit()
 
+            
             QMessageBox.information(self, "Success", f"Appointment {appointment_id} completed. Appointment date: {formatted_datetime}")
+
+            
             self.load_appointment_list()
 
         except Exception as e:
+           
             self.controller.db_conn.rollback()
+           
             QMessageBox.critical(self, "Error", f"Failed to complete appointment:\n{e}")
 
     def cancel_appointment(self):
@@ -1286,7 +1280,7 @@ class appointment_list(QDialog):
         try:
             cursor = self.controller.db_conn.cursor()
 
-            # Fetch necessary info before update
+            
             cursor.execute("""
                 SELECT first_name, last_name, email, services_availed, appointment_date, appointment_time
                 FROM appointment
@@ -1301,7 +1295,7 @@ class appointment_list(QDialog):
             first_name, last_name, email, services, app_date, app_time = data
             formatted_datetime = datetime.combine(app_date, app_time).strftime("%Y-%m-%d %I:%M %p")
 
-            # Update status
+            
             cursor.execute("""
                 UPDATE appointment
                 SET status = 'cancelled'
@@ -1346,7 +1340,7 @@ class appointment_list(QDialog):
                 appointment_id, first_name, last_name, email, app_date, app_time, services, current_status = row
                 formatted_datetime = datetime.combine(app_date, app_time).strftime("%Y-%m-%d %I:%M %p")
 
-                # Update status to "no show"
+                
                 cursor.execute("""
                     UPDATE appointment
                     SET status = 'no_show'
@@ -1369,8 +1363,6 @@ class appointment_list(QDialog):
 
             self.controller.db_conn.commit()
             cursor.close()
-            print("No show status update complete.")
-
         except Exception as e:
             self.controller.db_conn.rollback()
             print(f"Error while updating no shows: {e}")
@@ -1543,7 +1535,7 @@ class dental_history_view(QDialog):
     def showEvent(self, event):
         super().showEvent(event)
         self.timer.start(10000)
-        self.search_patient.clear()  # Clear the search field when the view is shown
+        self.search_patient.clear()
         self.load_dental_history()
 
     def load_dental_history(self):
