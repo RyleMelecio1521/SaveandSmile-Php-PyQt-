@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1000</width>
-    <height>600</height>
+    <width>1203</width>
+    <height>803</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -16,59 +16,173 @@
   <property name="styleSheet">
    <string notr="true">background-color: #FFFFFF;</string>
   </property>
-  <widget class="QLabel" name="label">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>30</y>
-     <width>271</width>
-     <height>91</height>
-    </rect>
+  <layout class="QHBoxLayout" name="horizontalLayout_2">
+   <property name="spacing">
+    <number>0</number>
    </property>
-   <property name="styleSheet">
-    <string notr="true">background-color: #FFFFFF;</string>
+   <property name="leftMargin">
+    <number>0</number>
    </property>
-   <property name="text">
-    <string/>
+   <property name="topMargin">
+    <number>0</number>
    </property>
-   <property name="pixmap">
-    <pixmap>images/sas-logo.svg</pixmap>
+   <property name="rightMargin">
+    <number>0</number>
    </property>
-   <property name="alignment">
-    <set>Qt::AlignCenter</set>
+   <property name="bottomMargin">
+    <number>0</number>
    </property>
-  </widget>
-  <widget class="QLabel" name="label_2">
-   <property name="geometry">
-    <rect>
-     <x>-10</x>
-     <y>-10</y>
-     <width>301</width>
-     <height>621</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">background-color: #FFFFFF;
-border: 1px solid #7A2199;</string>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="walk_in_button">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>150</y>
-     <width>230</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
+   <item>
+    <widget class="QFrame" name="frame_2">
+     <property name="frameShape">
+      <enum>QFrame::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Raised</enum>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_3">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QFrame" name="sidebar">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Minimum" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>300</width>
+          <height>800</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>300</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QFrame#sidebar {
 color: #323A42;
-font: 12pt &quot;Roboto&quot;;
+font: 10pt &quot;Roboto&quot;;
+border-right: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+}</string>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <layout class="QVBoxLayout" name="verticalLayout">
+           <property name="spacing">
+            <number>15</number>
+           </property>
+           <item>
+            <spacer name="verticalSpacer_3">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::MinimumExpanding</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="home_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>180</width>
+               <height>70</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+    background-color: transparent;
+}</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>images/sas-logo.svg</normaloff>images/sas-logo.svg</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>150</width>
+               <height>150</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_2">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::MinimumExpanding</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>10</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="walk_in_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
+color: #323A42;
+font: 10pt &quot;Roboto&quot;;
 border: 1px solid #323A42;
+border-radius: 10px;
 padding: 4px;
 background-color: #FFFFFF;
 
@@ -84,25 +198,32 @@ QPushButton:pressed {
 }
 
 </string>
-   </property>
-   <property name="text">
-    <string>WALK IN</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="patient_record_button">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>210</y>
-     <width>230</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
+             </property>
+             <property name="text">
+              <string>WALK IN</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="patient_record_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
 color: #323A42;
-font: 12pt &quot;Roboto&quot;;
+font: 10pt &quot;Roboto&quot;;
 border: 1px solid #323A42;
+border-radius: 10px;
 padding: 4px;
 background-color: #FFFFFF;
 
@@ -118,25 +239,32 @@ QPushButton:pressed {
 }
 
 </string>
-   </property>
-   <property name="text">
-    <string>PATIENT RECORD</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="appointment_request_button">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>390</y>
-     <width>230</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
+             </property>
+             <property name="text">
+              <string>PATIENT RECORD</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="medical_history_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
 color: #323A42;
-font: 12pt &quot;Roboto&quot;;
+font: 10pt &quot;Roboto&quot;;
 border: 1px solid #323A42;
+border-radius: 10px;
 padding: 4px;
 background-color: #FFFFFF;
 
@@ -152,25 +280,32 @@ QPushButton:pressed {
 }
 
 </string>
-   </property>
-   <property name="text">
-    <string>APPOINTMENT REQUEST</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="appointment_list_button">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>450</y>
-     <width>230</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
+             </property>
+             <property name="text">
+              <string>MEDICAL HISTORY</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="dental_history_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
 color: #323A42;
-font: 12pt &quot;Roboto&quot;;
+font: 10pt &quot;Roboto&quot;;
 border: 1px solid #323A42;
+border-radius: 10px;
 padding: 4px;
 background-color: #FFFFFF;
 
@@ -186,25 +321,32 @@ QPushButton:pressed {
 }
 
 </string>
-   </property>
-   <property name="text">
-    <string>APPOINTMENT LIST</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="dental_history_button">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>330</y>
-     <width>230</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
+             </property>
+             <property name="text">
+              <string>DENTAL HISTORY</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="appointment_request_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
 color: #323A42;
-font: 12pt &quot;Roboto&quot;;
+font: 10pt &quot;Roboto&quot;;
 border: 1px solid #323A42;
+border-radius: 10px;
 padding: 4px;
 background-color: #FFFFFF;
 
@@ -220,25 +362,32 @@ QPushButton:pressed {
 }
 
 </string>
-   </property>
-   <property name="text">
-    <string>DENTAL HISTORY</string>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="medical_history_button">
-   <property name="geometry">
-    <rect>
-     <x>30</x>
-     <y>270</y>
-     <width>230</width>
-     <height>50</height>
-    </rect>
-   </property>
-   <property name="styleSheet">
-    <string notr="true">QPushButton {
+             </property>
+             <property name="text">
+              <string>APPOINTMENT REQUEST</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="appointment_list_button">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>50</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton {
 color: #323A42;
-font: 12pt &quot;Roboto&quot;;
+font: 10pt &quot;Roboto&quot;;
 border: 1px solid #323A42;
+border-radius: 10px;
 padding: 4px;
 background-color: #FFFFFF;
 
@@ -254,19 +403,53 @@ QPushButton:pressed {
 }
 
 </string>
-   </property>
-   <property name="text">
-    <string>MEDICAL HISTORY</string>
-   </property>
-  </widget>
-  <zorder>label_2</zorder>
-  <zorder>label</zorder>
-  <zorder>walk_in_button</zorder>
-  <zorder>patient_record_button</zorder>
-  <zorder>appointment_request_button</zorder>
-  <zorder>appointment_list_button</zorder>
-  <zorder>dental_history_button</zorder>
-  <zorder>medical_history_button</zorder>
+             </property>
+             <property name="text">
+              <string>APPOINTMENT LIST</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Expanding</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>350</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="body">
+        <property name="minimumSize">
+         <size>
+          <width>901</width>
+          <height>801</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="pixmap">
+         <pixmap>images/bg-extend.jpg</pixmap>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
  </widget>
  <resources>
   <include location="images_pyqt/images.qrc"/>
