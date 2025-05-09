@@ -1,10 +1,10 @@
 import sys
 import psycopg2
-from PyQt5.QtWidgets import QDialog, QApplication, QMessageBox, QHeaderView, QTableView
+from PyQt5.QtWidgets import QDialog, QApplication, QMessageBox, QHeaderView, QTableView, QShortcut, QDesktopWidget
 from PyQt5 import QtWidgets
 from PyQt5.uic import loadUi
 from datetime import datetime
-from PyQt5.QtGui import QStandardItemModel, QStandardItem
+from PyQt5.QtGui import QStandardItemModel, QStandardItem, QKeySequence
 import os
 import pickle
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -69,7 +69,6 @@ def send_email(service, to, subject, first_name, last_name, current_timestamp, s
         print(f"Message sent to {to}, Message Id: {message['id']}")
     except HttpError as error:
         print(f"An error occurred: {error}")
-
 
 def send_cancellation_email(service, to, subject, first_name, last_name, current_timestamp, services):
     """Send an appointment cancellation email using the Gmail API"""
@@ -160,19 +159,20 @@ def create_db_connection():
         print(f"Error connecting to database: {e}")
         return None
 
-
 class AppController:
     def __init__(self, widget_stack):
         self.widget = widget_stack
         self.patient_data = {}
         self.db_conn = create_db_connection()
+        self.is_fullscreen = True  # Add fullscreen state
+
         self.login = login(self)
         self.home = home_page(self)
         self.walk_in = walk_in(self)
         self.new_patient = new_patient_form(self)
         self.existing_patient = existing_patient_form(self)
         self.appointment = appointment_request(self)
-        self.list = appointment_list(self)
+        self.appointment_list = appointment_list(self)
         self.medical_history = medical_history(self)
         self.dental_history = dental_history(self)
         self.existing_medical_history = existing_medical_history(self)
@@ -181,13 +181,19 @@ class AppController:
         self.medical_history_view = medical_history_view(self)
         self.dental_history_view = dental_history_view(self)
 
+        self.shortcut_f11 = QShortcut(QKeySequence("F11"), self.widget)
+        self.shortcut_f11.activated.connect(self.toggle_fullscreen)
+        
+        self.shortcut_esc = QShortcut(QKeySequence("Esc"), self.widget)
+        self.shortcut_esc.activated.connect(self.exit_fullscreen)
+
         self.widget.addWidget(self.login)
         self.widget.addWidget(self.home)
         self.widget.addWidget(self.walk_in)
         self.widget.addWidget(self.new_patient)
         self.widget.addWidget(self.existing_patient)
         self.widget.addWidget(self.appointment)
-        self.widget.addWidget(self.list)
+        self.widget.addWidget(self.appointment_list)
         self.widget.addWidget(self.medical_history)
         self.widget.addWidget(self.dental_history)
         self.widget.addWidget(self.existing_medical_history)
@@ -198,6 +204,22 @@ class AppController:
 
         self.widget.setCurrentWidget(self.login)
 
+    def toggle_fullscreen(self):
+        if self.is_fullscreen:
+            self.exit_fullscreen()
+        else:
+            self.enter_fullscreen()
+
+    def exit_fullscreen(self):
+        if self.is_fullscreen:
+            self.widget.showMaximized()
+            self.is_fullscreen = False
+
+    def enter_fullscreen(self):
+        if not self.is_fullscreen:
+            self.widget.showFullScreen()
+            self.is_fullscreen = True
+
     def navigate(self, target):
         page_map = {
             "login": self.login,
@@ -206,7 +228,7 @@ class AppController:
             "new_patient": self.new_patient,
             "existing_patient": self.existing_patient,
             "appointment": self.appointment,
-            "list":self.list,
+            "appointment_list": self.appointment_list,
             "medical_history": self.medical_history,
             "dental_history": self.dental_history,
             "existing_medical_history": self.existing_medical_history,
@@ -267,35 +289,49 @@ class login(QDialog):
         error_msg.setWindowTitle("Login Error")
         error_msg.exec_()
 
-
 class home_page(QDialog):
     def __init__(self, controller):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/home_page.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
-        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
         self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
         self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
         self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
-
 
 class walk_in(QDialog):
     def __init__(self, controller):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/new_or_existing.ui", self)
-        self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
+        # self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.new_patient_button.clicked.connect(lambda: self.controller.navigate("new_patient"))
         self.existing_patient_button.clicked.connect(lambda: self.controller.navigate("existing_patient"))
-
 
 class new_patient_form(QDialog):
     def __init__(self, controller):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/new_patient_form.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.next_button.clicked.connect(self.validate_and_go_next)
         self.date_of_birth.setDate(QDate())
@@ -368,6 +404,14 @@ class medical_history(QDialog):
             self.diabetes_checkbox,
         ]
 
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("new_patient"))
         self.next_button.clicked.connect(self.save_and_next)
 
@@ -416,7 +460,6 @@ class medical_history(QDialog):
 
         self.controller.navigate("dental_history")
 
-
 class dental_history(QDialog):
     def __init__(self, controller):
         super().__init__()
@@ -438,6 +481,14 @@ class dental_history(QDialog):
 
         # Set the initial state
         self.set_initial_state()
+
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
 
         
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("medical_history"))
@@ -579,12 +630,19 @@ class dental_history(QDialog):
             self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Database Error", f"Error: {str(e)}")
     
-
 class existing_patient_form(QDialog):
     def __init__(self, controller):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/existing_patient_form.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
 
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.next_button.clicked.connect(self.search_and_create_appointment)
@@ -649,7 +707,16 @@ class existing_medical_history(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/existing_medical_history.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("existing_patient"))
+        self.next_button.clicked.connect(self.save_and_next)
         self.disabled_from_db = set()
         
         self.other_checkboxes = [
@@ -674,7 +741,7 @@ class existing_medical_history(QDialog):
         for checkbox in self.other_checkboxes:
             checkbox.setEnabled(False)
 
-        self.next_button.clicked.connect(self.save_and_next)
+       
         self.no_checkbox.stateChanged.connect(self.toggle_checkboxes)
         self.yes_checkbox.stateChanged.connect(self.toggle_checkboxes)
         
@@ -754,7 +821,6 @@ class existing_medical_history(QDialog):
 
         self.controller.navigate("existing_dental_history")
             
-
 class existing_dental_history(QDialog):
     def __init__(self, controller):
         super().__init__()
@@ -774,6 +840,14 @@ class existing_dental_history(QDialog):
         self.yes_checkbox.stateChanged.connect(self.on_have_dental_history_checked)
 
         self.set_initial_state()
+        
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
 
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("existing_medical_history"))
         self.submit_button.clicked.connect(self.submit_dental_history)
@@ -883,6 +957,14 @@ class appointment_request(QDialog):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.load_appointments)
         self.timer.start(5000)  
+
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        # self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
 
         self.confirm_button.clicked.connect(self.confirm_appointment)
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
@@ -1001,6 +1083,14 @@ class patient_record(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/patient_record.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        # self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.search_patient.textChanged.connect(self.search_patient_records)
 
@@ -1086,6 +1176,14 @@ class appointment_list(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/appointment_list.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        # self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
 
         self.timer = QTimer(self)
@@ -1422,6 +1520,14 @@ class medical_history_view(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/medical_history_view.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        # self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.search_patient.textChanged.connect(self.perform_search)
         self.timer = QTimer(self)
@@ -1522,6 +1628,14 @@ class dental_history_view(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/dental_history_view.ui", self)
+        self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
+        self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
+        self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("appointment_list"))
+        self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
+        self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
+        # self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
+
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.search_patient.textChanged.connect(self.dental_search_patient)
 
@@ -1620,13 +1734,16 @@ class dental_history_view(QDialog):
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load dental history:\n{e}")
 
-    
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
     widget = QtWidgets.QStackedWidget()
     controller = AppController(widget)
-    widget.setFixedWidth(1000)
-    widget.setFixedHeight(600)
-    widget.show()
+    screen = QDesktopWidget().screenGeometry()
+    # print(f"Screen size: {screen.width()}x{screen.height()}")
+    widget.setFixedWidth(screen.width())
+    widget.setFixedHeight(screen.height())
+    widget.showFullScreen()
+    
+    
     sys.exit(app.exec_())
