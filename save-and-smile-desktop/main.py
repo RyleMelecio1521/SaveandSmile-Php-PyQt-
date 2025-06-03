@@ -152,7 +152,7 @@ def send_reschedule_email(service, to, subject, first_name, last_name, current_t
 
 def create_db_connection():
     try:
-        conn = psycopg2.connect("postgresql://postgres.fucghhobrzfdaoaosulk:saveandsmile@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
+        conn = psycopg2.connect("postgresql://postgres.hneveemxoemcebzavysw:saveandsmile@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres")
         print("Connected to the database successfully.")
         return conn
     except Exception as e:
@@ -274,12 +274,14 @@ class login(QDialog):
 
     def verify_login(self, conn, username, password):
         try:
+            conn.rollback()  # Clear any previous error state before query
             cursor = conn.cursor()
             cursor.execute("SELECT * FROM ADMIN WHERE USERNAME = %s AND PASSWORD = %s", (username, password))
             user = cursor.fetchone()
             cursor.close()
             return user is not None
         except Exception as e:
+            conn.rollback()
             print(f"Error verifying login: {e}")
             return False
 
@@ -976,50 +978,7 @@ class appointment_request(QDialog):
         self.timer.stop()
 
     def load_appointments(self):
-        try:
-            cursor = self.controller.db_conn.cursor()
-            cursor.execute("""
-                SELECT 
-                    appointment_id, first_name, last_name, email, contact, 
-                    appointment_date, appointment_time, services_availed, status 
-                FROM appointment 
-                WHERE status = 'pending' 
-                ORDER BY appointment_date DESC, appointment_time DESC
-            """)
-            appointments = cursor.fetchall()
-
-            model = QStandardItemModel()
-            model.setHorizontalHeaderLabels([
-                "ID", "FIRST NAME", "LAST NAME", "EMAIL", "CONTACT", "DATE & TIME", "SERVICES", "STATUS"
-            ])
-
-            from datetime import datetime, time, date
-
-            for row in appointments:
-                appointment_id, first_name, last_name, email, contact, app_date, app_time, services, status = row
-
-                appointment_datetime = datetime.combine(app_date, app_time)
-                formatted_datetime = appointment_datetime.strftime("%Y-%m-%d %I:%M %p")
-
-                items = [
-                    QStandardItem(str(appointment_id)),
-                    QStandardItem(first_name),
-                    QStandardItem(last_name),
-                    QStandardItem(email),
-                    QStandardItem(contact),
-                    QStandardItem(formatted_datetime),
-                    QStandardItem(services),
-                    QStandardItem(status)
-                ]
-                model.appendRow(items)
-
-            self.appointment_list_view.setModel(model)
-            header = self.appointment_list_view.horizontalHeader()
-            header.setSectionResizeMode(QHeaderView.Stretch)
-            cursor.close()
-
-        except Exception as e:
-            QMessageBox.critical(self, "Error", f"Failed to load appointments: \n{e}")
+        pass
 
 
 
@@ -1106,29 +1065,7 @@ class patient_record(QDialog):
         self.timer.stop()
 
     def load_patient_record(self):
-        try:
-            cursor = self.controller.db_conn.cursor()
-            cursor.execute("SELECT id, pat_fname, pat_lname, pat_mname, pat_address, pat_dob, pat_contact, pat_email, pat_emer_cont, created_at FROM patient ORDER BY created_at DESC")
-            patients = cursor.fetchall()
-
-            model = QStandardItemModel()
-            model.setHorizontalHeaderLabels([
-                "ID", "First Name", "Last Name", "Middle Name", "Address",
-                "Date of Birth", "Contact", "Email",
-                "Emergency Contact", "Created At"
-            ])
-
-            for row in patients:
-                items = [QStandardItem(str(field)) for field in row]
-                model.appendRow(items)
-
-            self.patient_record_view.setModel(model)  # <- This is the key fix!
-            header = self.patient_record_view.horizontalHeader()
-            header.setSectionResizeMode(QHeaderView.Stretch)
-            cursor.close()
-
-        except Exception as e:
-            QMessageBox.critical(self, "Error", f"Failed to load patient records:\n{e}")
+        pass
     
     def search_patient_records(self):
         keyword = self.search_patient.text().strip()
@@ -1202,45 +1139,7 @@ class appointment_list(QDialog):
         self.timer.stop()
 
     def load_appointment_list(self):
-        try:
-            cursor = self.controller.db_conn.cursor()
-            cursor.execute("""
-                SELECT appointment_id, first_name, last_name, email, contact,
-                    appointment_date, appointment_time, services_availed, status
-                FROM appointment
-                WHERE status != 'pending'
-                ORDER BY status ASC, appointment_date DESC, appointment_time DESC
-            """)
-            appointments = cursor.fetchall()
-
-            model = QStandardItemModel()
-            model.setHorizontalHeaderLabels([
-                "ID", "FIRST NAME", "LAST NAME", "EMAIL", "CONTACT", "DATE & TIME", "SERVICES", "STATUS"
-            ])
-
-            for row in appointments:
-                appointment_id, first_name, last_name, email, contact, app_date, app_time, services, status = row
-                formatted_datetime = datetime.combine(app_date, app_time).strftime("%Y-%m-%d %I:%M %p")
-
-                items = [
-                    QStandardItem(str(appointment_id)),
-                    QStandardItem(first_name),
-                    QStandardItem(last_name),
-                    QStandardItem(email),
-                    QStandardItem(contact),
-                    QStandardItem(formatted_datetime),
-                    QStandardItem(services),
-                    QStandardItem(status),
-                ]
-                model.appendRow(items)
-
-            self.appointment_list_view.setModel(model)
-            header = self.appointment_list_view.horizontalHeader()
-            header.setSectionResizeMode(QHeaderView.Stretch)
-            cursor.close()
-
-        except Exception as e:
-            QMessageBox.critical(self, "Error", f"Failed to load appointments: \n{e}")
+        pass
 
     def complete_appointment(self):
         selected = self.appointment_list_view.selectionModel().selectedRows()
@@ -1256,7 +1155,7 @@ class appointment_list(QDialog):
             cursor = self.controller.db_conn.cursor()
 
             cursor.execute("""
-                SELECT first_name, last_name, email, contact, appointment_date, appointment_time, dob, address
+                SELECT first_name, last_name, middle_name, email, contact, appointment_date, appointment_time, dob, address
                 FROM appointment 
                 WHERE appointment_id = %s
             """, (appointment_id,))
@@ -1266,10 +1165,10 @@ class appointment_list(QDialog):
                 QMessageBox.warning(self, "Not Found", "Appointment not found.")
                 return
 
-            first_name, last_name, email, contact, appointment_date, appointment_time, dob, address = result
+            first_name, last_name, middle_name, email, contact, appointment_date, appointment_time, dob, address = result
 
             
-            print(f"Appointment details: {first_name}, {last_name}, {email}, {dob}, {address}")
+            print(f"Appointment details: {first_name}, {last_name}, {middle_name}, {email}, {dob}, {address}")
 
             try:
                 appointment_datetime = datetime.combine(appointment_date, appointment_time)
@@ -1291,10 +1190,10 @@ class appointment_list(QDialog):
             else:
                 
                 cursor.execute("""
-                    INSERT INTO patient (PAT_FNAME, PAT_LNAME, PAT_EMAIL, PAT_CONTACT, PAT_DOB, PAT_ADDRESS)
-                    VALUES (%s, %s, %s, %s, %s, %s)
+                    INSERT INTO patient (PAT_FNAME, PAT_LNAME, PAT_MNAME, PAT_EMAIL, PAT_CONTACT, PAT_DOB, PAT_ADDRESS)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
                     RETURNING id
-                """, (first_name, last_name, email, contact, dob, address))  # Pass address here
+                """, (first_name, last_name, middle_name, email, contact, dob, address))  # Pass address here
                 patient_id = cursor.fetchone()[0]
 
             cursor.execute("""
@@ -1541,39 +1440,7 @@ class medical_history_view(QDialog):
         self.load_medical_history()
 
     def load_medical_history(self):
-        try:
-            cursor = self.controller.db_conn.cursor()
-
-            cursor.execute("""
-                SELECT 
-                    mh.id,
-                    p.id AS patient_id,
-                    p.PAT_FNAME,
-                    p.PAT_LNAME,
-                    mh.condition_name,
-                    mh.recorded_at
-                FROM medical_history mh
-                JOIN patient p ON mh.patient_id = p.id
-                ORDER BY mh.recorded_at DESC
-            """)
-            records = cursor.fetchall()
-
-            model = QStandardItemModel()
-            model.setHorizontalHeaderLabels([
-                "ID", "Patient ID", "First Name", "Last Name", "Condition Name", "Recorded At"
-            ])
-
-            for row in records:
-                items = [QStandardItem(str(field)) for field in row]
-                model.appendRow(items)
-
-            self.medical_history_view.setModel(model)
-            header = self.medical_history_view.horizontalHeader()
-            header.setSectionResizeMode(QHeaderView.Stretch)
-            cursor.close()
-
-        except Exception as e:
-            QMessageBox.critical(self, "Error", f"Failed to load medical history:\n{e}")
+        pass
 
     def perform_search(self):
         keyword = self.search_patient.text().strip()
@@ -1650,41 +1517,8 @@ class dental_history_view(QDialog):
         self.load_dental_history()
 
     def load_dental_history(self):
-        try:
-            cursor = self.controller.db_conn.cursor()
-
-            cursor.execute("""
-                SELECT 
-                    dh.id,
-                    p.id AS patient_id,
-                    p.PAT_FNAME,
-                    p.PAT_LNAME,
-                    dh.visit_date,
-                    dh.procedure_done,
-                    dh.recorded_at
-                FROM dentist_history dh
-                JOIN patient p ON dh.patient_id = p.id
-                ORDER BY dh.recorded_at DESC
-            """)
-            records = cursor.fetchall()
-
-            model = QStandardItemModel()
-            model.setHorizontalHeaderLabels([
-                "ID", "Patient ID", "First Name", "Last Name", "Visit Date", "Procedure Done", "Recorded At"
-            ])
-
-            for row in records:
-                items = [QStandardItem(str(field)) for field in row]
-                model.appendRow(items)
-
-            self.dental_history_view.setModel(model)
-            header = self.dental_history_view.horizontalHeader()
-            header.setSectionResizeMode(QHeaderView.Stretch)
-            cursor.close()
-
-        except Exception as e:
-            QMessageBox.critical(self, "Error", f"Failed to load dental history:\n{e}")
-
+       pass
+    
     def dental_search_patient(self):
         keyword = self.search_patient.text().strip()
 
