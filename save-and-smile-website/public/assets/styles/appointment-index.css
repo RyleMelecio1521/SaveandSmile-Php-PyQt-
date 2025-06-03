@@ -1,0 +1,151 @@
+/* Scope all styles to the appointments-index page */
+.appointments-index-page {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.appointments-index-page .container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.appointments-index-page .terms-title h1 {
+    text-align: center;
+    color: #5e0e57;
+    margin-bottom: 20px;
+}
+
+.appointments-index-page .terms-content {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    border: 1px solid black;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.appointments-index-page .terms-content ol {
+    padding-left: 20px;
+}
+
+.appointments-index-page .terms-content li {
+    margin-bottom: 10px;
+}
+
+.appointments-index-page .content-subheader {
+    font-size: 0.9rem;
+    color: rgb(97, 17, 17);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.appointments-index-page .terms-conditions-footer {
+    font-size: 0.9rem;
+    color: grey;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.appointments-index-page .terms-checkbox {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.appointments-index-page .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: #333;
+}
+
+.appointments-index-page .checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.appointments-index-page .button-group-terms {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.appointments-index-page .button-group-terms button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.appointments-index-page .button-group-terms .secondary {
+    background-color: #f4f4f4;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.appointments-index-page .button-group-terms .secondary:hover {
+    background-color: #e0e0e0;
+}
+
+/* Modal Styles */
+.appointments-index-page .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.appointments-index-page .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.appointments-index-page .modal-content h2 {
+    margin-top: 0;
+}
+
+.appointments-index-page .modal-content button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.appointments-index-page .modal-content button:hover {
+    background-color: #0056b3;
+}
+
+.appointments-index-page .modal-content .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}

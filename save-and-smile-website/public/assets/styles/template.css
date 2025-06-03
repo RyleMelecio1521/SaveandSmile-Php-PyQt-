@@ -1,0 +1,323 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; /* Make the body a flex container */
+    min-height: 100vh; /* Ensure the body takes up the full viewport height */
+}
+
+main {
+    flex: 1; /* Allow the main content to grow and take up available space */
+    padding: 20px;
+    margin-top: 60px; /* Add margin to account for the navbar height */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/*--------------------------NAV BAR------------------------------*/
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 16px 20px;
+    z-index: 1000;
+    height: 70px; /* Explicitly set the navbar height */
+    border-bottom: #d6d3d3 1px solid; /* Add a bottom border */
+    
+}
+
+.navbar a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.navbar a {
+    color: #000000; /* Default text color */
+    text-decoration: none;
+    font-size: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.navbar a:hover {
+    color: #600a68; /* Change text color on hover */
+    border-bottom: #600a68 2px solid; /* Add a bottom border on hover */
+    border-radius: 3px; /* Round the corners of the background */
+    transform: scale(1.1); /* Slightly enlarge the link */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+}
+
+.nav-links {
+    display: flex;
+    gap: 50px;
+    list-style: none;
+    padding-left: 50%;
+
+}
+
+.content {
+    margin-top: 60px; /* Adjust based on navbar height */
+}
+
+.Logo {
+    display: inline-block; /* Ensures the logo behaves like a block element */
+    width: 150px; /* Set the desired width */
+    height: 55px; /* Set the desired height */
+}
+
+.Logo img {
+    width: 100%; /* Ensures the image scales to fit the container */
+    height: auto; /* Ensures the image scales to fit the container */
+    object-fit: cover; /* Ensures the image maintains its aspect ratio */
+    display: block; /* Removes any extra spacing around the image */
+}
+
+/*-------------------------APPOINTMENT BUTTON------------------*/
+
+.btn-53,
+.btn-53 *,
+.btn-53 :after,
+.btn-53 :before,
+.btn-53:after,
+.btn-53:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+
+.btn-53 {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: button;
+  appearance: button;
+  background-color: #000;
+  background-image: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif,
+    Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  font-size: 100%;
+  line-height: 1.5;
+  margin: 0;
+  -webkit-mask-image: -webkit-radial-gradient(#000, #fff);
+  mask-image: radial-gradient(#000, #fff);
+  padding: 0;
+  margin-right: 40px;
+}
+
+.btn-53:disabled {
+  cursor: default;
+}
+
+.btn-53:-moz-focusring {
+  outline: auto;
+}
+
+.btn-53 svg {
+  display: block;
+}
+
+.btn-53 [hidden] {
+  display: none;
+}
+
+.btn-53 {
+  border: 1px solid;
+  border-radius: 10px;
+  box-sizing: border-box;
+  display: block;
+  font-weight: 900;
+  overflow: hidden;
+  padding: 0.4rem 0.5rem;
+  position: relative;
+  text-transform: uppercase;
+  
+}
+
+.btn-53 .original {
+  background: #39083d;
+  color: #ffffff;
+  display: grid;
+  inset: 0;
+  place-content: center;
+  position: absolute;
+  transition: transform 0.2s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.btn-53:hover .original {
+  transform: translateY(100%);
+}
+
+.btn-53 .letters {
+  display: inline-flex;
+}
+
+.btn-53 span {
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: transform 0.2s cubic-bezier(0.87, 0, 0.13, 1), opacity 0.2s;
+}
+
+.btn-53 span:nth-child(2n) {
+  transform: translateY(15px);
+}
+
+.btn-53:hover span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-53:hover span:nth-child(2) {
+  transition-delay: 0.05s;
+}
+
+.btn-53:hover span:nth-child(3) {
+  transition-delay: 0.1s;
+}
+
+.btn-53:hover span:nth-child(4) {
+  transition-delay: 0.15s;
+}
+
+.btn-53:hover span:nth-child(5) {
+  transition-delay: 0.2s;
+}
+
+.btn-53:hover span:nth-child(6) {
+  transition-delay: 0.25s;
+}
+
+.btn-53:hover span:nth-child(7) {
+  transition-delay: 0.3s;
+}
+
+.btn-53:hover span:nth-child(8) {
+  transition-delay: 0.35s;
+}
+
+.btn-53:hover span:nth-child(9) {
+  transition-delay: 0.4s;
+}
+
+.btn-53:hover span:nth-child(10) {
+  transition-delay: 0.45s;
+}
+
+.btn-53:hover span:nth-child(11) {
+  transition-delay: 0.5s;
+}
+
+.btn-53:hover span:nth-child(12) {
+  transition-delay: 0.55s;
+}
+
+
+/*------------------------FOOTER---------------------------*/
+
+.footer {
+    background: #f4f4f4;
+    padding: 20px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center; /* Center the footer content */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; /* Space out the three sections */
+    align-items: center; /* Align items vertically */
+    width: 100%;
+    max-width: 1200px; /* Optional: Limit the footer width */
+}
+
+.social-media {
+    display: flex;
+    gap: 15px; /* Add spacing between the icons */
+    list-style: none; /* Remove default list styling */
+    margin: 0;
+    padding: 0;
+}
+
+/* Default styles for all social media links */
+.social-media a {
+    color: #fff; /* Default icon color */
+    font-size: 20px; /* Icon size */
+    width: 50px; /* Set a fixed width */
+    height: 50px; /* Set the same height as the width */
+    display: flex; /* Use flexbox to center the icon */
+    justify-content: center; /* Center the icon horizontally */
+    align-items: center; /* Center the icon vertically */
+    border-radius: 50%; /* Make the background circular */
+    background-color: #333; /* Default background color */
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Add hover effects */
+    text-decoration: none;
+}
+
+/* Add hover effect for pop-out */
+.social-media a:hover {
+    transform: scale(1.2); /* Slightly enlarge the icon */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add a subtle shadow for the pop-out effect */
+}
+
+/* Facebook-specific styles */
+.social-media a.facebook {
+    background-color: #3b5998; /* Facebook blue */
+}
+
+.social-media a.facebook:hover {
+    background-color: #2d4373; /* Darker Facebook blue on hover */
+}
+
+/* Twitter-specific styles */
+.social-media a.twitter {
+    background-color: #1da1f2; /* Twitter blue */
+}
+
+.social-media a.twitter:hover {
+    background-color: #0d8bf0; /* Darker Twitter blue on hover */
+}
+
+/* Instagram-specific styles */
+.social-media a.instagram {
+    background: radial-gradient(circle at 30% 30%, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); /* Instagram gradient */
+}
+
+.social-media a.instagram:hover {
+    background: radial-gradient(circle at 30% 30%, #e6683c, #dc2743, #cc2366, #bc1888, #9b1d96); /* Darker Instagram gradient on hover */
+}
+
+.social-media li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer p {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+}
+
+.footer-logo {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.footer-logo img {
+    width: 100px; /* Adjust the size of the logo */
+    height: auto;
+}
+
+
