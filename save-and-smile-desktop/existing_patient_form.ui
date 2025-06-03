@@ -797,36 +797,6 @@ QComboBox QAbstractItemView {
               <property name="frame">
                <bool>true</bool>
               </property>
-              <item>
-               <property name="text">
-                <string>DIAGNOSTIC SERVICES</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>ORTHODONTICS</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>COSMETIC DENTISRY</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>SURGICAL PROCEDURES</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>PREVENTIVE CARE</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>RESTORATIVE DENTISTRY</string>
-               </property>
-              </item>
              </widget>
             </item>
            </layout>

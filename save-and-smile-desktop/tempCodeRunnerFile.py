@@ -1,1 +1,1 @@
-have
+condition
