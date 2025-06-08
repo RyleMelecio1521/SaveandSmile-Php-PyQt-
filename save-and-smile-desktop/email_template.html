@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Confirmation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #007BFF;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content li {
+            margin: 10px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #007BFF;
+            color: white; /* Explicitly ensure the button text is white */
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            background-color: #f7f7f7;
+            color: #777;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            Thank You for Choosing Save and Smile Dental Clinic
+        </div>
+        <div class="content">
+            <p>Dear {{first_name}} {{last_name}},</p>
+            <p>Thank you for choosing Save and Smile Dental Clinic! We are excited to inform you that your walk-in appointment has been successfully processed.</p>
+            <p>Here are the details of your appointment:</p>
+            <ul>
+                <li><strong>Appointment Date:</strong> {{current_timestamp}}</li>
+                <li><strong>Services Avail:</strong> {{services}}</li>
+            </ul>
+            <p>We look forward to assisting you during your visit!</p>
+            <div class="btn-container">
+                <a href="https://www.saveandsmileclinic.com" class="btn">Visit Our Website</a>
+            </div>
+        </div>
+        <div class="footer">
+            Best regards,<br>
+            Save and Smile Dental Clinic<br>
+            <a href="mailto:contact@saveandsmileclinic.com">contact@saveandsmileclinic.com</a>
+        </div>
+    </div>
+</body>
+</html>

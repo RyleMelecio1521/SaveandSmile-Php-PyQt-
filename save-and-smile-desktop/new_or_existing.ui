@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Dialog</class>
+ <widget class="QDialog" name="Dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: #FFFFFF;</string>
+  </property>
+  <widget class="QPushButton" name="new_patient_button">
+   <property name="geometry">
+    <rect>
+     <x>410</x>
+     <y>180</y>
+     <width>160</width>
+     <height>50</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
+   </property>
+   <property name="text">
+    <string>NEW</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="existing_patient_button">
+   <property name="geometry">
+    <rect>
+     <x>410</x>
+     <y>260</y>
+     <width>160</width>
+     <height>50</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
+   </property>
+   <property name="text">
+    <string>EXISTING</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="go_back_button">
+   <property name="geometry">
+    <rect>
+     <x>40</x>
+     <y>30</y>
+     <width>160</width>
+     <height>50</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+color: #323A42;
+font: 12pt &quot;Roboto&quot;;
+border: 1px solid #323A42;
+padding: 4px;
+background-color: #FFFFFF;
+
+}
+
+QPushButton:hover {
+	color: #FFFFFF;
+    background-color: #7A2199;
+}
+
+QPushButton:pressed {
+    background-color: #E0E0E0;
+}
+
+</string>
+   </property>
+   <property name="text">
+    <string>BACK</string>
+   </property>
+  </widget>
+ </widget>
+ <resources>
+  <include location="images_pyqt/images.qrc"/>
+ </resources>
+ <connections/>
+</ui>
