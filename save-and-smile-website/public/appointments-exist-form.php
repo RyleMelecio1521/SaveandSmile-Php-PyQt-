@@ -1,12 +1,12 @@
 <?php
-session_start(); // Ensure session is started
-require 'db.php'; // Include the database connection
+session_start(); 
+require 'db.php'; 
 
 $title = "Existing Appointment";
 $step = isset($_POST['step']) ? $_POST['step'] : 1;
-$error = ""; // Variable to store error messages
+$error = ""; 
 
-// Initialize session variables if not set
+
 if (!isset($_SESSION['existing_medical'])) {
     $_SESSION['existing_medical'] = [];
 }
@@ -25,7 +25,7 @@ $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if ($step == 1) {
     try {
-        // First get patient ID and details
+        
         $stmt = $pdo->prepare("SELECT id FROM patient 
             WHERE LOWER(pat_lname) = LOWER(?) AND LOWER(pat_fname) = LOWER(?) AND pat_dob = ?");
         $stmt->execute([$lastName, $firstName, $dob]);
@@ -34,7 +34,7 @@ if ($step == 1) {
         if ($patientId) {
             $_SESSION['pat_id'] = $patientId;
             
-            // Fetch existing medical history with details
+            
             $stmt = $pdo->prepare("
                 SELECT mh.condition_id 
                 FROM medical_history mh
@@ -45,7 +45,6 @@ if ($step == 1) {
             $existingMedical = $stmt->fetchAll(PDO::FETCH_COLUMN);
             $_SESSION['existing_medical'] = $existingMedical;
 
-            // Fetch existing dental history with details
             $stmt = $pdo->prepare("
                 SELECT dh.procedure_id
                 FROM dental_history dh
@@ -60,12 +59,12 @@ if ($step == 1) {
         $error = "An error occurred while fetching patient history: " . $e->getMessage();
     }
 }
-
+// Handles the checking of if the patient exists in the database
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['back'])) {
         $step = max(1, $step - 1);
     } elseif ($step == 1) {
-        // Step 1: Verify patient
+        
         $lastName = strtolower(trim($_POST['last_name']));
         $firstName = strtolower(trim($_POST['first_name']));
         $dob = htmlspecialchars($_POST['dob']);
@@ -303,7 +302,6 @@ ob_start();
     margin-left: auto;
 }
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
     .dental-history-options {
         grid-template-columns: 1fr;
@@ -325,7 +323,7 @@ ob_start();
         }
         
         lastDentalVisitInput.addEventListener('change', updateCheckboxStates);
-        updateCheckboxStates(); // Initial state update
+        updateCheckboxStates(); 
     });
     </script>
   <?php elseif ($step == 4): ?>
@@ -375,7 +373,7 @@ ob_start();
     </form>
 
     <style>
-        /* Visual improvements */
+        
         .notice-box {
             background: #fff8e6;
             border-left: 4px solid #ffc107;
@@ -483,7 +481,7 @@ ob_start();
                 });
             });
 
-            // Auto-uncheck "None" if any medical condition is selected
+            
             medicalCheckboxes.forEach(checkbox => {
                 checkbox.addEventListener('change', function() {
                     if (this.checked) {
@@ -597,12 +595,11 @@ ob_start();
     .service-label {
         max-width: 100%;
     }
-}
+} 
     </style>
 
     <script>
-        // JavaScript to ensure only one radio button can be selected at a time
-        // (This is actually handled automatically by the browser for radio buttons)
+        
         const serviceCheckboxes = document.querySelectorAll('.service-checkbox');
         serviceCheckboxes.forEach(radio => {
             radio.addEventListener('change', () => {
@@ -644,7 +641,7 @@ ob_start();
   <label for="appointment_date">Pick a Date:</label>
   <input type="text" id="appointment_date" name="appointment_date" required><br>
 
-  <!-- Time Buttons -->
+  
   <label for="appointment_time">Pick a Time:</label>
   <div id="time-options" class="time-options">
     <button type="button" class="time-slot" data-time="09:30:00" >9:30 AM</button>
@@ -665,11 +662,11 @@ ob_start();
   </div>
 </form>
 
-<!-- Include Flatpickr -->
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
-<!-- CSS -->
+
 <style>
   .time-slot.disabled {
     background-color: #ccc;
@@ -708,37 +705,37 @@ ob_start();
 </style>
 
 <script>
-  // Initialize Flatpickr for the date picker
+  
   flatpickr("#appointment_date", {
-    minDate: "today", // Disable past dates
+    minDate: "today", 
     disable: [
       function(date) {
-        // Disable weekends (Saturday = 6, Sunday = 0)
+        
         return (date.getDay() === 0 || date.getDay() === 6);
       }
     ],
-    dateFormat: "Y-m-d", // Format the date as YYYY-MM-DD
+    dateFormat: "Y-m-d", 
     onChange: function(selectedDates, dateStr, instance) {
-      console.log("Selected date:", dateStr); // Debugging output
-      toggleTimeDropdown(dateStr); // Enable/disable time dropdown
+      console.log("Selected date:", dateStr); 
+      toggleTimeDropdown(dateStr); 
     }
   });
 
-  // Function to enable/disable the time dropdown
+  
   function toggleTimeDropdown(dateStr) {
     const timeDropdown = document.getElementById('appointment_time');
     if (dateStr) {
-      timeDropdown.disabled = false; // Enable the time dropdown if a date is selected
+      timeDropdown.disabled = false; 
     } else {
-      timeDropdown.disabled = true; // Disable the time dropdown if no date is selected
-      timeDropdown.value = ""; // Reset the selected time
+      timeDropdown.disabled = true; 
+      timeDropdown.value = ""; 
     }
   }
 
-  // Disable the time dropdown by default on page load
+  
   document.addEventListener('DOMContentLoaded', function () {
     const timeDropdown = document.getElementById('appointment_time');
-    timeDropdown.disabled = true; // Disable the time dropdown initially
+    timeDropdown.disabled = true; 
   });
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -746,7 +743,7 @@ ob_start();
     const timeButtons = document.querySelectorAll('.time-slot');
     const hiddenTimeInput = document.getElementById('appointment_time');
 
-    // Disable all time buttons initially
+    
     function disableTimeButtons() {
       timeButtons.forEach(button => {
         button.disabled = true;
@@ -754,7 +751,7 @@ ob_start();
       });
     }
 
-    // Enable all time buttons
+    
     function enableTimeButtons() {
       timeButtons.forEach(button => {
         button.disabled = false;
@@ -762,7 +759,7 @@ ob_start();
       });
     }
 
-    // Fetch booked times for the selected date
+    
     function fetchBookedTimes(date) {
       fetch('appointments-new-form.php', {
         method: 'POST',
@@ -776,12 +773,12 @@ ob_start();
             return;
           }
 
-          const bookedTimes = data.booked_times || []; // Get the booked times array
+          const bookedTimes = data.booked_times || []; 
 
-          // Reset all buttons to enabled state
+          
           enableTimeButtons();
 
-          // Disable buttons for booked times
+          
           bookedTimes.forEach(bookedTime => {
             timeButtons.forEach(button => {
               if (button.dataset.time === bookedTime) {
@@ -794,36 +791,36 @@ ob_start();
         .catch(error => console.error('Error fetching booked times:', error));
     }
 
-    // Handle user selecting a time slot
+    
     timeButtons.forEach(button => {
       button.addEventListener('click', function () {
         if (!this.classList.contains('disabled')) {
-          timeButtons.forEach(btn => btn.classList.remove('selected')); // Clear previous selection
-          this.classList.add('selected'); // Highlight current selection
-          hiddenTimeInput.value = this.dataset.time; // Store selected time
+          timeButtons.forEach(btn => btn.classList.remove('selected')); 
+          this.classList.add('selected'); 
+          hiddenTimeInput.value = this.dataset.time; 
         }
       });
     });
 
-    // Handle user selecting a date
+    
     dateInput.addEventListener('change', function () {
       const date = this.value;
       if (date) {
-        enableTimeButtons(); // Reset all buttons to enabled state
-        fetchBookedTimes(date); // Fetch unavailable time slots for the selected date
+        enableTimeButtons(); 
+        fetchBookedTimes(date); 
       } else {
-        disableTimeButtons(); // Disable all buttons if no date is selected
-        hiddenTimeInput.value = ''; // Clear the hidden input value
+        disableTimeButtons(); 
+        hiddenTimeInput.value = ''; 
       }
     });
 
-    // Disable time buttons by default on page load
+    
     disableTimeButtons();
   });
 </script>
 
 <?php if (isset($_GET['error']) && $_GET['error'] === 'booked'): ?>
-<!-- Modal for Error -->
+
 <div id="error-modal" class="modal">
   <div class="modal-content">
     <p>This timeslot is already booked. Please choose a different date or time.</p>
@@ -831,15 +828,15 @@ ob_start();
   </div>
 </div>
 <script>
-  // Show the modal when the page loads
+
   document.addEventListener('DOMContentLoaded', function () {
     const modal = document.getElementById('error-modal');
     const closeModal = document.getElementById('close-modal');
 
-    // Display the modal
+
     modal.style.display = 'flex';
 
-    // Close the modal when the "Close" button is clicked
+   
     closeModal.addEventListener('click', function () {
       modal.style.display = 'none';
     });
@@ -853,18 +850,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date'])) 
     $date = $_POST['appointment_date'];
 
     try {
-        // Query to fetch booked times in HH:MM:SS format
+     
         $stmt = $pdo->prepare("SELECT TO_CHAR(appointment_time, 'HH24:MI:SS') AS booked_time FROM appointment WHERE appointment_date = :date AND status IN ('approved', 'pending', 'completed');");
         $stmt->execute([':date' => $date]);
         $bookedTimes = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
         header('Content-Type: application/json');
         echo json_encode(['bookedTimes' => $bookedTimes]);
-        exit; // Stop further execution for AJAX requests
+        exit; 
     } catch (PDOException $e) {
         header('Content-Type: application/json');
         echo json_encode(['error' => $e->getMessage()]);
-        exit; // Stop further execution for AJAX requests
+        exit; 
     }
 }
 ?>

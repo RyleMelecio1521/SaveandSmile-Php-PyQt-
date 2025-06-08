@@ -1,4 +1,3 @@
-/* General Styles for the Form */
 .appointments-index-page {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -63,7 +62,6 @@
     flex: 1;
 }
 
-/* Step 1: Patient Information */
 .step-1-container {
     background-color: #ffffff;
     padding: 20px;
@@ -79,7 +77,6 @@
     background-color: #fff;
 }
 
-/* Step 2: Medical History */
 .step-2-container {
     background-color: #ffffff;
     padding: 20px;
@@ -105,39 +102,35 @@
 .medical-history-options {
     display: flex;
     flex-direction: column;
-    align-items: center;  /* Center horizontally */
+    align-items: center;  
     gap: 15px;
     padding: 20px;
-    max-width: 400px;    /* Limit container width */
-    margin: 0 auto;      /* Center the container itself */
+    max-width: 400px;    
+    margin: 0 auto;      
 }
 
-/* Switch Label Container */
 .switch-label {
     display: flex;
     align-items: center;
-    justify-content: flex-start; /* Align items to the left within the container */
-    width: 100%;         /* Take full width of parent */
-    max-width: 300px;    /* Limit the width of each item */
+    justify-content: flex-start; 
+    width: 100%;         
+    max-width: 300px;   
     margin-bottom: 10px;
     padding: 5px 10px;
 }
 
-/* Switch Text Style */
 .switch-text {
     margin-left: 15px;
     font-size: 14px;
     color: #333;
-    flex: 1;           /* Allow text to take remaining space */
+    flex: 1;           
 }
 
-/* Switch Component */
 .switch {
-    min-width: 3.5em;  /* Ensure consistent width */
+    min-width: 3.5em;  
     margin-right: 10px;
 }
 
-/* Step 3: Dental History */
 .step-3-container {
     background-color: #ffffff;
     padding: 20px;
@@ -156,7 +149,6 @@
     margin-right: 10px;
 }
 
-/* Dental History Container */
 .dental-history-options {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -177,13 +169,11 @@
     padding: 10px;
 }
 
-/* Checkbox Styles */
 .cl-checkbox {
     position: relative;
     display: inline-block;
 }
 
-/* Input */
 .cl-checkbox > input {
     appearance: none;
     -moz-appearance: none;
@@ -206,14 +196,12 @@
     transition: opacity 0.3s, transform 0.2s;
 }
 
-/* Span */
 .cl-checkbox > span {
     display: inline-block;
     width: 100%;
     cursor: pointer;
 }
 
-/* Box */
 .cl-checkbox > span::before {
     content: "";
     display: inline-block;
@@ -228,7 +216,6 @@
     transition: border-color 0.2s, background-color 0.2s;
 }
 
-/* Checkmark */
 .cl-checkbox > span::after {
     content: "";
     display: block;
@@ -243,7 +230,6 @@
     transform: translate(3px, 4px) rotate(-45deg);
 }
 
-/* States */
 .cl-checkbox > input:checked,
 .cl-checkbox > input:indeterminate {
     background-color: #018786;
@@ -260,7 +246,6 @@
     border-color: #fff;
 }
 
-/* Hover, Focus */
 .cl-checkbox:hover > input {
     opacity: 0.04;
 }
@@ -273,7 +258,6 @@
     opacity: 0.16;
 }
 
-/* Disabled state */
 .cl-checkbox > input:disabled {
     opacity: 0;
 }
@@ -292,7 +276,6 @@
     background-color: currentColor;
 }
 
-/* Step 4: Services to Avail */
 .step-4-container {
     background-color: #f4f4f4;
     padding: 20px;
@@ -313,7 +296,6 @@
 .step-4-container input[type="radio"] {
     margin-right: 10px;
 }
-/* Services Container */
 .services-options {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -346,8 +328,6 @@
     background: #e9ecef;
     transform: translateY(-2px);
 }
-
-/* Radio Label Container */
 .radio-label {
     display: flex;
     align-items: center;
@@ -367,12 +347,10 @@
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* Hide default radio */
 .radio-label input[type="radio"] {
     display: none;
 }
 
-/* Custom radio button */
 .radio-custom {
     width: 20px;
     height: 20px;
@@ -385,7 +363,6 @@
     flex-shrink: 0;
 }
 
-/* Radio dot */
 .radio-custom::after {
     content: '';
     width: 10px;
@@ -396,7 +373,6 @@
     transition: all 0.2s ease;
 }
 
-/* Checked state */
 .radio-label input[type="radio"]:checked + .radio-custom::after {
     opacity: 1;
 }
@@ -404,15 +380,12 @@
 .radio-label input[type="radio"]:checked + .radio-custom {
     border-color: #28a745;
 }
-
-/* Service name */
 .service-name {
     font-size: 14px;
     color: #495057;
     margin-left: 10px;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .services-options {
         grid-template-columns: 1fr;
@@ -424,7 +397,6 @@
     }
 }
 
-/* Step 5: Appointment Schedule */
 .step-5-container {
     background-color: #e6f7ff;
     padding: 20px;
@@ -470,7 +442,6 @@
     font-weight: bold;
 }
 
-/* Modal Styles */
 .modal {
     display: none;
     position: fixed;
@@ -513,7 +484,6 @@
     background-color: #0056b3;
 }
 
-/* Switch Styles */
 .switch-label {
     display: flex;
     align-items: center;
@@ -578,7 +548,6 @@
     transform: translateX(1.5em);
 }
 
-/* Update medical history container styles */
 .medical-history-options {
     display: flex;
     flex-direction: column;
@@ -586,7 +555,6 @@
     padding: 15px;
 }
 
-/* Style for disabled switches */
 .switch input:disabled + .slider {
     background-color: #ccc;
     cursor: not-allowed;

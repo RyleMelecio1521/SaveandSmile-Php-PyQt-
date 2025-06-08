@@ -1,4 +1,3 @@
-/* General Styles for the Form */
 .container {
     font-family: Arial, sans-serif;
     margin: 0 auto;
@@ -58,7 +57,6 @@
     flex: 1;
 }
 
-/* Step 1: Existing Patient Form */
 .step-1-container {
     background-color: #eaf7ff;
     padding: 20px;
@@ -76,7 +74,6 @@
     margin-bottom: 10px;
 }
 
-/* Step 2: Previous Services */
 .step-2-container {
     background-color: #fff7e6;
     padding: 20px;
@@ -93,7 +90,6 @@
     font-size: 16px;
 }
 
-/* Step 3: Dental History */
 .step-3-container {
     background-color: #f4f4f4;
     padding: 20px;
@@ -113,7 +109,6 @@
     margin-right: 10px;
 }
 
-/* Step 4: Medical History */
 .step-4-container {
     background-color: #e6f7ff;
     padding: 20px;
@@ -136,7 +131,6 @@
     margin-right: 10px;
 }
 
-/* Step 5: Services to Avail */
 .step-5-container {
     background-color: #fff7e6;
     padding: 20px;
@@ -159,7 +153,6 @@
     margin-right: 10px;
 }
 
-/* Step 6: Appointment Schedule */
 .step-6-container {
     background-color: #eaf7ff;
     padding: 20px;

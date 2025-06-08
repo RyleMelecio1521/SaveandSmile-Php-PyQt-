@@ -134,18 +134,15 @@ ob_start();
     const updateService = (index) => {
       const currentService = services[index];
 
-      // Add smooth fade-out and fade-in effect
       const serviceBox = document.querySelector(".service-box");
       serviceBox.style.opacity = 0;
 
       setTimeout(() => {
-        // Update the content
         serviceImage.src = currentService.image;
         serviceImage.alt = currentService.title;
         serviceTitle.textContent = currentService.title;
         serviceText.textContent = currentService.text;
 
-        // Handle the button for the last service
         const buttonGroup = document.querySelector(".button-group");
         if (currentService.button) {
           buttonGroup.innerHTML = `
@@ -163,13 +160,11 @@ ob_start();
             </a>
           `;
 
-          // Reattach the "Back" button event listener
           document.getElementById("prev-service").addEventListener("click", () => {
             currentIndex = (currentIndex - 1 + services.length) % services.length;
             updateService(currentIndex);
           });
         } else {
-          // Restore the default buttons for other services
           buttonGroup.innerHTML = `
             <button id="prev-service" class="btn-secondary">
               <div class="arrow-wrapper">
@@ -185,7 +180,6 @@ ob_start();
             </button>
           `;
 
-          // Reattach event listeners
           document.getElementById("prev-service").addEventListener("click", () => {
             currentIndex = (currentIndex - 1 + services.length) % services.length;
             updateService(currentIndex);
@@ -197,30 +191,26 @@ ob_start();
           });
         }
 
-        // Fade back in
         serviceBox.style.opacity = 1;
-      }, 300); // Match the transition duration
+      }, 300); 
     };
 
-    // Initialize the first service on page load
     updateService(currentIndex);
 
-    // Add event listeners for manual navigation
     nextButton.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % services.length; // Cycle forward
+      currentIndex = (currentIndex + 1) % services.length; 
       updateService(currentIndex);
     });
 
     prevButton.addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + services.length) % services.length; // Cycle backward
+      currentIndex = (currentIndex - 1 + services.length) % services.length; 
       updateService(currentIndex);
     });
 
-    // Automatic slideshow
     setInterval(() => {
-      currentIndex = (currentIndex + 1) % services.length; // Cycle forward
+      currentIndex = (currentIndex + 1) % services.length; 
       updateService(currentIndex);
-    }, 5000); // Change slide every 5 seconds
+    }, 5000); 
   });
 </script>
 

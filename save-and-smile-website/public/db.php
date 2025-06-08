@@ -1,5 +1,4 @@
 <?php
-// db.php
 $host = "aws-0-ap-southeast-1.pooler.supabase.com";
 $port = "6543";
 $dbname = "postgres";
@@ -13,7 +12,7 @@ try {
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
     // $sql = "SELECT appointment_date FROM appointment WHERE status IN ('pending', 'approved')";
-    // $stmt = $pdo->prepare($sql); // ✅ fixed here
+    // $stmt = $pdo->prepare($sql);
     // $stmt->execute();
     // $appointments = $stmt->fetchAll();
 

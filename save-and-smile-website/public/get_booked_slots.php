@@ -23,7 +23,6 @@ foreach ($appointments as $appt) {
     }
 }
 
-// Return JSON to frontend
 header('Content-Type: application/json');
 echo json_encode($booked);
 ?>

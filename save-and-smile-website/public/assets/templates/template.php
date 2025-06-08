@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($title ?? "Clinic Website") ?></title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> <!-- Font Awesome -->
-  <link rel="stylesheet" href="./assets/styles/template.css"> <!-- Absolute path -->
+  <link rel="stylesheet" href="./assets/styles/template.css"> 
 </head>
 <body>
   <header>
     <nav class="navbar">
       <div class="Logo">
-        <a href="./home.php"> <!-- Absolute path -->
-          <img src="./assets/images/sas-logo.svg" alt="Save and Smile Logo"> <!-- Absolute path -->
+        <a href="./home.php"> 
+          <img src="./assets/images/sas-logo.svg" alt="Save and Smile Logo">
         </a>
       </div>
       <ul class="nav-links">

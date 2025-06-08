@@ -1,46 +1,39 @@
 <?php
-session_start(); // Start the session at the top of the file
+session_start(); 
 $title = "New Appointment";
-require 'db.php'; // Include the database connection
+require 'db.php'; 
 
-// Fetch conditions for medical history
 $stmt = $pdo->query("SELECT * FROM condition ORDER BY condition_name");
 $conditions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Fetch procedures for dental history
 $stmt = $pdo->query("SELECT * FROM procedure ORDER BY procedure_name");
 $procedures = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Fetch services
 $stmt = $pdo->query("SELECT * FROM services ORDER BY services_name");
 $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Handle AJAX request for fetching booked times
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date'])) {
     $date = $_POST['appointment_date'];
 
     try {
-        // Return time as HH24:MI:SS (e.g., 13:30:00)
         $stmt = $pdo->prepare("SELECT TO_CHAR(appointment_time, 'HH24:MI:SS') AS booked_time FROM appointment WHERE appointment_date = :date AND status IN ('approved', 'pending', 'completed');");
         $stmt->execute([$date]);
         $bookedTimes = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
         echo json_encode(['booked_times' => $bookedTimes]);
-        exit; // Stop further execution for AJAX requests
+        exit; 
     } catch (PDOException $e) {
         echo json_encode(['error' => $e->getMessage()]);
-        exit; // Stop further execution for AJAX requests
+        exit; 
     }
 }
 
-// Determine the current step
 $step = isset($_POST['step']) ? $_POST['step'] : (isset($_GET['step']) ? $_GET['step'] : 1);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['back'])) {
-        $step = max(1, $step - 1); // Go back one step, but not below step 1
+        $step = max(1, $step - 1); 
     } elseif ($step == 1) {
-        // Convert all text inputs to lowercase before sanitizing
         $firstName = strtolower(trim($_POST['first_name']));
         $lastName = strtolower(trim($_POST['last_name']));
         $middleName = strtolower(trim($_POST['middle_name']));
@@ -50,7 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $email = strtolower(trim($_POST['email']));
         $maritalStatus = strtolower(trim($_POST['marital_status']));
 
-        // First, check if email already exists
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM patient WHERE LOWER(pat_email) = ?");
     $stmt->execute([$email]);
     $emailExists = $stmt->fetchColumn();
@@ -61,14 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // Then check if patient exists with same name and DOB
     $stmt = $pdo->prepare("SELECT COUNT(*) FROM patient WHERE 
     LOWER(pat_fname) = LOWER(?) AND 
     LOWER(pat_mname) = LOWER(?) AND 
     LOWER(pat_lname) = LOWER(?) AND 
     pat_dob = ?");
 
-// Convert input to lowercase before checking
 $firstName = strtolower(trim($_POST['first_name']));
 $middleName = strtolower(trim($_POST['middle_name']));
 $lastName = strtolower(trim($_POST['last_name']));
@@ -83,7 +73,6 @@ if ($patientExists > 0) {
     exit;
 }
 
-        // Store sanitized lowercase values in session
         $_SESSION['first_name'] = $firstName;
         $_SESSION['last_name'] = $lastName;
         $_SESSION['middle_name'] = $middleName;
@@ -93,7 +82,6 @@ if ($patientExists > 0) {
         $_SESSION['email'] = $email;
         $_SESSION['marital_status'] = $maritalStatus;
         
-        // Clear session data for previous steps
         unset(
             $_SESSION['medical_history'], 
             $_SESSION['dental_history'], 
@@ -107,45 +95,37 @@ if ($patientExists > 0) {
         header('Location: ?step=2');
         exit;
     } elseif ($step == 2) {
-        // Save Step 2 data to the session
         $_SESSION['medical_history'] = isset($_POST['medical_history']) ? $_POST['medical_history'] : [];
         $step = 3;
 
-        // Clear session data for previous steps
         unset(
         $_SESSION['dental_history'], 
-        $_SESSION['services_id'],  // Changed from services_availed
+        $_SESSION['services_id'],  
         $_SESSION['appointment_date'], 
         $_SESSION['appointment_time'], 
         $_SESSION['remarks']
     );
     } elseif ($step == 3) {
-        // Save Step 3 data to the session
         $_SESSION['dental_history'] = isset($_POST['dental_history']) ? $_POST['dental_history'] : [];
         $_SESSION['last_dental_visit'] = isset($_POST['last_dental_visit']) ? $_POST['last_dental_visit'] : null;
         $step = 4;
 
-        // Clear session data for previous steps
         unset(
-        $_SESSION['services_id'],  // Changed from services_availed
+        $_SESSION['services_id'],  
         $_SESSION['appointment_date'], 
         $_SESSION['appointment_time'], 
         $_SESSION['remarks']
     );
     } elseif ($step == 4) {
-    // Save Step 4 data to the session
     $_SESSION['services_id'] = isset($_POST['services_id']) ? $_POST['services_id'] : ''; // Changed from services_availed
     $step = 5;
 
-    // Clear session data for previous steps
     unset($_SESSION['appointment_date'], $_SESSION['appointment_time'], $_SESSION['remarks']);
     } elseif ($step == 5) {
-        // Save Step 5 data to the session
         $_SESSION['appointment_date'] = htmlspecialchars($_POST['appointment_date']);
         $_SESSION['appointment_time'] = htmlspecialchars($_POST['appointment_time']);
         $_SESSION['remarks'] = htmlspecialchars($_POST['remarks']);
 
-        // Redirect to confirmation page
         header('Location: appointments-confirmation.php');
         exit();
     }
@@ -350,7 +330,7 @@ ob_start();
                     </label>
                 </div>
                 <?php endforeach; ?>
-                <!-- None option as part of the grid -->
+
                 <div class="checkbox-container">
                     <label class="cl-checkbox">
                         <input type="checkbox" 
@@ -450,22 +430,19 @@ ob_start();
     </style>
 
     <script>
-      // JavaScript to handle "None" checkbox behavior
       function toggleNone(checkbox) {
         const medicalCheckboxes = document.querySelectorAll('.medical-checkbox');
         if (checkbox.checked) {
-          // If "None" is checked, disable all other checkboxes
-          medicalCheckboxes.forEach(cb => {
+
+            medicalCheckboxes.forEach(cb => {
             cb.checked = false;
             cb.disabled = true;
           });
         } else {
-          // If "None" is unchecked, enable all other checkboxes
           medicalCheckboxes.forEach(cb => cb.disabled = false);
         }
       }
 
-      // Uncheck "None" if any other checkbox is selected
       document.querySelectorAll('.medical-checkbox').forEach(cb => {
         cb.addEventListener('change', () => {
           const noneCheckbox = document.getElementById('none-checkbox');
@@ -480,13 +457,11 @@ ob_start();
     <form method="POST">
         <input type="hidden" name="step" value="3">
 
-        <!-- Last Dental Visit -->
         <div class="date-container">
             <label for="last_dental_visit">Last Dental Visit:</label>
             <input type="date" id="last_dental_visit" name="last_dental_visit">
         </div>
 
-        <!-- Dental History Checkboxes -->
         <div class="dental-history-options">
             <?php foreach ($procedures as $procedure): ?>
             <div class="checkbox-wrapper">
@@ -509,7 +484,6 @@ ob_start();
     </form>
     
     <script>
-        // Keep your existing JavaScript for handling the dental checkboxes
         const lastDentalVisitInput = document.getElementById('last_dental_visit');
         const checkboxes = document.querySelectorAll('.dental-checkbox');
 
@@ -541,7 +515,6 @@ ob_start();
     <form method="POST">
         <input type="hidden" name="step" value="4">
         
-        <!-- Services Radio Buttons -->
         <div class="services-options">
             <?php foreach ($services as $service): ?>
             <div class="service-wrapper">
@@ -567,8 +540,8 @@ ob_start();
     <h1>Appointment Schedule</h1>
     <form method="POST" action="appointments-confirmation.php">
     <input type="hidden" name="step" value="5">
-      <!-- Include hidden inputs for all previous data -->
-      <input type="hidden" name="first_name" value="<?= htmlspecialchars($_SESSION['first_name']) ?>">
+
+    <input type="hidden" name="first_name" value="<?= htmlspecialchars($_SESSION['first_name']) ?>">
       <input type="hidden" name="last_name" value="<?= htmlspecialchars($_SESSION['last_name']) ?>">
       <input type="hidden" name="middle_name" value="<?= htmlspecialchars($_SESSION['middle_name']) ?>">
       <input type="hidden" name="dob" value="<?= htmlspecialchars($_SESSION['dob']) ?>">
@@ -586,7 +559,6 @@ ob_start();
         <input type="hidden" name="dental_history[]" value="<?= htmlspecialchars($procedure) ?>">
       <?php endforeach; ?>
   
-      <!-- Appointment Date and Time -->
       <label for="appointment_date">Pick a Date:</label>
       <input type="text" id="appointment_date" name="appointment_date" required><br>
 
@@ -608,41 +580,36 @@ ob_start();
       </div>
     </form>
 
-    <!-- Include Flatpickr Library -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script>
-        // Initialize Flatpickr for the date picker
         flatpickr("#appointment_date", {
-            minDate: "today", // Disable past dates
+            minDate: "today", 
             disable: [
                 function(date) {
-                    // Disable weekends (Saturday = 6, Sunday = 0)
                     return (date.getDay() === 0 || date.getDay() === 6);
                 }
             ],
-            dateFormat: "Y-m-d", // Format the date as YYYY-MM-DD
+            dateFormat: "Y-m-d", 
             onChange: function(selectedDates, dateStr, instance) {
-                console.log("Selected date:", dateStr); // Debugging output
-                toggleTimeDropdown(dateStr); // Enable/disable time dropdown
+                console.log("Selected date:", dateStr); 
+                toggleTimeDropdown(dateStr); 
             }
         });
 
-        // Function to enable/disable the time dropdown
         function toggleTimeDropdown(dateStr) {
             const timeDropdown = document.getElementById('appointment_time');
             if (dateStr) {
-                timeDropdown.disabled = false; // Enable the time dropdown if a date is selected
+                timeDropdown.disabled = false; 
             } else {
-                timeDropdown.disabled = true; // Disable the time dropdown if no date is selected
-                timeDropdown.value = ""; // Reset the selected time
+                timeDropdown.disabled = true; 
+                timeDropdown.value = ""; 
             }
         }
 
-        // Disable the time dropdown by default on page load
         document.addEventListener('DOMContentLoaded', function () {
             const timeDropdown = document.getElementById('appointment_time');
-            timeDropdown.disabled = true; // Disable the time dropdown initially
+            timeDropdown.disabled = true; 
         });
     </script>
     <script>
@@ -651,7 +618,6 @@ ob_start();
             const timeButtons = document.querySelectorAll('.time-slot');
             const hiddenTimeInput = document.getElementById('appointment_time');
 
-            // Disable all time buttons initially
             function disableTimeButtons() {
                 timeButtons.forEach(button => {
                     button.disabled = true;
@@ -659,7 +625,6 @@ ob_start();
                 });
             }
 
-            // Enable all time buttons
             function enableTimeButtons() {
                 timeButtons.forEach(button => {
                     button.disabled = false;
@@ -667,7 +632,6 @@ ob_start();
                 });
             }
 
-            // Fetch booked times for the selected date
             function fetchBookedTimes(date) {
                 fetch('appointments-new-form.php', {
                     method: 'POST',
@@ -681,12 +645,10 @@ ob_start();
                         return;
                     }
 
-                    const bookedTimes = data.booked_times || []; // Get the booked times array
+                    const bookedTimes = data.booked_times || []; 
 
-                    // Reset all buttons to enabled state
                     enableTimeButtons();
 
-                    // Disable buttons for booked times
                     bookedTimes.forEach(bookedTime => {
                         timeButtons.forEach(button => {
                             if (button.dataset.time === bookedTime) {
@@ -699,30 +661,27 @@ ob_start();
                 .catch(error => console.error('Error fetching booked times:', error));
             }
 
-            // Handle user selecting a time slot
             timeButtons.forEach(button => {
                 button.addEventListener('click', function () {
                     if (!this.classList.contains('disabled')) {
-                        timeButtons.forEach(btn => btn.classList.remove('selected')); // Clear previous selection
-                        this.classList.add('selected'); // Highlight current selection
-                        hiddenTimeInput.value = this.dataset.time; // Store selected time
+                        timeButtons.forEach(btn => btn.classList.remove('selected')); 
+                        this.classList.add('selected'); 
+                        hiddenTimeInput.value = this.dataset.time; 
                     }
                 });
             });
 
-            // Handle user selecting a date
             dateInput.addEventListener('change', function () {
                 const date = this.value;
                 if (date) {
-                    enableTimeButtons(); // Reset all buttons to enabled state
-                    fetchBookedTimes(date); // Fetch unavailable time slots for the selected date
+                    enableTimeButtons(); 
+                    fetchBookedTimes(date); 
                 } else {
-                    disableTimeButtons(); // Disable all buttons if no date is selected
-                    hiddenTimeInput.value = ''; // Clear the hidden input value
+                    disableTimeButtons(); 
+                    hiddenTimeInput.value = ''; 
                 }
             });
 
-            // Disable time buttons by default on page load
             disableTimeButtons();
         });
     </script>
@@ -735,10 +694,9 @@ include './assets/templates/template.php';
 ?>
 
 <?php
-require 'db.php'; // Include the database connection
+require 'db.php'; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date']) && isset($_POST['appointment_time'])) {
-    // Check if the request is an AJAX request
     if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
         $date = $_POST['appointment_date'];
         $time = $_POST['appointment_time'];
@@ -756,29 +714,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date']) &
         } catch (PDOException $e) {
             echo json_encode(['error' => $e->getMessage()]);
         }
-        exit; // Stop further execution to prevent additional output
+        exit; 
     }
 }
 ?>
 
 <?php if (isset($_GET['error']) && $_GET['error'] === 'booked'): ?>
-<!-- Modal for Error -->
-<div id="error-modal" class="modal">
+
+    <div id="error-modal" class="modal">
     <div class="modal-content">
         <p>This timeslot is already booked. Please choose a different date or time.</p>
         <button id="close-modal">Close</button>
     </div>
 </div>
 <script>
-    // Show the modal when the page loads
     document.addEventListener('DOMContentLoaded', function () {
         const modal = document.getElementById('error-modal');
         const closeModal = document.getElementById('close-modal');
 
-        // Display the modal
         modal.style.display = 'flex';
 
-        // Close the modal when the "Close" button is clicked
         closeModal.addEventListener('click', function () {
             modal.style.display = 'none';
         });
@@ -790,15 +745,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date']) &
 
 
 <style>
-  /* Modal Styles */
 .modal {
-    display: none; /* Hidden by default */
+    display: none; 
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    background-color: rgba(0, 0, 0, 0.5); 
     justify-content: center;
     align-items: center;
     z-index: 1000;
@@ -833,7 +787,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date']) &
     background-color: #0056b3;
 }
 
-/* Style for time buttons */
 .time-options {
     display: flex;
     flex-wrap: wrap;
@@ -871,15 +824,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['appointment_date']) &
     border: 1px solid #ff9999;
     color: #cc0000;
     padding: 15px;
-    margin: 0 auto 20px auto; /* Center horizontally with auto margins */
+    margin: 0 auto 20px auto; 
     border-radius: 4px;
     text-align: center;
-    max-width: 80%; /* Limit width for better readability */
+    max-width: 80%; 
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .error-message a {
-    display: inline-block; /* Change to inline-block for better centering */
+    display: inline-block; 
     margin-top: 10px;
     color: #0066cc;
     text-decoration: underline;

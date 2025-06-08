@@ -13,13 +13,12 @@ ob_start();
     </div>
 </div>
 
-<!-- Introduction Section -->
+
 <section class="introduction">
   <h2> <span class="highlight-purple">Mission </span> and <span class="highlight-green">Vision</span></h2>
   <p><i class="fas fa-info-circle"></i> In this section, discover our mission and vision—core values that shape our approach to dental care. These statements capture our dedication to providing high-quality, compassionate, and personalized services, ensuring that every patient enjoys a healthy, confident smile.</p>
 </section>
 
-<!-- Mission & Vision Section -->
 <section class="mission-vision">
   <div class="mission">
     <h2><i class="fas fa-bullseye"></i> MISSION</h2>

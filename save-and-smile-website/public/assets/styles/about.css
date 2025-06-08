@@ -22,82 +22,76 @@
 
 .header-text h1 {
   color: #5b0563;
-  font-size: 2.5rem; /* Matching .hero h1 and .about .about-text h1 */
+  font-size: 2.5rem; 
   font-weight: bold;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Introduction Section */
 .introduction {
   padding: 2rem;
   margin: 1rem auto;
   max-width: 800px;
   border-radius: 10px;
   text-align: center;
-  transform: translateY(-50px); /* Move slightly upwards */
+  transform: translateY(-50px); 
 }
 
 .introduction h2 {
-  font-size: 2.5rem; /* Matching .about .about-text h1 */
+  font-size: 2.5rem; 
   color: #000000;
   margin-bottom: 1rem;
 }
 
-/* Highlight Purple */
 .highlight-purple {
-  color: #7B1974; /* Purple color */
+  color: #7B1974; 
   font-weight: bold;
 }
 
-/* Highlight Green */
 .highlight-green {
-  color: #045C07; /* Green color */
+  color: #045C07; 
   font-weight: bold;
 }
 
 .introduction p {
-  font-size: 1.2rem; /* Matching .hero p */
+  font-size: 1.2rem; 
   color: #333;
 }
 
-/* Mission & Vision Section */
 .mission-vision {
     display: flex;
     justify-content: space-between;
     gap: 2rem;
     padding: 2rem;
     margin: 1rem auto;
-    max-width: 1200px; /* Increased from 800px */
+    max-width: 1200px; 
     border-radius: 10px;
     position: relative;
     z-index: 2;
 }
 
-/* Mission Box */
 .mission-vision .mission {
   flex: 1;
   text-align: center;
-  background-color: #ffffff; /* Separate background for Mission */
+  background-color: #ffffff; 
   padding: 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add shadow for separation */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
   border-radius: 50px;
-  border: 1px solid #ddd; /* Optional: Add a border for clarity */
-  transform: translateY(-100px); /* Move slightly upwards */
+  border: 1px solid #ddd; 
+  transform: translateY(-100px); 
   background-color: #157873;
 }
 
-/* Vision Box */
 .mission-vision .vision {
   flex: 1;
   text-align: center;
-  background-color: #ffffff; /* Separate background for Vision */
+  background-color: #ffffff; 
   padding: 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add shadow for separation */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
   border-radius: 50px;
-  border: 1px solid #ddd; /* Optional: Add a border for clarity */
-  transform: translateY(-100px); /* Move slightly upwards */
+  border: 1px solid #ddd; 
+  transform: translateY(-100px); 
   background-color: #157873;
 
 }
@@ -106,37 +100,34 @@
 .mission-vision .vision {
     flex: 2;
     text-align: center;
-    padding: 2rem 3rem; /* Increased padding */
+    padding: 2rem 3rem; 
     border-radius: 50px;
     border: 1px solid #ddd;
     transform: translateY(-100px);
     background-color: #157873;
-    min-width: 450px; /* Added minimum width */
+    min-width: 450px; 
 }
 
-/* Mission and Vision Headings */
 .mission-vision .mission h2,
 .mission-vision .vision h2 {
-  font-size: 1.8rem; /* Slightly smaller than main headings */
+  font-size: 1.8rem; 
   color: #ffffff;
   margin-bottom: 1rem;
-  transform: translateY(-20px); /* Move slightly upwards */
+  transform: translateY(-20px); 
 
 }
 
 
 
-/* Mission and Vision Paragraphs */
 .mission-vision .mission p,
 .mission-vision .vision p {
-  font-size: 1.1rem; /* Slightly smaller than regular paragraphs */
+  font-size: 1.1rem; 
   color: #ffffff;
   font-family: 'Arial', sans-serif;
   text-align: center;
   font-weight: 400;
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .mission-vision {
     flex-direction: column;
@@ -144,7 +135,6 @@
   }
 }
 
-/* CLINIC HOURS Section */
 
 .clinic-hours {
   padding: 3rem;
@@ -153,13 +143,13 @@
   text-align: center;
   margin: 2rem auto;
   max-width: 800px;
-  transform: translateY(-200px); /* Adjust this value to move it higher */
-  z-index: 1; /* Ensure it stays above other content */
+  transform: translateY(-200px); 
+  z-index: 1; 
 }
 
 .clinic-hours h2 {
   color: #000000;
-  font-size: 2.2rem; /* Slightly smaller than main headings */
+  font-size: 2.2rem; 
   margin-bottom: 1.5rem;
   position: relative;
   padding-bottom: 0.5rem;
@@ -178,7 +168,7 @@
 
 .clinic-hours p {
   color: #000000;
-  font-size: 1.2rem; /* Matching .hero p */
+  font-size: 1.2rem; 
   line-height: 1.6;
   margin-bottom: 2rem;
 }
@@ -186,7 +176,7 @@
 .clinic-hours-container {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start; /* Change from center to flex-start */
+    align-items: flex-start; 
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
@@ -205,10 +195,10 @@
     align-items: flex-start;
     padding: 20px;
     background: #ffffff;
-    margin-top: -250px; /* Increased negative margin to move up */
-    position: relative; /* Add position relative */
-    z-index: 2; /* Add z-index to place it in front */
-    margin-top: -300px; /* Adjust this value to move the image up */
+    margin-top: -250px; 
+    position: relative; 
+    z-index: 2; 
+    margin-top: -300px; 
 
 }
 
@@ -228,7 +218,6 @@
     z-index: 1;
 }
 
-/* Update the responsive styles */
 @media (max-width: 1200px) {
     .clinic-hours-container {
         flex-direction: column;
@@ -245,19 +234,18 @@
     }
 }
 
-/* Styles for the freely positioned hours popup */
 .hours-container-popup {
   border-radius: 15px;
   padding: 2rem;
   color: #000;
   text-align: left;
   width: fit-content;
-  position: absolute; /* Or position: fixed; */
-  top: calc(195%); /* Position below the clinic-hours section */
-  left: 50%; /* Center it horizontally initially */
-  transform: translateX(-90%); /* Adjust for centering */
+  position: absolute; 
+  top: calc(195%); 
+  left: 50%; 
+  transform: translateX(-90%); 
   z-index: 10;
-  top: calc(160%); /* Adjust this value to maintain proper positioning */
+  top: calc(160%); 
 
 }
 
@@ -271,36 +259,36 @@
   display: inline-block;
   width: 20px;
   height: 20px;
-  background-image: url('path/to/clock-icon.png'); /* Replace with your icon path */
+  background-image: url('path/to/clock-icon.png'); 
   background-size: cover;
   margin-right: 0.5rem;
 }
 
 .hours-header h2 {
-  font-size: 1.5rem; /* Consistent with other secondary headings */
+  font-size: 1.5rem; 
   margin: 0;
-  color: #333; /* Darker heading color */
+  color: #333; 
 }
 
 .hours-text-popup p {
-  font-size: 1.1rem; /* Slightly smaller than regular paragraphs */
+  font-size: 1.1rem; 
   margin-bottom: 0.5rem;
   text-align: left;
-  color: #000000; /* Darker text color */
-  padding-left: 20%; /* Adjust this value to move the text right */
+  color: #000000; 
+  padding-left: 20%; 
 }
 
 .hours-text-popup strong {
   font-weight: bold;
-  color: #157873; /* Highlight color */
+  color: #157873; 
 }
 
 .closed-button {
-  background-color: #f44336; /* Red color */
+  background-color: #f44336; 
   color: white;
   padding: 0.2rem 0.5rem;
   border-radius: 5px;
-  font-size: 0.8rem; /* Smaller for emphasis */
+  font-size: 0.8rem; 
   margin-left: 0.5rem;
 }
 
@@ -315,27 +303,26 @@
   display: inline-block;
   width: 20px;
   height: 20px;
-  background-image: url('path/to/calendar-icon.png'); /* Replace with your icon path */
+  background-image: url('path/to/calendar-icon.png'); 
   background-size: cover;
   margin-right: 0.5rem;
 }
 
 .holidays-header h2 {
-  font-size: 1.5rem; /* Consistent with other secondary headings */
+  font-size: 1.5rem; 
   margin: 0;
-  color: #333; /* Darker heading color */
+  color: #333; 
 }
 
 .holidays-text p {
-  font-size: 1rem; /* Slightly smaller than regular paragraphs */
+  font-size: 1rem; 
   line-height: 1.4;
-  color: #555; /* Darker text color */
+  color: #555; 
   text-align: left;
-  padding-left: 20%; /* Adjust this value to move the text right */
+  padding-left: 20%; 
 
 }
 
-/* Responsive adjustments (you might need to adjust these for the popup as well) */
 @media (max-width: 600px) {
   .clinic-hours {
     padding: 2rem;
@@ -354,10 +341,9 @@
 
   .hours-container-popup {
     padding: 1.5rem;
-    /* You might want to adjust top/left for smaller screens */
     top: 50px;
     left: 10px;
-    width: 90%; /* Make it wider on smaller screens */
+    width: 90%; 
   }
 
   .hours-text-popup p {
@@ -366,7 +352,6 @@
   }
 }
 
-/* LOCATION AND CONTACT US Section (Updated Font Sizes) */
 
 .location-contacts {
   padding: 4rem 2rem;
@@ -375,16 +360,16 @@
   margin: 3rem auto;
   max-width: 900px;
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Two equal columns for text and map */
+  grid-template-columns: 1fr 1fr; 
   gap: 2rem;
   align-items: center;
 }
 
 .location-contacts h2 {
   color: #333;
-  font-size: 2.5rem; /* Matching .hero h1 and .about .about-text h1 */
+  font-size: 2.5rem; 
   margin-bottom: 1.5rem;
-  grid-column: 1 / -1; /* Span across both columns */
+  grid-column: 1 / -1; 
   text-align: center;
   position: relative;
   padding-bottom: 0.75rem;
@@ -407,13 +392,13 @@
 
 .location-contacts p {
   color: #555;
-  font-size: 1.2rem; /* Matching .hero p and .service-description p */
+  font-size: 1.2rem; 
   line-height: 1.7;
   margin-bottom: 1rem;
 }
 
 .location-contacts p:last-child {
-  margin-bottom: 1.5rem; /* Add some space above the button */
+  margin-bottom: 1.5rem; 
 }
 
 .location-contacts iframe {
@@ -444,7 +429,7 @@
   cursor: pointer;
   position: relative;
   border-radius: 5px;
-  font-size: 0.9375rem; /* Matching .btn-readmore-home's approximate size */
+  font-size: 0.9375rem; 
   font-weight: 500;
   line-height: 19px;
   -webkit-appearance: none;
@@ -454,8 +439,8 @@
   transition: background 0.3s;
   color: var(--color);
   background: var(--bg, var(--background));
-  margin-top: 1rem; /* Add some space above the button */
-  display: inline-block; /* To control width if needed */
+  margin-top: 1rem; 
+  display: inline-block; 
 }
 
 .continue-application > div {
@@ -625,10 +610,9 @@
 }
 
 
-/* Responsive adjustments for Location & Contacts */
 @media (max-width: 768px) {
   .location-contacts {
-    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    grid-template-columns: 1fr; 
     padding: 3rem;
   }
 
@@ -643,9 +627,7 @@
   }
 }
 
-/* ICONS CSS */
 
-/* Introduction Section Icons */
 .introduction h2 .fas {
     color: #5b0563;
     margin-right: 10px;
@@ -658,7 +640,6 @@
     font-size: 0.9em;
 }
 
-/* Mission & Vision Section Icons */
 .mission h2 .fas,
 .vision h2 .fas {
     color: #ffffff;
@@ -674,7 +655,6 @@
     opacity: 0.9;
 }
 
-/* Clinic Hours Section Icons */
 .clinic-hours h2 .fas {
     color: #5b0563;
     margin-right: 10px;
@@ -687,7 +667,6 @@
     font-size: 0.9em;
 }
 
-/* Hours Popup Icons */
 .hours-header .fas,
 .holidays-header .fas {
     color: #5b0563;
@@ -702,7 +681,6 @@
     font-size: 0.9em;
 }
 
-/* Location & Contacts Section Icons */
 .location-contacts h2 .fas {
     color: #5b0563;
     margin-right: 10px;
@@ -715,7 +693,6 @@
     font-size: 0.9em;
 }
 
-/* Contact Links Hover Effect */
 .location-contacts a:hover .fas {
     transform: translateY(-2px);
     transition: transform 0.3s ease;

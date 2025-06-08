@@ -69,7 +69,6 @@ ob_start();
       <p class="terms-conditions-footer">By using the Save-and-Smile Clinic Appointment page, you agree to our Terms and Conditions.</p>
     </div>
 
-    <!-- Checkbox Section -->
     <div class="terms-checkbox">
       <form id="terms-form">
         <label class="checkbox-label">
@@ -107,10 +106,8 @@ ob_start();
   const agreeCheckbox = document.getElementById('agree-checkbox');
   const patientTypeModal = document.getElementById('patient-type-modal');
 
-  // Initially disable the accept button
   acceptButton.disabled = true;
   
-  // Listen for checkbox changes
   agreeCheckbox.addEventListener('change', () => {
     acceptButton.disabled = !agreeCheckbox.checked;
     if (agreeCheckbox.checked) {

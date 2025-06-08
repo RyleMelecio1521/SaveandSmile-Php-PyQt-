@@ -15,7 +15,6 @@ ob_start();
 </div>
 
 <section class="services-grid">
-    <!-- Checkups and Cleaning -->
     <div class="service-item">
         <div class="service-box">
             <div class="service-header">
@@ -52,7 +51,6 @@ ob_start();
         </div>
     </div>
 
-    <!-- Repair and Restoration -->
     <div class="service-item">
         <div class="service-box">
             <div class="service-header">
@@ -89,7 +87,6 @@ ob_start();
         </div>
     </div>
 
-    <!-- Tooth Replacement -->
     <div class="service-item">
         <div class="service-box">
             <div class="service-header">
@@ -119,7 +116,6 @@ ob_start();
         </div>
     </div>
 
-    <!-- Cosmetic and Special Treatments -->
     <div class="service-item">
         <div class="service-box">
             <div class="service-header">
@@ -191,7 +187,6 @@ ob_start();
 </div>
 
 <script>
-    // Service descriptions for the modal
 const serviceDetails = {
     "oral-consultation": {
         title: "Oral Consultation",
@@ -241,16 +236,13 @@ const serviceDetails = {
         title: "Oral Surgery",
         description: "Oral surgery focuses on diagnosing and treating diseases, injuries and defects of the mouth, teeth, jaws and related structures."
     }
-    // Add more services as needed
 };
 
-// Get modal elements
 const modal = document.getElementById("service-modal");
 const modalTitle = document.getElementById("modal-title");
 const modalDescription = document.getElementById("modal-description");
 const closeModalBtn = document.querySelector(".modal .close");
 
-// Open modal function
 function openModal(serviceKey) {
     const service = serviceDetails[serviceKey];
     if (service) {
@@ -261,7 +253,6 @@ function openModal(serviceKey) {
     }
 }
 
-// Add click event listeners to all detail buttons
 document.querySelectorAll('.more-info-link').forEach(link => {
     link.addEventListener('click', (e) => {
         e.preventDefault();
@@ -270,7 +261,6 @@ document.querySelectorAll('.more-info-link').forEach(link => {
     });
 });
 
-// Close modal function
 function closeModal() {
     modal.style.opacity = '0';
     document.body.style.overflow = 'auto';
@@ -280,7 +270,6 @@ function closeModal() {
     }, 300);
 }
 
-// Close modal event listeners
 closeModalBtn.addEventListener("click", closeModal);
 
 window.addEventListener("click", (event) => {
