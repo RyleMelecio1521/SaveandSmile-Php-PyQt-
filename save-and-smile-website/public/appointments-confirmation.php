@@ -4,133 +4,151 @@ ob_start();
 include 'db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_form'])) {
-    // Sanitize and validate inputs
-    $firstName = strtolower(htmlspecialchars($_POST['first_name']));
-    $lastName = strtolower(htmlspecialchars($_POST['last_name']));
-    $middleName = strtolower(htmlspecialchars($_POST['middle_name']));
-    $address = strtolower(htmlspecialchars($_POST['address']));
+    $firstName = htmlspecialchars($_POST['first_name']);
+    $lastName = htmlspecialchars($_POST['last_name']);
+    $middleName = htmlspecialchars($_POST['middle_name']);
+    $address = htmlspecialchars($_POST['address']);
     $dob = !empty($_POST['dob']) ? htmlspecialchars($_POST['dob']) : null;
     $contact = htmlspecialchars($_POST['contact']);
-    $email = strtolower(htmlspecialchars($_POST['email']));
+    $email = htmlspecialchars($_POST['email']);
     $medical_history = isset($_POST['medical_history']) ? $_POST['medical_history'] : [];
     $dental_history = isset($_POST['dental_history']) ? $_POST['dental_history'] : [];
     $lastDentalVisit = isset($_POST['last_dental_visit']) ? htmlspecialchars($_POST['last_dental_visit']) : null;
-    $servicesAvailed = htmlspecialchars($_POST['services_availed']);
-    $remarks = strtolower(htmlspecialchars($_POST['remarks']));
+    $services_id = htmlspecialchars($_POST['services_id']);
     $appointmentDate = htmlspecialchars($_POST['appointment_date']);
     $appointmentTime = htmlspecialchars($_POST['appointment_time']);
-    $appointment_type = 'online'; 
-    
-    // echo "<pre>";
-    // echo "First Name: " . var_export($firstName, true) . "\n";
-    // echo "Last Name: " . var_export($lastName, true) . "\n";
-    // echo "Middle Name: " . var_export($middleName, true) . "\n";
-    // echo "Email: " . var_export($email, true) . "\n";
-    // echo "DOB: " . var_export($dob, true) . "\n";
-    // echo "Contact: " . var_export($contact, true) . "\n";
-    // echo "Address: " . var_export($address, true) . "\n";
-    // echo "Appointment Date: " . var_export($appointmentDate, true) . "\n";
-    // echo "Appointment Time: " . var_export($appointmentTime, true) . "\n";
-    // echo "Services: " . var_export($servicesAvailed, true) . "\n";
-    // echo "Remarks: " . var_export($remarks, true) . "\n";
-    // echo "Appointment Type: " . var_export($appointment_type, true) . "\n";
-    // echo "Last Dental Visit: " . var_export($lastDentalVisit, true) . "\n";
-
-    // echo 'Medical History: ';
-    // if (!empty($medical_history)) {
-    //     echo implode(', ', $medical_history);
-    // } else {
-    //     echo 'None';
-    // }
-
-    // echo '<br>Dental History: ';
-    // if (!empty($dental_history)) {
-    //     echo implode(', ', $dental_history);
-    // } else {
-    //     echo 'None';
-    // }
-    // echo "</pre>";
-
+    $appointment_type = 'online';
 
     try {
-        $stmt = $pdo->prepare("SELECT COUNT(*) FROM appointment WHERE appointment_date = ? AND appointment_time = ?");
+        // Logic for the checking of the appointment date and time
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM appointment WHERE appointment_date = ? AND appointment_time = ? AND status IN ('pending', 'approved')");
         $stmt->execute([$appointmentDate, $appointmentTime]);
         $count = $stmt->fetchColumn();
 
         if ($count > 0) {
-            die("This timeslot is already booked. Please choose a different time.");
+            header('Location: appointments-new-form.php?error=booked');
+            exit;
         }
 
-        // Insert the appointment into the database
-        $sql = "INSERT INTO appointment (first_name, last_name, middle_name, email, contact, appointment_date, appointment_time, services_availed, remarks, status, appointment_type, DOB, address) 
-                VALUES (:first_name, :last_name, :middle_name, :email, :contact, :appointment_date, :appointment_time, :services, :remarks, 'pending', :appointment_type, :dob, :address)";
+        $pdo->beginTransaction();
+
+        $sql = "INSERT INTO appointment (
+            first_name, last_name, middle_name, email, contact, 
+            appointment_date, appointment_time, services_id, 
+            status, appointment_type, dob, address
+        ) VALUES (
+            :first_name, :last_name, :middle_name, :email, :contact,
+            :appointment_date, :appointment_time, :services_id,
+            'pending', :appointment_type, :dob, :address
+        )";
+        
         $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            'first_name' => $firstName,
+            'last_name' => $lastName,
+            'middle_name' => $middleName,
+            'email' => $email,
+            'contact' => $contact,
+            'appointment_date' => $appointmentDate,
+            'appointment_time' => $appointmentTime,
+            'services_id' => $services_id,
+            'appointment_type' => $appointment_type,
+            'dob' => $dob,
+            'address' => $address
+        ]);
 
-        // Bind parameters
-        $stmt->bindParam(':first_name', $firstName);
-        $stmt->bindParam(':last_name', $lastName);
-        $stmt->bindParam(':middle_name', $middleName);
-        $stmt->bindParam(':email', $email);
-        $stmt->bindParam(':contact', $contact);
-        $stmt->bindParam(':appointment_date', $appointmentDate);
-        $stmt->bindParam(':appointment_time', $appointmentTime);
-        $stmt->bindParam(':services', $servicesAvailed);
-        $stmt->bindParam(':remarks', $remarks);
-        $stmt->bindParam(':appointment_type', $appointment_type);
-        $stmt->bindValue(':dob', $dob, is_null($dob) ? PDO::PARAM_NULL : PDO::PARAM_STR);
-        $stmt->bindParam(':address', $address);
-
-        $stmt->execute();
-
-        // Get the last inserted appointment ID
         $appointmentId = $pdo->lastInsertId();
 
         // Insert medical history
-        if (!empty($medical_history)) {
-            $medicalSql = "INSERT INTO temp_medical_history (appointment_id, condition_name) VALUES (:appointment_id, :condition_name)";
+        if (!empty($medical_history) && $medical_history[0] !== 'none') {
+            $medicalSql = "INSERT INTO appointment_medical_history (
+                appointment_id, condition_id, recorded_at
+            ) VALUES (
+                :appointment_id, :condition_id, CURRENT_TIMESTAMP
+            )";
             $medicalStmt = $pdo->prepare($medicalSql);
 
-            foreach ($medical_history as $condition) {
-                $medicalStmt->bindParam(':appointment_id', $appointmentId);
-                $medicalStmt->bindParam(':condition_name', $condition);
-                $medicalStmt->execute();
+            foreach ($medical_history as $condition_id) {
+                $medicalStmt->execute([
+                    'appointment_id' => $appointmentId,
+                    'condition_id' => $condition_id
+                ]);
             }
         }
 
         // Insert dental history
         if (!empty($dental_history)) {
-            $dentalSql = "INSERT INTO temp_dental_history (appointment_id, visit_date, procedure_done) 
-                          VALUES (:appointment_id, :visit_date, :procedure_done)";
+            $dentalSql = "INSERT INTO appointment_dental_history (
+                appointment_id, procedure_id, visit_date, recorded_at
+            ) VALUES (
+                :appointment_id, :procedure_id, :visit_date, CURRENT_TIMESTAMP
+            )";
             $dentalStmt = $pdo->prepare($dentalSql);
 
-            foreach ($dental_history as $procedure) {
-                $visitDate = $lastDentalVisit ?: date('Y-m-d'); // Use last dental visit date or today's date
-                $dentalStmt->bindParam(':appointment_id', $appointmentId);
-                $dentalStmt->bindParam(':visit_date', $visitDate);
-                $dentalStmt->bindParam(':procedure_done', $procedure);
-                $dentalStmt->execute();
+            foreach ($dental_history as $procedure_id) {
+                $dentalStmt->execute([
+                    'appointment_id' => $appointmentId,
+                    'procedure_id' => $procedure_id,
+                    'visit_date' => $lastDentalVisit
+                ]);
             }
-        }else{
-          $dentalSql = "INSERT INTO temp_dental_history (appointment_id, visit_date, procedure_done) 
-                  VALUES (:appointment_id, :visit_date, :procedure_done)";
-          $dentalStmt = $pdo->prepare($dentalSql);
-          
-          $visitDate = NULL; 
-          $defaultProcedure = "none";
-          
-          $dentalStmt->bindParam(':appointment_id', $appointmentId);
-          $dentalStmt->bindParam(':visit_date', $visitDate);
-          $dentalStmt->bindParam(':procedure_done', $defaultProcedure);
-          $dentalStmt->execute();
         }
 
+        // After inserting all data and before displaying the ticket
+        // echo "<pre>";
+        // echo "Debug Information:\n";
+        // echo "----------------\n";
+        // echo "Appointment ID: " . $appointmentId . "\n";
+        // echo "Patient: " . $firstName . " " . $middleName . " " . $lastName . "\n";
+        // echo "Email: " . $email . "\n";
+        // echo "Contact: " . $contact . "\n";
+        // echo "DOB: " . $dob . "\n";
+        // echo "Address: " . $address . "\n";
+        // echo "Service ID: " . $services_id . "\n";
+        // echo "Service Name: " . $serviceName . "\n";
+        // echo "Appointment Date: " . $appointmentDate . "\n";
+        // echo "Appointment Time: " . $appointmentTime . "\n";
+        // echo "Status: pending\n";
+        // echo "Type: " . $appointment_type . "\n";
+
+        // if (!empty($medical_history) && $medical_history[0] !== 'none') {
+        //     echo "\nMedical History:\n";
+        //     foreach ($medical_history as $condition_id) {
+        //         $stmt = $pdo->prepare("SELECT condition_name FROM condition WHERE condition_id = ?");
+        //         $stmt->execute([$condition_id]);
+        //         echo "- " . $stmt->fetchColumn() . "\n";
+        //     }
+        // }
+
+        // if (!empty($dental_history)) {
+        //     echo "\nDental History:\n";
+        //     echo "Last Visit: " . $lastDentalVisit . "\n";
+        //     foreach ($dental_history as $procedure_id) {
+        //         $stmt = $pdo->prepare("SELECT procedure_name FROM procedure WHERE procedure_id = ?");
+        //         $stmt->execute([$procedure_id]);
+        //         echo "- " . $stmt->fetchColumn() . "\n";
+        //     }
+        // }
+        // echo "</pre>";
+
+        // Commit transaction
+        $pdo->commit();
+
+        $stmt = $pdo->prepare("SELECT services_name FROM services WHERE services_id = ?");
+        $stmt->execute([$services_id]);
+        $serviceName = $stmt->fetchColumn();
+
     } catch (PDOException $e) {
+        $pdo->rollBack();
         die("Error: " . $e->getMessage());
     }
 } else {
-    // Redirect back to the form if accessed directly
     header('Location: appointments-index.php');
     exit;
+}
+
+function convertTo12Hour($time) {
+    return date("g:i A", strtotime($time));
 }
 ?>
 
@@ -146,51 +164,143 @@ body {
   height: 100vh;
 }
 .ticket {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  text-align: center;
-  max-width: 400px;
-  width: 100%;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    max-width: 500px;
+    width: 100%;
+    margin-top: 550px;
+    margin-bottom: 50px;
 }
-.ticket h2 {
-  margin-bottom: 20px;
-  color: #007BFF;
+
+.ticket-header {
+    text-align: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
 }
-.ticket p {
-  margin: 10px 0;
-  font-size: 16px;
-  color: #333;
+
+.ticket-header h2 {
+    color: #157873;
+    font-size: 24px;
+    margin-bottom: 10px;
 }
-.ticket button {
-  margin-top: 20px;
-  padding: 10px 20px;
-  background-color: #007BFF;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 16px;
+
+.confirmation-message {
+    background: #f8f9fa;
+    border-left: 4px solid #157873;
+    padding: 15px;
+    margin: 20px 0;
 }
-.ticket button:hover {
-  background-color: #0056b3;
+
+.email-notice {
+    background: #e7f5ff;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.5;
 }
+
+.appointment-details {
+    margin: 20px 0;
+}
+
+.appointment-details p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.home-button {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.home-button button {
+    background-color: #157873;
+    transition: all 0.3s ease;
+}
+
+.home-button button:hover {
+    background-color: #0f5753;
+    transform: translateY(-2px);
+}
+
+.success-icon {
+    font-size: 48px;
+    color: #157873;
+    margin-bottom: 15px;
+}
+
+.ticket-header i {
+    display: block;
+}
+
+.confirmation-message i {
+    margin-right: 8px;
+    color: #157873;
+}
+
+.appointment-details i,
+.email-notice i {
+    width: 20px;
+    margin-right: 8px;
+    color: #157873;
+}
+
+.home-button button i {
+    margin-right: 8px;
+}
+
+.email-notice ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.email-notice li {
+    margin-bottom: 10px;
+}
+
 </style>
 
 <div class="ticket">
-<h2>Appointment Confirmed</h2>
-<p><strong>Name:</strong> <?php echo htmlspecialchars($firstName . ' ' . $lastName); ?></p>
-<p><strong>Email:</strong> <?php echo htmlspecialchars($email); ?></p>
-<p><strong>Services:</strong> <?php echo htmlspecialchars($servicesAvailed); ?></p>
-<p><strong>Date:</strong> <?php echo htmlspecialchars($appointmentDate); ?></p>
-<p><strong>Time:</strong> <?php echo htmlspecialchars($appointmentTime); ?></p>
-<p><strong>Remarks:</strong> <?php echo htmlspecialchars($remarks); ?></p>
-<p><strong>Appointment Type:</strong> Online</p>
-<p>Thank you for booking your appointment. We look forward to seeing you soon!</p>
-<form action="home.php" method="get">
-  <button type="submit">Go to Homepage</button>
-</form>
+    <div class="ticket-header">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h2>Appointment Request Received</h2>
+        <p><i class="fas fa-hashtag"></i> Reference ID: <?php echo sprintf('SAS%06d', $appointmentId); ?></p>
+    </div>
+
+    <div class="confirmation-message">
+        <i class="fas fa-info-circle"></i>
+        <p>Your appointment request has been successfully submitted and is pending confirmation.</p>
+    </div>
+
+    <div class="appointment-details">
+        <h3><i class="fas fa-calendar-check"></i> Appointment Details:</h3>
+        <p> <strong>Patient Name:</strong> <?php echo htmlspecialchars($firstName . ' ' . $middleName . ' ' . $lastName); ?></p>
+        <p> <strong>Service:</strong> <?php echo htmlspecialchars($serviceName); ?></p>
+        <p> <strong>Date:</strong> <?php echo date('l, F j, Y', strtotime($appointmentDate)); ?></p>
+        <p> <strong>Time:</strong> <?php echo convertTo12Hour($appointmentTime); ?></p>
+        <p> <strong>Type:</strong> Online Booking</p>
+    </div>
+
+    <div class="email-notice">
+        <p><i class="fas fa-envelope"></i> <strong>Important:</strong></p>
+        <ul>
+            <li><i class="fas fa-bell"></i> Please check your email (<?php echo htmlspecialchars($email); ?>) for your appointment confirmation.</li>
+            <li><i class="fas fa-clock"></i> You will receive an email within 24 hours confirming your appointment status.</li>
+            <li><i class="fas fa-exclamation-circle"></i> If you don't receive an email, please check your spam folder.</li>
+            <li><i class="fas fa-phone-alt"></i> For any concerns, you can contact us at: (032) 123 4567</li>
+        </ul>
+    </div>
+
+    <div class="home-button">
+        <form action="home.php" method="get">
+            <button type="submit"><i class="fas fa-home"></i> Return to Homepage</button>
+        </form>
+    </div>
 </div>
 
 <?php

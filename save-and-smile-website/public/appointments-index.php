@@ -14,7 +14,7 @@ ob_start();
 
     <!-- Terms and Conditions Body Section -->
     <div class="terms-content">
-      <p class="content-subheader">By using our appointment system, you agree to the following terms and conditions. Please read them carefully.</p>
+      <p class="content-subheader">By filling up these appointment forms, you agree to the following terms and conditions. Please read them carefully.</p>
       <ol>
         <li><strong>Appointment Booking</strong>
           <ul>
@@ -69,7 +69,6 @@ ob_start();
       <p class="terms-conditions-footer">By using the Save-and-Smile Clinic Appointment page, you agree to our Terms and Conditions.</p>
     </div>
 
-    <!-- Checkbox Section -->
     <div class="terms-checkbox">
       <form id="terms-form">
         <label class="checkbox-label">
@@ -86,44 +85,84 @@ ob_start();
 
   <div class="modal" id="patient-type-modal">
     <div class="modal-content">
-      <h2>Are you a new or existing patient?</h2>
+      <h2><i class="fas fa-user-circle"></i> Patient Type</h2>
       <div class="button-group">
-        <button onclick="redirectToNewPatient()">New Patient</button>
-        <button onclick="redirectToExistingPatient()">Existing Patient</button>
+        <button onclick="redirectToNewPatient()">
+          <i class="fas fa-user-plus"></i> New Patient
+        </button>
+        <button onclick="redirectToExistingPatient()">
+          <i class="fas fa-user-check"></i> Existing Patient
+        </button>
       </div>
-      <button onclick="closePatientTypeModal()">Cancel</button>
+      <button class="cancel-btn" onclick="closePatientTypeModal()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
     </div>
-  </div>
+</div>
 </div>
 
 <script>
-  // JavaScript to handle modal display
   const acceptButton = document.getElementById('accept-button');
   const agreeCheckbox = document.getElementById('agree-checkbox');
   const patientTypeModal = document.getElementById('patient-type-modal');
 
-  acceptButton.addEventListener('click', () => {
-    // Check if the checkbox is selected
+  acceptButton.disabled = true;
+  
+  agreeCheckbox.addEventListener('change', () => {
+    acceptButton.disabled = !agreeCheckbox.checked;
     if (agreeCheckbox.checked) {
-      patientTypeModal.style.display = 'flex'; // Show the modal
+      acceptButton.classList.add('enabled');
     } else {
-      // Show a warning if the checkbox is not selected
-      alert('You must agree to the Terms and Conditions before proceeding.');
+      acceptButton.classList.remove('enabled');
+    }
+  });
+
+  acceptButton.addEventListener('click', () => {
+    if (agreeCheckbox.checked) {
+      patientTypeModal.style.display = 'flex';
     }
   });
 
   function closePatientTypeModal() {
-    patientTypeModal.style.display = 'none'; // Hide the modal
+    patientTypeModal.style.display = 'none';
   }
 
   function redirectToNewPatient() {
-    window.location.href = 'appointments-new-form.php'; // Redirect to new patient form
+    window.location.href = 'appointments-new-form.php';
   }
 
   function redirectToExistingPatient() {
-    window.location.href = 'appointments-exist-form.php'; // Redirect to existing patient form
+    window.location.href = 'appointments-exist-form.php';
   }
 </script>
+
+<style>
+  #accept-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #ccc;
+    color: #666;
+}
+
+#accept-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#accept-button.enabled {
+    background-color: #28a745;
+    color: white;
+}
+
+#accept-button.enabled:hover {
+    background-color: #218838;
+    transform: translateY(-1px);
+}
+</style>
 
 <?php
 $content = ob_get_clean();

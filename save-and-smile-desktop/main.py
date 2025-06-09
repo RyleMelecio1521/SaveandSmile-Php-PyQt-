@@ -385,16 +385,54 @@ class new_patient_form(QDialog):
         first_name = self.first_name.text().strip()
         last_name = self.last_name.text().strip()
         address = self.address.text().strip()
+        dob_text = self.date_of_birth.text().strip()
+        email = self.email.text().strip().lower()
 
-        if not first_name or not last_name or not address or not self.date_of_birth.text().strip():
+        if not first_name or not last_name or not address or not dob_text:
             QMessageBox.warning(self, "Missing Input", "Please fill out all required fields.")
             return
 
         try:
-            dob_obj = datetime.strptime(self.date_of_birth.text().strip(), "%d/%m/%Y").date()
+            dob_obj = datetime.strptime(dob_text, "%d/%m/%Y").date()
             dob = dob_obj.strftime("%Y-%m-%d")
         except ValueError:
             QMessageBox.warning(self, "Invalid Date", "Please enter the date as DD/MM/YYYY.")
+            return
+
+        try:
+            cursor = self.controller.db_conn.cursor()
+
+            # Check if patient exists with same first_name, last_name, and dob
+            cursor.execute("""
+                SELECT id FROM patient 
+                WHERE LOWER(pat_fname) = %s 
+                  AND LOWER(pat_lname) = %s 
+                  AND pat_dob = %s
+                """, (first_name.lower(), last_name.lower(), dob))
+            patient_exists = cursor.fetchone()
+            if patient_exists:
+                QMessageBox.warning(self, "Existing Patient",
+                                    "You are already an existing patient in the system.")
+                cursor.close()
+                return
+
+            # Check if email is duplicated (ignore empty emails)
+            if email != "":
+                cursor.execute("""
+                    SELECT id FROM patient WHERE LOWER(pat_email) = %s
+                """, (email,))
+                email_exists = cursor.fetchone()
+                if email_exists:
+                    QMessageBox.warning(self, "Duplicate Email",
+                                        "The email address is already registered.")
+                    cursor.close()
+                    return
+
+            cursor.close()
+
+        except Exception as e:
+            QMessageBox.critical(self, "Database Error",
+                                 f"An error occurred while validating patient data:\n{e}")
             return
 
         # Save data to controller's patient_data dict
@@ -766,6 +804,8 @@ class existing_patient_form(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/existing_patient_form.ui", self)
+        
+        # Navigation buttons
         self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
@@ -773,6 +813,7 @@ class existing_patient_form(QDialog):
         self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
         self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
+        
         self.next_button.clicked.connect(self.search_and_create_appointment)
 
         self.populate_services_combo_box()
@@ -814,25 +855,26 @@ class existing_patient_form(QDialog):
         try:
             cursor = self.controller.db_conn.cursor()
 
-            # First find the patient
+            # Find the patient
             if email:
                 cursor.execute("""
                     SELECT * FROM patient 
-                    WHERE LOWER(PAT_FNAME) = %s AND LOWER(PAT_LNAME) = %s AND LOWER(PAT_EMAIL) = %s
+                    WHERE LOWER(pat_fname) = %s AND LOWER(pat_lname) = %s AND LOWER(pat_email) = %s
                 """, (first_name, last_name, email))
             else:
                 cursor.execute("""
                     SELECT * FROM patient
-                    WHERE LOWER(PAT_FNAME) = %s AND LOWER(PAT_LNAME) = %s
+                    WHERE LOWER(pat_fname) = %s AND LOWER(pat_lname) = %s
                 """, (first_name, last_name))
 
             patient = cursor.fetchone()
 
             if patient:
-                # Get patient's medical history if any
+                # Fetch medical history using JOIN
                 cursor.execute("""
-                    SELECT mh.condition_name
+                    SELECT c.condition_name
                     FROM medical_history mh
+                    JOIN condition c ON mh.condition_id = c.condition_id
                     WHERE mh.patient_id = %s
                 """, (patient[0],))
                 
@@ -855,7 +897,6 @@ class existing_patient_form(QDialog):
                 self.controller.set_patient_data(patient_info)
                 self.controller.navigate("existing_medical_history")
                 print("Stored patient data:", self.controller.patient_data)
-
             else:
                 QMessageBox.information(self, "Not Found", "No matching patient found.")
 
@@ -867,6 +908,7 @@ class existing_patient_form(QDialog):
             if cursor:
                 cursor.close()
 
+
 class existing_medical_history(QDialog):
     def __init__(self, controller):
         super().__init__()
@@ -874,7 +916,6 @@ class existing_medical_history(QDialog):
         loadUi("save-and-smile-desktop/existing_medical_history.ui", self)
 
         self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
-        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
         self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
@@ -883,7 +924,7 @@ class existing_medical_history(QDialog):
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("existing_patient"))
 
         self.disabled_from_db = set()
-        self.other_checkboxes = []  # will hold dynamically created checkboxes
+        self.other_checkboxes = []
 
         self.next_button.clicked.connect(self.save_and_next)
         self.no_checkbox.stateChanged.connect(self.toggle_checkboxes)
@@ -903,13 +944,11 @@ class existing_medical_history(QDialog):
                 cursor.execute("SELECT condition_name FROM condition ORDER BY condition_id ASC")
                 conditions = cursor.fetchall()
 
-                # Clear existing layout in frame_3 if any
                 if self.frame_3.layout() is None:
                     main_layout = QHBoxLayout(self.frame_3)
                     self.frame_3.setLayout(main_layout)
                 else:
                     main_layout = self.frame_3.layout()
-                    # Clear old items
                     while main_layout.count():
                         item = main_layout.takeAt(0)
                         if item.widget():
@@ -926,12 +965,12 @@ class existing_medical_history(QDialog):
                 main_layout.addLayout(column)
 
                 count = 0
-                self.other_checkboxes.clear()  # Clear previous references
+                self.other_checkboxes.clear()
 
                 for condition in conditions:
                     condition_name = condition[0]
                     checkbox = QCheckBox(condition_name)
-                    checkbox.setEnabled(False)  # Initially disabled
+                    checkbox.setEnabled(False)
                     self.other_checkboxes.append(checkbox)
                     column.addWidget(checkbox)
                     count += 1
@@ -948,24 +987,28 @@ class existing_medical_history(QDialog):
 
     def reset_checkboxes(self):
         self.disabled_from_db.clear()
-
         for checkbox in self.other_checkboxes:
             checkbox.setChecked(False)
             checkbox.setEnabled(False)
-
         self.no_checkbox.setChecked(False)
         self.yes_checkbox.setChecked(False)
 
     def load_existing_conditions(self):
         try:
             cursor = self.controller.db_conn.cursor()
-
             pat_id = self.controller.get_patient_data().get("id")
+
             if not pat_id:
                 QMessageBox.critical(self, "Error", "Patient ID not found.")
                 return
 
-            cursor.execute('SELECT condition_name FROM medical_history WHERE patient_id = %s', (pat_id,))
+            # ✅ Use JOIN to fetch condition names based on patient ID
+            cursor.execute("""
+                SELECT c.condition_name
+                FROM medical_history mh
+                JOIN condition c ON mh.condition_id = c.condition_id
+                WHERE mh.patient_id = %s
+            """, (pat_id,))
             existing_conditions = {row[0].lower() for row in cursor.fetchall()}
 
             for checkbox in self.other_checkboxes:
@@ -981,7 +1024,6 @@ class existing_medical_history(QDialog):
 
     def toggle_checkboxes(self, state):
         sender = self.sender()
-
         if sender == self.no_checkbox and state == Qt.Checked:
             self.yes_checkbox.setChecked(False)
             for checkbox in self.other_checkboxes:
@@ -1004,7 +1046,9 @@ class existing_medical_history(QDialog):
             self.controller.navigate("existing_dental_history")
             return
 
-        selected_conditions = [cb.text() for cb in self.other_checkboxes if cb.isChecked() and cb.isEnabled()]
+        selected_conditions = [
+            cb.text() for cb in self.other_checkboxes if cb.isChecked() and cb.isEnabled()
+        ]
 
         if not selected_conditions:
             QMessageBox.information(self, "No New Selections", "No new conditions selected to save.")
@@ -1020,125 +1064,255 @@ class existing_dental_history(QDialog):
         self.controller = controller
         loadUi("save-and-smile-desktop/existing_dental_history.ui", self)
 
-        self.dental_checkboxes = [
-            self.arxn_checkbox,
-            self.extraction_checkbox,
-            self.swelling_checkbox,
-            self.stain_checkbox,
-            self.calculus_checkbox,
-            self.gingivitis_checkbox
-        ]
+        self.procedure_checkboxes = []
+        self.disabled_from_db = set()
 
-        self.no_checkbox.stateChanged.connect(self.on_no_dental_history_checked)
-        self.yes_checkbox.stateChanged.connect(self.on_have_dental_history_checked)
+        self.populate_procedures_from_db()
+
+        # Connect checkbox signals
+        self.no_checkbox.stateChanged.connect(self.on_no_checkbox_checked)
+        self.yes_checkbox.stateChanged.connect(self.on_yes_checkbox_checked)
 
         self.set_initial_state()
 
+        # Navigation buttons
         self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
-        # self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
         self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
         self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
         self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
-
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("existing_medical_history"))
         self.submit_button.clicked.connect(self.submit_dental_history)
 
     def showEvent(self, event):
         super().showEvent(event)
-        self.reset_checkboxes()
-    
-    def reset_checkboxes(self):
-        self.no_checkbox.setChecked(False)
-        self.yes_checkbox.setChecked(False)
-        self.dental_visit_date.clear()
-        self.dental_visit_date.setEnabled(False)
-        
-        for checkbox in self.dental_checkboxes:
-            checkbox.setChecked(False)
-            checkbox.setEnabled(False)
+        self.set_initial_state()
+        self.load_existing_procedures()
 
     def set_initial_state(self):
+        # Block signals to prevent unwanted triggers during setup
+        self.no_checkbox.blockSignals(True)
+        self.yes_checkbox.blockSignals(True)
+
         self.no_checkbox.setChecked(False)
         self.yes_checkbox.setChecked(False)
+
+        self.no_checkbox.blockSignals(False)
+        self.yes_checkbox.blockSignals(False)
+
         self.dental_visit_date.setEnabled(False)
-        self.set_other_checkboxes_enabled(False)
+        self.set_procedure_checkboxes_enabled(False)
 
-    def set_other_checkboxes_enabled(self, state):
-        for checkbox in self.dental_checkboxes:
-            checkbox.setEnabled(state)
+        # Uncheck all checkboxes except those disabled from DB (which remain checked and disabled)
+        for cb in self.procedure_checkboxes:
+            if cb not in self.disabled_from_db:
+                cb.setChecked(False)
+                cb.setEnabled(False)
 
-    def on_no_dental_history_checked(self, state):
-        if state:
+    def set_procedure_checkboxes_enabled(self, state):
+        for cb in self.procedure_checkboxes:
+            if cb not in self.disabled_from_db:
+                cb.setEnabled(state)
+
+    def on_no_checkbox_checked(self, state):
+        if state == Qt.Checked:
+            # Uncheck yes_checkbox without triggering signals
+            self.yes_checkbox.blockSignals(True)
             self.yes_checkbox.setChecked(False)
+            self.yes_checkbox.blockSignals(False)
+
             self.dental_visit_date.setEnabled(False)
-            self.set_other_checkboxes_enabled(False)
-            for checkbox in self.dental_checkboxes:
-                checkbox.setChecked(False)
-        else:
-            self.yes_checkbox.setChecked(False)
+            self.set_procedure_checkboxes_enabled(False)
 
-    def on_have_dental_history_checked(self, state):
-        if state:
+            # Uncheck all procedure checkboxes except disabled ones
+            for cb in self.procedure_checkboxes:
+                if cb not in self.disabled_from_db:
+                    cb.setChecked(False)
+        else:
+            # When unchecked, also uncheck yes_checkbox to keep both unchecked
+            self.yes_checkbox.blockSignals(True)
+            self.yes_checkbox.setChecked(False)
+            self.yes_checkbox.blockSignals(False)
+
+    def on_yes_checkbox_checked(self, state):
+        if state == Qt.Checked:
+            # Uncheck no_checkbox without triggering signals
+            self.no_checkbox.blockSignals(True)
             self.no_checkbox.setChecked(False)
+            self.no_checkbox.blockSignals(False)
+
             self.dental_visit_date.setEnabled(True)
-            self.set_other_checkboxes_enabled(True)
+            self.set_procedure_checkboxes_enabled(True)
         else:
-            self.no_checkbox.setChecked(False)
             self.dental_visit_date.setEnabled(False)
-            self.set_other_checkboxes_enabled(False)
-            for checkbox in self.dental_checkboxes:
-                checkbox.setChecked(False)
+            self.set_procedure_checkboxes_enabled(False)
+
+            self.no_checkbox.blockSignals(True)
+            self.no_checkbox.setChecked(False)
+            self.no_checkbox.blockSignals(False)
+
+            # Uncheck all procedure checkboxes except disabled ones
+            for cb in self.procedure_checkboxes:
+                if cb not in self.disabled_from_db:
+                    cb.setChecked(False)
+
             self.dental_visit_date.clear()
 
-    def submit_dental_history(self):
-        selected_conditions = [cb.text() for cb in self.dental_checkboxes if cb.isChecked()]
-        visit_date = self.dental_visit_date.date().toPyDate()
+    def populate_procedures_from_db(self):
+        conn = self.controller.db_conn
+        if not conn:
+            print("No database connection")
+            return
 
+        try:
+            cursor = conn.cursor()
+            cursor.execute("SELECT procedure_id, procedure_name FROM procedure ORDER BY procedure_name ASC")
+            procedures = cursor.fetchall()
+
+            # Clear layout if it exists
+            if self.frame3.layout() is None:
+                main_layout = QHBoxLayout(self.frame3)
+                self.frame3.setLayout(main_layout)
+            else:
+                main_layout = self.frame3.layout()
+                while main_layout.count():
+                    item = main_layout.takeAt(0)
+                    if item.widget():
+                        item.widget().deleteLater()
+                    elif item.layout():
+                        sub_layout = item.layout()
+                        while sub_layout.count():
+                            sub_item = sub_layout.takeAt(0)
+                            if sub_item.widget():
+                                sub_item.widget().deleteLater()
+                        sub_layout.deleteLater()
+
+            self.procedure_checkboxes = []
+            column = QVBoxLayout()
+            main_layout.addLayout(column)
+
+            count = 0
+            for proc_id, proc_name in procedures:
+                checkbox = QCheckBox(proc_name)
+                checkbox.procedure_id = proc_id
+                checkbox.setEnabled(False)  # initially disabled until yes_checkbox is checked
+                column.addWidget(checkbox)
+                self.procedure_checkboxes.append(checkbox)
+
+                count += 1
+                if count % 6 == 0:
+                    column = QVBoxLayout()
+                    main_layout.addLayout(column)
+
+            cursor.close()
+        except Exception as e:
+            print("Failed to load dental procedures:", e)
+
+    def load_existing_procedures(self):
         try:
             cursor = self.controller.db_conn.cursor()
             pat_id = self.controller.get_patient_data().get("id")
-            pending_conditions = self.controller.get_pending_medical_history()
-
-            for condition in selected_conditions:
-                cursor.execute(
-                    "INSERT INTO dentist_history (patient_id, visit_date, procedure_done) VALUES (%s, %s, %s)",
-                    (pat_id, visit_date, condition.lower())
-            )
-            
-            for condition in pending_conditions:
-                cursor.execute(
-                    "INSERT INTO medical_history (patient_id, condition_name) VALUES (%s, %s)",
-                    (pat_id, condition.lower())
-                )
-
-            pd = self.controller.get_patient_data()
-            current_timestamp = datetime.now()
+            if not pat_id:
+                QMessageBox.critical(self, "Error", "Patient ID not found.")
+                return
 
             cursor.execute("""
+                SELECT p.procedure_name
+                FROM dental_history dh
+                JOIN procedure p ON dh.procedure_id = p.procedure_id
+                WHERE dh.patient_id = %s
+            """, (pat_id,))
+            existing_procedures = {row[0].lower() for row in cursor.fetchall()}
+
+            self.disabled_from_db.clear()
+            for cb in self.procedure_checkboxes:
+                if cb.text().lower() in existing_procedures:
+                    cb.setChecked(True)
+                    cb.setEnabled(False)
+                    self.disabled_from_db.add(cb)
+                else:
+                    cb.setChecked(False)
+                    cb.setEnabled(False)
+
+            cursor.close()
+        except Exception as e:
+            QMessageBox.critical(self, "Database Error", f"Failed to load dental history: {e}")
+
+    def submit_dental_history(self):
+        selected_procedures = [cb.procedure_id for cb in self.procedure_checkboxes if cb.isChecked()]
+        visit_date = self.dental_visit_date.date().toPyDate()
+
+        if not selected_procedures:
+            QMessageBox.warning(self, "Warning", "Please select at least one dental procedure.")
+            return
+
+        try:
+            cursor = self.controller.db_conn.cursor()
+            pat_data = self.controller.get_patient_data()
+            pat_id = pat_data.get("id")
+            current_timestamp = datetime.now()
+
+            # 🔍 Get services_id from services name
+            cursor.execute("SELECT services_id FROM services WHERE services_name ILIKE %s", (pat_data["services"],))
+            service_result = cursor.fetchone()
+
+            if not service_result:
+                QMessageBox.critical(self, "Error", f"Service '{pat_data['services']}' not found in database.")
+                return
+
+            services_id = service_result[0]
+
+            pending_conditions = self.controller.get_pending_medical_history()  # List of condition names
+            print("DEBUG - Pending Medical Conditions:", pending_conditions)  # 🐞 Debug print
+
+            for condition_name in pending_conditions:
+                print(f"DEBUG - Checking condition name: {condition_name}")  # 🐞 Debug print
+                cursor.execute("SELECT condition_id FROM condition WHERE condition_name ILIKE %s", (condition_name,))
+                condition_result = cursor.fetchone()
+
+                if condition_result:
+                    condition_id = condition_result[0]
+                    print(f"DEBUG - Found condition_id for '{condition_name}': {condition_id}")  # 🐞 Debug print
+                    cursor.execute(
+                        "INSERT INTO medical_history (patient_id, condition_id, recorded_at) VALUES (%s, %s, %s)",
+                        (pat_id, condition_id, current_timestamp)
+                    )
+                else:
+                    print(f"DEBUG - Condition '{condition_name}' not found in database!")  # 🐞 Debug warning
+
+
+            # 🦷 Insert selected dental history records
+            for proc_id in selected_procedures:
+                cursor.execute(
+                    "INSERT INTO dental_history (patient_id, visit_date, procedure_id) VALUES (%s, %s, %s)",
+                    (pat_id, visit_date, proc_id)
+                )
+
+            # 📅 Insert appointment record with services_id
+            cursor.execute("""
                 INSERT INTO appointment (
-                    patient_id, first_name, last_name, middle_name, email, contact,
-                    appointment_date, appointment_time, services_availed, status, appointment_type,
-                    approved_at, completed_at, dob, address
+                    pat_id, first_name, last_name, middle_name, email, contact,
+                    appointment_date, appointment_time, status, appointment_type,
+                    approved_at, completed_at, dob, address, services_id
                 ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
-                pat_id, pd["first_name"], pd["last_name"], pd["middle_name"],
-                pd["email"], pd["contact"],
-                current_timestamp.date(), current_timestamp.time(),
-                pd["services"].lower(), 'completed', 'walkin',
-                current_timestamp, current_timestamp, pd["dob"], pd["address"].lower()
+                pat_id, pat_data["first_name"], pat_data["last_name"], pat_data.get("middle_name"),
+                pat_data["email"], pat_data["contact"],
+                current_timestamp.date(), current_timestamp.time(), 'completed', 'walkin',
+                current_timestamp, current_timestamp, pat_data["dob"], pat_data["address"],
+                services_id
             ))
 
             self.controller.db_conn.commit()
             cursor.close()
-
             QMessageBox.information(self, "Success", "Dental history and appointment saved successfully.")
             self.controller.navigate("home")
 
         except Exception as e:
             self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Database Error", f"An error occurred: {e}")
+
 
 class appointment_request(QDialog):
     def __init__(self, controller):
@@ -1202,6 +1376,7 @@ class appointment_request(QDialog):
             self.appointment_list_view.setModel(model)
             self.appointment_list_view.setColumnHidden(0, True)  # Hide appointment_id
             self.appointment_list_view.resizeColumnsToContents()
+            self.appointment_list_view.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
 
             cursor.close()
 
@@ -1263,20 +1438,21 @@ class appointment_request(QDialog):
             self.controller.db_conn.rollback()
             QMessageBox.critical(self, "Error", f"Failed to confirm appointment:\n{e}")
 
+
 class patient_record(QDialog):
     def __init__(self, controller):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/patient_record.ui", self)
+
         self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
-        # self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
         self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
         self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
-
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
+
         self.search_patient.textChanged.connect(self.search_patient_records)
 
         self.timer = QTimer(self)
@@ -1294,11 +1470,16 @@ class patient_record(QDialog):
         self.timer.stop()
 
     def load_patient_record(self):
-        pass
-    
+        query = """
+            SELECT id, pat_fname, pat_lname, pat_email, pat_contact, pat_dob
+            FROM patient
+            ORDER BY created_at DESC
+        """
+        self.load_patients_from_query(query)
+
     def search_patient_records(self):
         keyword = self.search_patient.text().strip()
-        
+
         if keyword == "":
             self.timer.start(10000)
             self.load_patient_record()
@@ -1307,14 +1488,14 @@ class patient_record(QDialog):
         self.timer.stop()
 
         query = """
-            SELECT id, pat_fname, pat_lname, pat_email, pat_contact 
-            FROM patient 
-            WHERE pat_fname ILIKE %s OR pat_lname ILIKE %s 
+            SELECT id, pat_fname, pat_lname, pat_email, pat_contact, pat_dob
+            FROM patient
+            WHERE pat_fname ILIKE %s OR pat_lname ILIKE %s
             ORDER BY created_at DESC
         """
         param = f"%{keyword}%"
         self.load_patients_from_query(query, (param, param))
-    
+
     def load_patients_from_query(self, query, params=None):
         try:
             cursor = self.controller.db_conn.cursor()
@@ -1322,15 +1503,18 @@ class patient_record(QDialog):
             rows = cursor.fetchall()
 
             model = QStandardItemModel()
-            model.setHorizontalHeaderLabels(["ID", "FIRST NAME", "LAST NAME", "EMAIL", "CONTACT"])
+            model.setHorizontalHeaderLabels(["FIRST NAME", "LAST NAME", "EMAIL", "CONTACT", "DATE OF BIRTH"])
 
             for row in rows:
-                items = [QStandardItem(str(field)) for field in row]
+                # row = (id, pat_fname, pat_lname, pat_email, pat_contact, pat_dob)
+                display_fields = row[1:6]  # Exclude id, get pat_fname to pat_dob
+                items = [QStandardItem(str(field)) for field in display_fields]
                 model.appendRow(items)
 
             self.patient_record_view.setModel(model)
             self.patient_record_view.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
             cursor.close()
+
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load patients:\n{e}")
 
@@ -1417,6 +1601,7 @@ class appointment_list(QDialog):
             self.appointment_list_view.setModel(model)
             self.appointment_list_view.setColumnHidden(0, True)  # Hide the ID column
             self.appointment_list_view.resizeColumnsToContents()
+            self.appointment_list_view.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load appointments: {e}")
@@ -1758,16 +1943,17 @@ class medical_history_view(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/medical_history_view.ui", self)
+
         self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
         self.appointment_list_button.clicked.connect(lambda: self.controller.navigate("list"))
         self.patient_record_button.clicked.connect(lambda: self.controller.navigate("patient_record"))
-        # self.medical_history_button.clicked.connect(lambda: self.controller.navigate("medical_history_view"))
         self.dental_history_button.clicked.connect(lambda: self.controller.navigate("dental_history_view"))
 
         self.go_back_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.search_patient.textChanged.connect(self.perform_search)
+
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.load_medical_history)
 
@@ -1782,7 +1968,20 @@ class medical_history_view(QDialog):
         self.load_medical_history()
 
     def load_medical_history(self):
-        pass
+        query = """
+            SELECT 
+                mh.id,
+                p.id AS patient_id,
+                p.pat_fname,
+                p.pat_lname,
+                c.condition_name,
+                mh.recorded_at
+            FROM medical_history mh
+            JOIN patient p ON mh.patient_id = p.id
+            JOIN condition c ON mh.condition_id = c.condition_id
+            ORDER BY mh.recorded_at DESC
+        """
+        self.load_history_from_query(query)
 
     def perform_search(self):
         keyword = self.search_patient.text().strip()
@@ -1795,13 +1994,14 @@ class medical_history_view(QDialog):
             SELECT 
                 mh.id,
                 p.id AS patient_id,
-                p.PAT_FNAME,
-                p.PAT_LNAME,
-                mh.condition_name,
+                p.pat_fname,
+                p.pat_lname,
+                c.condition_name,
                 mh.recorded_at
             FROM medical_history mh
             JOIN patient p ON mh.patient_id = p.id
-            WHERE p.PAT_FNAME ILIKE %s OR p.PAT_LNAME ILIKE %s
+            JOIN condition c ON mh.condition_id = c.condition_id
+            WHERE p.pat_fname ILIKE %s OR p.pat_lname ILIKE %s
             ORDER BY mh.recorded_at DESC
         """
         param = f"%{keyword}%"
@@ -1815,11 +2015,22 @@ class medical_history_view(QDialog):
 
             model = QStandardItemModel()
             model.setHorizontalHeaderLabels([
-                "ID", "Patient ID", "First Name", "Last Name", "Condition Name", "Recorded At"
+                "First Name", "Last Name", "Condition Name", "Recorded At"
             ])
 
             for row in rows:
-                items = [QStandardItem(str(field)) for field in row]
+                # row = (mh.id, patient_id, pat_fname, pat_lname, condition_name, recorded_at)
+                display_fields = list(row[2:])  # Start from index 2
+
+                # Format 'recorded_at' (index 3 of display_fields) to remove milliseconds
+                if isinstance(display_fields[3], (str,)):
+                    # In case it's already a string, just slice
+                    display_fields[3] = display_fields[3].split('.')[0]
+                else:
+                    # If it's a datetime object
+                    display_fields[3] = display_fields[3].strftime('%Y-%m-%d %H:%M:%S')
+
+                items = [QStandardItem(str(field)) for field in display_fields]
                 model.appendRow(items)
 
             self.medical_history_view.setModel(model)
@@ -1834,6 +2045,7 @@ class dental_history_view(QDialog):
         super().__init__()
         self.controller = controller
         loadUi("save-and-smile-desktop/dental_history_view.ui", self)
+
         self.home_button.clicked.connect(lambda: self.controller.navigate("home"))
         self.walk_in_button.clicked.connect(lambda: self.controller.navigate("walk_in"))
         self.appointment_request_button.clicked.connect(lambda: self.controller.navigate("appointment"))
@@ -1859,8 +2071,22 @@ class dental_history_view(QDialog):
         self.load_dental_history()
 
     def load_dental_history(self):
-       pass
-    
+        query = """
+            SELECT 
+                dh.id,
+                p.id AS patient_id,
+                p.pat_fname,
+                p.pat_lname,
+                dh.visit_date,
+                pr.procedure_name,
+                dh.recorded_at
+            FROM DENTAL_HISTORY dh
+            JOIN patient p ON dh.patient_id = p.id
+            JOIN procedure pr ON dh.procedure_id = pr.procedure_id
+            ORDER BY dh.recorded_at DESC
+        """
+        self.load_history_from_query(query)
+
     def dental_search_patient(self):
         keyword = self.search_patient.text().strip()
 
@@ -1872,14 +2098,15 @@ class dental_history_view(QDialog):
             SELECT 
                 dh.id,
                 p.id AS patient_id,
-                p.PAT_FNAME,
-                p.PAT_LNAME,
+                p.pat_fname,
+                p.pat_lname,
                 dh.visit_date,
-                dh.procedure_done,
+                pr.procedure_name,
                 dh.recorded_at
-            FROM dentist_history dh
+            FROM DENTAL_HISTORY dh
             JOIN patient p ON dh.patient_id = p.id
-            WHERE p.PAT_FNAME ILIKE %s OR p.PAT_LNAME ILIKE %s
+            JOIN procedure pr ON dh.procedure_id = pr.procedure_id
+            WHERE p.pat_fname ILIKE %s OR p.pat_lname ILIKE %s
             ORDER BY dh.recorded_at DESC
         """
         param = f"%{keyword}%"
@@ -1893,11 +2120,21 @@ class dental_history_view(QDialog):
 
             model = QStandardItemModel()
             model.setHorizontalHeaderLabels([
-                "ID", "Patient ID", "First Name", "Last Name", "Visit Date", "Procedure Done", "Recorded At"
+                "First Name", "Last Name", "Visit Date", "Procedure Done", "Recorded At"
             ])
 
             for row in rows:
-                items = [QStandardItem(str(field)) for field in row]
+                # row = (dh.id, patient_id, pat_fname, pat_lname, visit_date, procedure_name, recorded_at)
+                display_fields = list(row[2:])  # Exclude dh.id and patient_id
+
+                # Format 'visit_date' and 'recorded_at' to remove milliseconds if they exist
+                for i in [2, 4]:  # Indices in display_fields for visit_date and recorded_at
+                    if isinstance(display_fields[i], str):
+                        display_fields[i] = display_fields[i].split('.')[0]
+                    else:
+                        display_fields[i] = display_fields[i].strftime('%Y-%m-%d %H:%M:%S')
+
+                items = [QStandardItem(str(field)) for field in display_fields]
                 model.appendRow(items)
 
             self.dental_history_view.setModel(model)
@@ -1906,7 +2143,6 @@ class dental_history_view(QDialog):
 
         except Exception as e:
             QMessageBox.critical(self, "Error", f"Failed to load dental history:\n{e}")
-
     
 if __name__ == '__main__':
     app = QApplication(sys.argv)

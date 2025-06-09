@@ -1,17 +1,699 @@
-.about section {
+.navbar-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.navbar-image {
+  position: relative;
+  text-align: center;
+}
+
+.navbar-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+.header-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.header-text h1 {
+  color: #5b0563;
+  font-size: 2.5rem; 
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.introduction {
+  padding: 2rem;
+  margin: 1rem auto;
+  max-width: 800px;
+  border-radius: 10px;
+  text-align: center;
+  transform: translateY(-50px); 
+}
+
+.introduction h2 {
+  font-size: 2.5rem; 
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+.highlight-purple {
+  color: #7B1974; 
+  font-weight: bold;
+}
+
+.highlight-green {
+  color: #045C07; 
+  font-weight: bold;
+}
+
+.introduction p {
+  font-size: 1.2rem; 
+  color: #333;
+}
+
+.mission-vision {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2rem;
+    margin: 1rem auto;
+    max-width: 1200px; 
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.mission-vision .mission {
+  flex: 1;
+  text-align: center;
+  background-color: #ffffff; 
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+  border-radius: 50px;
+  border: 1px solid #ddd; 
+  transform: translateY(-100px); 
+  background-color: #157873;
+}
+
+.mission-vision .vision {
+  flex: 1;
+  text-align: center;
+  background-color: #ffffff; 
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+  border-radius: 50px;
+  border: 1px solid #ddd; 
+  transform: translateY(-100px); 
+  background-color: #157873;
+
+}
+
+.mission-vision .mission,
+.mission-vision .vision {
+    flex: 2;
+    text-align: center;
+    padding: 2rem 3rem; 
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    transform: translateY(-100px);
+    background-color: #157873;
+    min-width: 450px; 
+}
+
+.mission-vision .mission h2,
+.mission-vision .vision h2 {
+  font-size: 1.8rem; 
+  color: #ffffff;
+  margin-bottom: 1rem;
+  transform: translateY(-20px); 
+
+}
+
+
+
+.mission-vision .mission p,
+.mission-vision .vision p {
+  font-size: 1.1rem; 
+  color: #ffffff;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .mission-vision {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+
+.clinic-hours {
+  padding: 3rem;
+  background-color: #ffffff;
+  border-radius: 15px;
+  text-align: center;
+  margin: 2rem auto;
+  max-width: 800px;
+  transform: translateY(-200px); 
+  z-index: 1; 
+}
+
+.clinic-hours h2 {
+  color: #000000;
+  font-size: 2.2rem; 
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.clinic-hours h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 3px;
+  width: 50px;
+  background-color: #123333;
+}
+
+.clinic-hours p {
+  color: #000000;
+  font-size: 1.2rem; 
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.clinic-hours-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; 
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.hours-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.hours-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
     padding: 20px;
-    background: #f9f9f9;
-    margin-bottom: 20px;
+    background: #ffffff;
+    margin-top: -250px; 
+    position: relative; 
+    z-index: 2; 
+    margin-top: -300px; 
+
+}
+
+.clinic-hours-img {
+    display: block;
+    width: 80%;
+    height: 300px;
+    object-fit: cover;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    max-width: 800px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.about h2 {
-    color: #007BFF;
-    margin-bottom: 10px;
+.clinic-hours {
+    position: relative;
+    z-index: 1;
 }
 
-.about p {
+@media (max-width: 1200px) {
+    .clinic-hours-container {
+        flex-direction: column;
+    }
+
+    .hours-image {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .clinic-hours-img {
+        width: 100%;
+        height: 250px;
+    }
+}
+
+.hours-container-popup {
+  border-radius: 15px;
+  padding: 2rem;
+  color: #000;
+  text-align: left;
+  width: fit-content;
+  position: absolute; 
+  top: calc(195%); 
+  left: 50%; 
+  transform: translateX(-90%); 
+  z-index: 10;
+  top: calc(160%); 
+
+}
+
+.hours-header {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.clock-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url('path/to/clock-icon.png'); 
+  background-size: cover;
+  margin-right: 0.5rem;
+}
+
+.hours-header h2 {
+  font-size: 1.5rem; 
+  margin: 0;
+  color: #333; 
+}
+
+.hours-text-popup p {
+  font-size: 1.1rem; 
+  margin-bottom: 0.5rem;
+  text-align: left;
+  color: #000000; 
+  padding-left: 20%; 
+}
+
+.hours-text-popup strong {
+  font-weight: bold;
+  color: #157873; 
+}
+
+.closed-button {
+  background-color: #f44336; 
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.8rem; 
+  margin-left: 0.5rem;
+}
+
+.holidays-header {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.calendar-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url('path/to/calendar-icon.png'); 
+  background-size: cover;
+  margin-right: 0.5rem;
+}
+
+.holidays-header h2 {
+  font-size: 1.5rem; 
+  margin: 0;
+  color: #333; 
+}
+
+.holidays-text p {
+  font-size: 1rem; 
+  line-height: 1.4;
+  color: #555; 
+  text-align: left;
+  padding-left: 20%; 
+
+}
+
+@media (max-width: 600px) {
+  .clinic-hours {
+    padding: 2rem;
+    margin: 1.5rem;
+  }
+
+  .clinic-hours h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .clinic-hours p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hours-container-popup {
+    padding: 1.5rem;
+    top: 50px;
+    left: 10px;
+    width: 90%; 
+  }
+
+  .hours-text-popup p {
     font-size: 1rem;
-    color: #555;
+    margin-bottom: 0.6rem;
+  }
+}
+
+
+.location-contacts {
+  padding: 4rem 2rem;
+  background-color: #ffffff;
+  border-radius: 15px;
+  margin: 3rem auto;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; 
+  gap: 2rem;
+  align-items: center;
+}
+
+.location-contacts h2 {
+  color: #333;
+  font-size: 2.5rem; 
+  margin-bottom: 1.5rem;
+  grid-column: 1 / -1; 
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.location-contacts h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 4px;
+  width: 70px;
+  background-color: #157873;
+}
+
+.location-contacts > div:first-child {
+  padding-right: 1.5rem;
+}
+
+.location-contacts p {
+  color: #555;
+  font-size: 1.2rem; 
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.location-contacts p:last-child {
+  margin-bottom: 1.5rem; 
+}
+
+.location-contacts iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.continue-application {
+  --color: #fff;
+  --background: #270636;
+  --background-hover: #208138;
+  --background-left: #0a2b12;
+  --folder: #F3E9CB;
+  --folder-inner: #BEB393;
+  --paper: #FFFFFF;
+  --paper-lines: #BBC1E1;
+  --paper-behind: #E1E6F9;
+  --pencil-cap: #fff;
+  --pencil-top: #275EFE;
+  --pencil-middle: #fff;
+  --pencil-bottom: #5C86FF;
+  --shadow: rgba(13, 15, 25, .2);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  border-radius: 5px;
+  font-size: 0.9375rem; 
+  font-weight: 500;
+  line-height: 19px;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 17px 29px 17px 69px;
+  transition: background 0.3s;
+  color: var(--color);
+  background: var(--bg, var(--background));
+  margin-top: 1rem; 
+  display: inline-block; 
+}
+
+.continue-application > div {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 53px;
+  position: absolute;
+  overflow: hidden;
+  border-radius: 5px 0 0 5px;
+  background: var(--background-left);
+}
+
+.continue-application > div .folder {
+  width: 23px;
+  height: 27px;
+  position: absolute;
+  left: 15px;
+  top: 13px;
+}
+
+.continue-application > div .folder .top {
+  left: 0;
+  top: 0;
+  z-index: 2;
+  position: absolute;
+  transform: translateX(var(--fx, 0));
+  transition: transform 0.4s ease var(--fd, 0.3s);
+}
+
+.continue-application > div .folder .top svg {
+  width: 24px;
+  height: 27px;
+  display: block;
+  fill: var(--folder);
+  transform-origin: 0 50%;
+  transition: transform 0.3s ease var(--fds, 0.45s);
+  transform: perspective(120px) rotateY(var(--fr, 0deg));
+}
+
+.continue-application > div .folder:before, .continue-application > div .folder:after,
+.continue-application > div .folder .paper {
+  content: "";
+  position: absolute;
+  left: var(--l, 0);
+  top: var(--t, 0);
+  width: var(--w, 100%);
+  height: var(--h, 100%);
+  border-radius: 1px;
+  background: var(--b, var(--folder-inner));
+}
+
+.continue-application > div .folder:before {
+  box-shadow: 0 1.5px 3px var(--shadow), 0 2.5px 5px var(--shadow), 0 3.5px 7px var(--shadow);
+  transform: translateX(var(--fx, 0));
+  transition: transform 0.4s ease var(--fd, 0.3s);
+}
+
+.continue-application > div .folder:after,
+.continue-application > div .folder .paper {
+  --l: 1px;
+  --t: 1px;
+  --w: 21px;
+  --h: 25px;
+  --b: var(--paper-behind);
+}
+
+.continue-application > div .folder:after {
+  transform: translate(var(--pbx, 0), var(--pby, 0));
+  transition: transform 0.4s ease var(--pbd, 0s);
+}
+
+.continue-application > div .folder .paper {
+  z-index: 1;
+  --b: var(--paper);
+}
+
+.continue-application > div .folder .paper:before, .continue-application > div .folder .paper:after {
+  content: "";
+  width: var(--wp, 14px);
+  height: 2px;
+  border-radius: 1px;
+  transform: scaleY(0.5);
+  left: 3px;
+  top: var(--tp, 3px);
+  position: absolute;
+  background: var(--paper-lines);
+  box-shadow: 0 12px 0 0 var(--paper-lines), 0 24px 0 0 var(--paper-lines);
+}
+
+.continue-application > div .folder .paper:after {
+  --tp: 6px;
+  --wp: 10px;
+}
+
+.continue-application > div .pencil {
+  height: 2px;
+  width: 3px;
+  border-radius: 1px 1px 0 0;
+  top: 8px;
+  left: 105%;
+  position: absolute;
+  z-index: 3;
+  transform-origin: 50% 19px;
+  background: var(--pencil-cap);
+  transform: translateX(var(--pex, 0)) rotate(35deg);
+  transition: transform 0.4s ease var(--pbd, 0s);
+}
+
+.continue-application > div .pencil:before, .continue-application > div .pencil:after {
+  content: "";
+  position: absolute;
+  display: block;
+  background: var(--b, linear-gradient(var(--pencil-top) 55%, var(--pencil-middle) 55.1%, var(--pencil-middle) 60%, var(--pencil-bottom) 60.1%));
+  width: var(--w, 5px);
+  height: var(--h, 20px);
+  border-radius: var(--br, 2px 2px 0 0);
+  top: var(--t, 2px);
+  left: var(--l, -1px);
+}
+
+.continue-application > div .pencil:before {
+  -webkit-clip-path: polygon(0 5%, 5px 5%, 5px 17px, 50% 20px, 0 17px);
+  clip-path: polygon(0 5%, 5px 5%, 5px 17px, 50% 20px, 0 17px);
+}
+
+.continue-application > div .pencil:after {
+  --b: none;
+  --w: 3px;
+  --h: 6px;
+  --br: 0 2px 1px 0;
+  --t: 3px;
+  --l: 3px;
+  border-top: 1px solid var(--pencil-top);
+  border-right: 1px solid var(--pencil-top);
+}
+
+.continue-application:before, .continue-application:after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color);
+  transform-origin: 9px 1px;
+  transform: translateX(var(--cx, 0)) scale(0.5) rotate(var(--r, -45deg));
+  top: 26px;
+  right: 16px;
+  transition: transform 0.3s;
+}
+
+.continue-application:after {
+  --r: 45deg;
+}
+
+.continue-application:hover {
+  --cx: 2px;
+  --bg: var(--background-hover);
+  --fx: -40px;
+  --fr: -60deg;
+  --fd: .15s;
+  --fds: 0s;
+  --pbx: 3px;
+  --pby: -3px;
+  --pbd: .15s;
+  --pex: -24px;
+}
+
+
+@media (max-width: 768px) {
+  .location-contacts {
+    grid-template-columns: 1fr; 
+    padding: 3rem;
+  }
+
+  .location-contacts > div:first-child {
+    padding-right: 0;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .location-contacts h2 {
+    font-size: 2.2rem;
+  }
+}
+
+
+.introduction h2 .fas {
+    color: #5b0563;
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.introduction p .fas {
+    color: #157873;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.mission h2 .fas,
+.vision h2 .fas {
+    color: #ffffff;
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+.mission p .fas,
+.vision p .fas {
+    color: #ffffff;
+    margin-right: 10px;
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.clinic-hours h2 .fas {
+    color: #5b0563;
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+.clinic-hours p .fas {
+    color: #157873;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.hours-header .fas,
+.holidays-header .fas {
+    color: #5b0563;
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+.hours-text-popup p .fas,
+.holidays-text p .fas {
+    color: #157873;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.location-contacts h2 .fas {
+    color: #5b0563;
+    margin-right: 10px;
+    font-size: 1em;
+}
+
+.location-contacts p .fas {
+    color: #157873;
+    margin-right: 10px;
+    font-size: 0.9em;
+}
+
+.location-contacts a:hover .fas {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
 }
