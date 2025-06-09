@@ -405,7 +405,7 @@ QPushButton:pressed {
 </string>
              </property>
              <property name="text">
-              <string>APPOINTMENT LIST</string>
+              <string>APPOINTMENT LOGS</string>
              </property>
             </widget>
            </item>
